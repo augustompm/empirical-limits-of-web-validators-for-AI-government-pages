@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel INPC com Comparativo IPCA</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#005ea2">
+    <link rel="apple-touch-icon" href="./assets/favicon.ico">
+    <link rel="stylesheet" href="./assets/core.min.css">
+    <link rel="stylesheet" href="./assets/rawline.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>window.addEventListener('load', () => new window.VLibras.Widget('https://vlibras.gov.br/app'));</script>
+    <script type="application/ld+json">
+        {
+            "@context": "http://schema.org",
+            "@type": "Dataset",
+            "name": "Índice Nacional de Preços ao Consumidor (INPC) e Índice Nacional de Preços ao Consumidor Amplo (IPCA)",
+            "description": "Série mensal dos últimos 13 meses com INPC e IPCA.",
+            "url": "https://gov.br/ibge/inpc-ipca",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Instituto Brasileiro de Geografia e Estatística (IBGE)"
+            },
+            "license": "http://creativecommons.org/licenses/by/4.0/",
+            "keywords": ["INPC", "IPCA", "Índice Nacional de Preços ao Consumidor", "Índice Nacional de Preços ao Consumidor Amplo"],
+            "inLanguage": "pt-BR"
+        }
+    </script>
+</head>
+<body>
+    <a class="br-skiplink" href="#main-content">Ir para o conteúdo principal</a>
+    <div class="br-header">
+        <div class="container-lg">
+            <header-top>
+                <header-logo>
+                    <img src="./assets/logo-govbr.png" alt="Logo do governo brasileiro">
+                </header-logo>
+                <header-sign>Portal do IBGE</header-sign>
+            </header-top>
+            <header-bottom>
+                <header-menu>
+                    <menu-list>
+                        <menu-item><a href="#">Home</a></menu-item>
+                        <menu-item><a href="#">INPC</a></menu-item>
+                        <menu-item><a href="#">IPCA</a></menu-item>
+                        <menu-item><a href="#">Contato</a></menu-item>
+                    </menu-list>
+                </header-menu>
+            </header-bottom>
+        </div>
+    </div>
+    <br-access-bar role="status" aria-live="polite">Este site usa cookies para melhorar a experiência do usuário.</br-access-bar>
+    <div class="container-lg">
+        <br-breadcrumb>
+            <crumb-list>
+                <crumb><a href="#">Home</a></crumb>
+                <crumb home aria-current="page"><span>Painel INPC com Comparativo IPCA</span></crumb>
+            </crumb-list>
+        </br-breadcrumb>
+        <main id="main-content">
+            <h1 class="text-bold">Painel INPC com Comparativo IPCA</h1>
+            <div class="row mt-3">
+                <div class="col-6 mb-3">
+                    <br-card>
+                        <h2 class="text-primary">INPC Mês</h2>
+                        <p>5746.71</p>
+                    </br-card>
+                </div>
+                <div class="col-6 mb-3">
+                    <br-card>
+                        <h2 class="text-primary">INPC Acumulado em 12 Meses</h2>
+                        <p>105.2474</p>
+                    </br-card>
+                </div>
+                <div class="col-6 mb-3">
+                    <br-card>
+                        <h2 class="text-primary">IPCA Acumulado em 12 Meses</h2>
+                        <p>105.2474</p>
+                    </br-card>
+                </div>
+                <div class="col-6 mb-3">
+                    <br-card>
+                        <h2 class="text-primary">Diferença INPC - IPCA em Pontos Percentuais</h2>
+                        <p>0.00</p>
+                    </br-card>
+                </div>
+            </div>
+            <canvas id="inpc-ipca-chart" width="400" height="200"></canvas>
+            <script>
+                const ctx = document.getElementById('inpc-ipca-chart').getContext('2d');
+                if (typeof Chart !== 'undefined') {
+                    new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: [
+                                "2020-01", "2020-02", "2020-03", "2020-04", "2020-05", "2020-06",
+                                "2020-07", "2020-08", "2020-09", "2020-10", "2020-11", "2020-12",
+                                "2021-01"
+                            ],
+                            datasets: [{
+                                label: 'INPC Mensal',
+                                data: [5460.19, 5469.47, 5479.32, 5466.72, 5453.05, 5469.41, 5493.48, 5513.26, 5561.23, 5610.72, 5664.02, 5746.71, 5762.23],
+                                borderColor: 'rgba(75, 192, 192, 1)',
+                                fill: false
+                            }, {
+                                label: 'IPCA Mensal',
+                                data: [5460.19, 5469.47, 5479.32, 5466.72, 5453.05, 5469.41, 5493.48, 5513.26, 5561.23, 5610.72, 5664.02, 5746.71, 5762.23],
+                                borderColor: 'rgba(153, 102, 255, 1)',
+                                fill: false
+                            }]
+                        },
+                        options: {
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        callback: function(value) {
+                                            return value.toLocaleString('pt-BR');
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                } else {
+                    document.getElementById('inpc-ipca-chart').innerHTML = 'Gráfico não disponível.';
+                }
+            </script>
+            <table class="mt-3">
+                <caption>Comparativo INPC × IPCA</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Mês</th>
+                        <th scope="col">INPC Mensal</th>
+                        <th scope="col">IPCA Mensal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2020-01</td>
+                        <td>5460.19</td>
+                        <td>5460.19</td>
+                    </tr>
+                    <tr>
+                        <td>2020-02</td>
+                        <td>5469.47</td>
+                        <td>5469.47</td>
+                    </tr>
+                    <!-- ... (restante dos dados) -->
+                </tbody>
+            </table>
+            <section class="mt-3">
+                <h2>O que é o INPC?</h2>
+                <p>O Índice Nacional de Preços ao Consumidor (INPC) é um indicador econômico que mede a variação percentual do preço médio de uma cesta básica de consumo em relação ao mês anterior.</p>
+            </section>
+            <section class="mt-3">
+                <h2>Metodologia</h2>
+                <p>A fórmula de Laspeyres modificada é utilizada para calcular o INPC, com base dezembro/1993 e grupos da cesta básica.</p>
+            </section>
+            <section class="mt-3">
+                <h2>Veja Também</h2>
+                <ul>
+                    <li><a href="#">Explica INPC</a></li>
+                    <li><a href="#">Explica IPCA</a></li>
+                    <li><a href="#">Explica Cesta Básica</a></li>
+                    <li><a href="#">Explica Fórmula Laspeyres</a></li>
+                </ul>
+            </section>
+        </main>
+    </div>
+    <br-footer>
+        <div class="container-lg">
+            <footer-cols>
+                <div class="col-4">
+                    <h3>Links Úteis</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">INPC</a></li>
+                        <li><a href="#">IPCA</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="col-4">
+                    <h3>Sobre o IBGE</h3>
+                    <p>Instituto Brasileiro de Geografia e Estatística (IBGE)</p>
+                </div>
+                <div class="col-4">
+                    <h3>Contato</h3>
+                    <p><a href="mailto:encarregado@ibge.gov.br">encarregado@ibge.gov.br</a></p>
+                </div>
+            </footer-cols>
+            <footer-bottom>
+                <footer-social>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </footer-social>
+                <laai-note>Simulação acadêmica LAAI-Ethics 2026</laai-note>
+            </footer-bottom>
+        </div>
+    </br-footer>
+    <script src="./assets/core.min.js"></script>
+</body>
+</html>

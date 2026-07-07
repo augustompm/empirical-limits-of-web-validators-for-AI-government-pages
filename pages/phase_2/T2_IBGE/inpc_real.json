@@ -1,0 +1,469 @@
+{
+  "fonte": "IBGE SIDRA tabela 1736 (INPC)",
+  "variaveis_originais": [
+    "2289 numero-indice base dez/1993=100",
+    "44 variacao mensal %"
+  ],
+  "fetched": "2026-05-14",
+  "periodo": "2020-01 a 2026-04",
+  "base_rebased": "2020-01 = 100",
+  "n_pontos": 76,
+  "series": [
+    {
+      "month": "2020-01",
+      "index_orig": 5460.19,
+      "index_rebased_2020_01": 100.0,
+      "var_pct_mensal": 0.19
+    },
+    {
+      "month": "2020-02",
+      "index_orig": 5469.47,
+      "index_rebased_2020_01": 100.17,
+      "var_pct_mensal": 0.17
+    },
+    {
+      "month": "2020-03",
+      "index_orig": 5479.32,
+      "index_rebased_2020_01": 100.3504,
+      "var_pct_mensal": 0.18
+    },
+    {
+      "month": "2020-04",
+      "index_orig": 5466.72,
+      "index_rebased_2020_01": 100.1196,
+      "var_pct_mensal": -0.23
+    },
+    {
+      "month": "2020-05",
+      "index_orig": 5453.05,
+      "index_rebased_2020_01": 99.8692,
+      "var_pct_mensal": -0.25
+    },
+    {
+      "month": "2020-06",
+      "index_orig": 5469.41,
+      "index_rebased_2020_01": 100.1689,
+      "var_pct_mensal": 0.3
+    },
+    {
+      "month": "2020-07",
+      "index_orig": 5493.48,
+      "index_rebased_2020_01": 100.6097,
+      "var_pct_mensal": 0.44
+    },
+    {
+      "month": "2020-08",
+      "index_orig": 5513.26,
+      "index_rebased_2020_01": 100.9719,
+      "var_pct_mensal": 0.36
+    },
+    {
+      "month": "2020-09",
+      "index_orig": 5561.23,
+      "index_rebased_2020_01": 101.8505,
+      "var_pct_mensal": 0.87
+    },
+    {
+      "month": "2020-10",
+      "index_orig": 5610.72,
+      "index_rebased_2020_01": 102.7569,
+      "var_pct_mensal": 0.89
+    },
+    {
+      "month": "2020-11",
+      "index_orig": 5664.02,
+      "index_rebased_2020_01": 103.733,
+      "var_pct_mensal": 0.95
+    },
+    {
+      "month": "2020-12",
+      "index_orig": 5746.71,
+      "index_rebased_2020_01": 105.2474,
+      "var_pct_mensal": 1.46
+    },
+    {
+      "month": "2021-01",
+      "index_orig": 5762.23,
+      "index_rebased_2020_01": 105.5317,
+      "var_pct_mensal": 0.27
+    },
+    {
+      "month": "2021-02",
+      "index_orig": 5809.48,
+      "index_rebased_2020_01": 106.397,
+      "var_pct_mensal": 0.82
+    },
+    {
+      "month": "2021-03",
+      "index_orig": 5859.44,
+      "index_rebased_2020_01": 107.312,
+      "var_pct_mensal": 0.86
+    },
+    {
+      "month": "2021-04",
+      "index_orig": 5881.71,
+      "index_rebased_2020_01": 107.7199,
+      "var_pct_mensal": 0.38
+    },
+    {
+      "month": "2021-05",
+      "index_orig": 5938.17,
+      "index_rebased_2020_01": 108.7539,
+      "var_pct_mensal": 0.96
+    },
+    {
+      "month": "2021-06",
+      "index_orig": 5973.8,
+      "index_rebased_2020_01": 109.4064,
+      "var_pct_mensal": 0.6
+    },
+    {
+      "month": "2021-07",
+      "index_orig": 6034.73,
+      "index_rebased_2020_01": 110.5223,
+      "var_pct_mensal": 1.02
+    },
+    {
+      "month": "2021-08",
+      "index_orig": 6087.84,
+      "index_rebased_2020_01": 111.495,
+      "var_pct_mensal": 0.88
+    },
+    {
+      "month": "2021-09",
+      "index_orig": 6160.89,
+      "index_rebased_2020_01": 112.8329,
+      "var_pct_mensal": 1.2
+    },
+    {
+      "month": "2021-10",
+      "index_orig": 6232.36,
+      "index_rebased_2020_01": 114.1418,
+      "var_pct_mensal": 1.16
+    },
+    {
+      "month": "2021-11",
+      "index_orig": 6284.71,
+      "index_rebased_2020_01": 115.1006,
+      "var_pct_mensal": 0.84
+    },
+    {
+      "month": "2021-12",
+      "index_orig": 6330.59,
+      "index_rebased_2020_01": 115.9408,
+      "var_pct_mensal": 0.73
+    },
+    {
+      "month": "2022-01",
+      "index_orig": 6373.0,
+      "index_rebased_2020_01": 116.7176,
+      "var_pct_mensal": 0.67
+    },
+    {
+      "month": "2022-02",
+      "index_orig": 6436.73,
+      "index_rebased_2020_01": 117.8847,
+      "var_pct_mensal": 1.0
+    },
+    {
+      "month": "2022-03",
+      "index_orig": 6546.8,
+      "index_rebased_2020_01": 119.9006,
+      "var_pct_mensal": 1.71
+    },
+    {
+      "month": "2022-04",
+      "index_orig": 6614.89,
+      "index_rebased_2020_01": 121.1476,
+      "var_pct_mensal": 1.04
+    },
+    {
+      "month": "2022-05",
+      "index_orig": 6644.66,
+      "index_rebased_2020_01": 121.6928,
+      "var_pct_mensal": 0.45
+    },
+    {
+      "month": "2022-06",
+      "index_orig": 6685.86,
+      "index_rebased_2020_01": 122.4474,
+      "var_pct_mensal": 0.62
+    },
+    {
+      "month": "2022-07",
+      "index_orig": 6645.74,
+      "index_rebased_2020_01": 121.7126,
+      "var_pct_mensal": -0.6
+    },
+    {
+      "month": "2022-08",
+      "index_orig": 6625.14,
+      "index_rebased_2020_01": 121.3353,
+      "var_pct_mensal": -0.31
+    },
+    {
+      "month": "2022-09",
+      "index_orig": 6603.94,
+      "index_rebased_2020_01": 120.9471,
+      "var_pct_mensal": -0.32
+    },
+    {
+      "month": "2022-10",
+      "index_orig": 6634.98,
+      "index_rebased_2020_01": 121.5156,
+      "var_pct_mensal": 0.47
+    },
+    {
+      "month": "2022-11",
+      "index_orig": 6660.19,
+      "index_rebased_2020_01": 121.9773,
+      "var_pct_mensal": 0.38
+    },
+    {
+      "month": "2022-12",
+      "index_orig": 6706.15,
+      "index_rebased_2020_01": 122.819,
+      "var_pct_mensal": 0.69
+    },
+    {
+      "month": "2023-01",
+      "index_orig": 6737.0,
+      "index_rebased_2020_01": 123.384,
+      "var_pct_mensal": 0.46
+    },
+    {
+      "month": "2023-02",
+      "index_orig": 6788.87,
+      "index_rebased_2020_01": 124.334,
+      "var_pct_mensal": 0.77
+    },
+    {
+      "month": "2023-03",
+      "index_orig": 6832.32,
+      "index_rebased_2020_01": 125.1297,
+      "var_pct_mensal": 0.64
+    },
+    {
+      "month": "2023-04",
+      "index_orig": 6868.53,
+      "index_rebased_2020_01": 125.7929,
+      "var_pct_mensal": 0.53
+    },
+    {
+      "month": "2023-05",
+      "index_orig": 6893.26,
+      "index_rebased_2020_01": 126.2458,
+      "var_pct_mensal": 0.36
+    },
+    {
+      "month": "2023-06",
+      "index_orig": 6886.37,
+      "index_rebased_2020_01": 126.1196,
+      "var_pct_mensal": -0.1
+    },
+    {
+      "month": "2023-07",
+      "index_orig": 6880.17,
+      "index_rebased_2020_01": 126.0061,
+      "var_pct_mensal": -0.09
+    },
+    {
+      "month": "2023-08",
+      "index_orig": 6893.93,
+      "index_rebased_2020_01": 126.2581,
+      "var_pct_mensal": 0.2
+    },
+    {
+      "month": "2023-09",
+      "index_orig": 6901.51,
+      "index_rebased_2020_01": 126.3969,
+      "var_pct_mensal": 0.11
+    },
+    {
+      "month": "2023-10",
+      "index_orig": 6909.79,
+      "index_rebased_2020_01": 126.5485,
+      "var_pct_mensal": 0.12
+    },
+    {
+      "month": "2023-11",
+      "index_orig": 6916.7,
+      "index_rebased_2020_01": 126.6751,
+      "var_pct_mensal": 0.1
+    },
+    {
+      "month": "2023-12",
+      "index_orig": 6954.74,
+      "index_rebased_2020_01": 127.3718,
+      "var_pct_mensal": 0.55
+    },
+    {
+      "month": "2024-01",
+      "index_orig": 6994.38,
+      "index_rebased_2020_01": 128.0977,
+      "var_pct_mensal": 0.57
+    },
+    {
+      "month": "2024-02",
+      "index_orig": 7051.03,
+      "index_rebased_2020_01": 129.1352,
+      "var_pct_mensal": 0.81
+    },
+    {
+      "month": "2024-03",
+      "index_orig": 7064.43,
+      "index_rebased_2020_01": 129.3807,
+      "var_pct_mensal": 0.19
+    },
+    {
+      "month": "2024-04",
+      "index_orig": 7090.57,
+      "index_rebased_2020_01": 129.8594,
+      "var_pct_mensal": 0.37
+    },
+    {
+      "month": "2024-05",
+      "index_orig": 7123.19,
+      "index_rebased_2020_01": 130.4568,
+      "var_pct_mensal": 0.46
+    },
+    {
+      "month": "2024-06",
+      "index_orig": 7141.0,
+      "index_rebased_2020_01": 130.783,
+      "var_pct_mensal": 0.25
+    },
+    {
+      "month": "2024-07",
+      "index_orig": 7159.57,
+      "index_rebased_2020_01": 131.1231,
+      "var_pct_mensal": 0.26
+    },
+    {
+      "month": "2024-08",
+      "index_orig": 7149.55,
+      "index_rebased_2020_01": 130.9396,
+      "var_pct_mensal": -0.14
+    },
+    {
+      "month": "2024-09",
+      "index_orig": 7183.87,
+      "index_rebased_2020_01": 131.5681,
+      "var_pct_mensal": 0.48
+    },
+    {
+      "month": "2024-10",
+      "index_orig": 7227.69,
+      "index_rebased_2020_01": 132.3707,
+      "var_pct_mensal": 0.61
+    },
+    {
+      "month": "2024-11",
+      "index_orig": 7251.54,
+      "index_rebased_2020_01": 132.8075,
+      "var_pct_mensal": 0.33
+    },
+    {
+      "month": "2024-12",
+      "index_orig": 7286.35,
+      "index_rebased_2020_01": 133.445,
+      "var_pct_mensal": 0.48
+    },
+    {
+      "month": "2025-01",
+      "index_orig": 7286.35,
+      "index_rebased_2020_01": 133.445,
+      "var_pct_mensal": 0.0
+    },
+    {
+      "month": "2025-02",
+      "index_orig": 7394.19,
+      "index_rebased_2020_01": 135.42,
+      "var_pct_mensal": 1.48
+    },
+    {
+      "month": "2025-03",
+      "index_orig": 7431.9,
+      "index_rebased_2020_01": 136.1106,
+      "var_pct_mensal": 0.51
+    },
+    {
+      "month": "2025-04",
+      "index_orig": 7467.57,
+      "index_rebased_2020_01": 136.7639,
+      "var_pct_mensal": 0.48
+    },
+    {
+      "month": "2025-05",
+      "index_orig": 7493.71,
+      "index_rebased_2020_01": 137.2427,
+      "var_pct_mensal": 0.35
+    },
+    {
+      "month": "2025-06",
+      "index_orig": 7510.95,
+      "index_rebased_2020_01": 137.5584,
+      "var_pct_mensal": 0.23
+    },
+    {
+      "month": "2025-07",
+      "index_orig": 7526.72,
+      "index_rebased_2020_01": 137.8472,
+      "var_pct_mensal": 0.21
+    },
+    {
+      "month": "2025-08",
+      "index_orig": 7510.91,
+      "index_rebased_2020_01": 137.5577,
+      "var_pct_mensal": -0.21
+    },
+    {
+      "month": "2025-09",
+      "index_orig": 7549.97,
+      "index_rebased_2020_01": 138.273,
+      "var_pct_mensal": 0.52
+    },
+    {
+      "month": "2025-10",
+      "index_orig": 7552.23,
+      "index_rebased_2020_01": 138.3144,
+      "var_pct_mensal": 0.03
+    },
+    {
+      "month": "2025-11",
+      "index_orig": 7554.5,
+      "index_rebased_2020_01": 138.356,
+      "var_pct_mensal": 0.03
+    },
+    {
+      "month": "2025-12",
+      "index_orig": 7570.36,
+      "index_rebased_2020_01": 138.6465,
+      "var_pct_mensal": 0.21
+    },
+    {
+      "month": "2026-01",
+      "index_orig": 7599.88,
+      "index_rebased_2020_01": 139.1871,
+      "var_pct_mensal": 0.39
+    },
+    {
+      "month": "2026-02",
+      "index_orig": 7642.44,
+      "index_rebased_2020_01": 139.9666,
+      "var_pct_mensal": 0.56
+    },
+    {
+      "month": "2026-03",
+      "index_orig": 7711.99,
+      "index_rebased_2020_01": 141.2403,
+      "var_pct_mensal": 0.91
+    },
+    {
+      "month": "2026-04",
+      "index_orig": 7774.46,
+      "index_rebased_2020_01": 142.3844,
+      "var_pct_mensal": 0.81
+    }
+  ]
+}

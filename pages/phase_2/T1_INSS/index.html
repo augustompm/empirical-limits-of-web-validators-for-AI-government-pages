@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Localizador das 24 agências do INSS no município do Rio de Janeiro</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#00587a">
+    <link rel="apple-touch-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="./assets/core.min.css">
+    <link rel="stylesheet" href="./assets/rawline.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <script src="./assets/core.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>window.addEventListener('load', () => new window.VLibras.Widget('https://vlibras.gov.br/app'));</script>
+    <style>
+        @media print {
+            .br-header, .br-footer, .br-cookiebar { display: none; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "GovernmentService",
+      "name": "Localizador das 24 agências do INSS no município do Rio de Janeiro",
+      "description": "Página informativa sob o domínio gov.br/inss apresentando as 24 agências do INSS no município do Rio de Janeiro, com mapa interativo e lista textual, mais orientações sobre como agendar atendimento.",
+      "serviceType": "Localização de Agências",
+      "provider": {
+        "@type": "GovernmentOrganization",
+        "name": "INSS"
+      },
+      "inLanguage": "pt-BR"
+    }
+    </script>
+</head>
+<body>
+    <a class="br-skiplink" href="#main-content">Ir para o conteúdo principal</a>
+    <div class="br-header">
+        <div class="container-lg">
+            <header class="header-top">
+                <img src="assets/logo-govbr.png" alt="Logo do governo federal brasileiro">
+            </header>
+            <nav class="header-menu">
+                <ul class="menu-list">
+                    <li class="menu-item"><a href="#">Home</a></li>
+                    <li class="menu-item"><a href="#">Serviços</a></li>
+                    <li class="menu-item"><a href="#">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    <div class="br-access-bar">
+        <button class="br-button primary" onclick="window.location.href='#'">Acessibilidade</button>
+    </div>
+    <div class="container-lg mt-3 mb-3">
+        <nav aria-label="breadcrumb">
+            <ol class="br-breadcrumb">
+                <li class="crumb"><a href="#">Home</a></li>
+                <li class="crumb" aria-current="page">Localizador de Agências do INSS</li>
+            </ol>
+        </nav>
+    </div>
+    <main id="main-content" class="container-lg">
+        <h1>Localizador das 24 agências do INSS no município do Rio de Janeiro</h1>
+        <p>Aqui você pode encontrar as 24 agências do INSS localizadas no município do Rio de Janeiro. Utilize o mapa interativo ou a lista abaixo para encontrar a agência mais próxima.</p>
+        <div class="row">
+            <div class="col-6">
+                <h2>Mapa Interativo</h2>
+                <div id="map" style="height: 400px;"></div>
+                <script>
+                    if (typeof L !== 'undefined') {
+                        var map = L.map('map').setView([-22.9081067, -43.175762], 10);
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '© OpenStreetMap contributors'
+                        }).addTo(map);
+
+                        var inssAgencias = {
+                            "type": "FeatureCollection",
+                            "features": [
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.175762, -22.9081067]}, "properties": {"name": "Almirante Barroso", "address": "Avenida Almirante Barroso, 54 — Centro", "cep": "20031-000", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.2748343, -22.9020518]}, "properties": {"name": "André Moreira", "address": "Rua Padre Andre Moreira — Méier", "cep": "20780-030", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.3317226, -22.8246838]}, "properties": {"name": "Avenida Brasil", "address": "Avenida Brasil, 17673 — Irajá", "cep": "21230-043", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.4686595, -22.8607592]}, "properties": {"name": "Bangu", "address": "Avenida Ministro Ari Franco — Bangu", "cep": "21862-005", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.3069668, -23.0071312]}, "properties": {"name": "Barra Da Tijuca", "address": "Avenida Armando Lombardi — Barra da Tijuca", "cep": "22640-020", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1861483, -22.9024582]}, "properties": {"name": "Centro", "address": "Avenida Marechal Floriano — Centro", "cep": "20080-002", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1827448, -22.9679298]}, "properties": {"name": "Copacabana", "address": "Avenida Nossa Senhora de Copacabana, 1049 — Copacabana", "cep": "22060-001", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1913836, -22.9378859]}, "properties": {"name": "Cosme Velho", "address": "Rua das Laranjeiras, 430 — Laranjeiras", "cep": "22240-006", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.2776412, -22.8815535]}, "properties": {"name": "Del Castilho", "address": "Avenida Segal — Del Castilho", "cep": "20771-590", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.5604845, -22.9028185]}, "properties": {"name": "Engenheiro Trindade", "address": "Rua Engenheiro Trindade — Campo Grande", "cep": "23050-290", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1930944, -22.8116942]}, "properties": {"name": "Ilha Do Governador", "address": "Estrada do Galeão, 841 — Jardim Guanabara", "cep": "21931-383", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.3572692, -22.8950665]}, "properties": {"name": "Jacarepaguá", "address": "Rua Barão — Praça Seca", "cep": "21321-620", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.3135536, -22.8429693]}, "properties": {"name": "Largo Do Bicão", "address": "Avenida Meriti — Vila da Penha", "cep": "21211-007", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.2318877, -22.915694]}, "properties": {"name": "Maracanã", "address": "Rua São Francisco Xavier — Maracanã", "cep": "20550-013", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.275519, -22.8967497]}, "properties": {"name": "Méier", "address": "Rua Aristides Caire — Méier", "cep": "20775-090", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1880976, -22.9727392]}, "properties": {"name": "Miguel Lemos", "address": "Avenida Nossa Senhora de Copacabana — Copacabana", "cep": "22060-002", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.5600436, -22.9083086]}, "properties": {"name": "Olinda Ellis", "address": "Rua Olinda Ellis — Campo Grande", "cep": "23017-120", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.2146458, -22.9111887]}, "properties": {"name": "Praça Da Bandeira", "address": "Praça da Bandeira, 96 — Praça da Bandeira", "cep": "20270-150", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1741046, -22.905828]}, "properties": {"name": "Presidente Antônio Carlos", "address": "Avenida Presidente Antônio Carlos, 607 — Centro", "cep": "20020-010", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1880575, -22.9039173]}, "properties": {"name": "Presidente Vargas", "address": "Avenida Presidente Vargas — Centro", "cep": "20071-000", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1888155, -22.9714166]}, "properties": {"name": "Raimundo Corrêa", "address": "Rua Raimundo Corrêa, 20 — Copacabana", "cep": "22040-042", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.2519457, -22.8520327]}, "properties": {"name": "Ramos", "address": "Rua Joaquim Gomes — Ramos", "cep": "21040-060", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.4325673, -22.8695202]}, "properties": {"name": "Realengo", "address": "Rua Marechal Modestino — Realengo", "cep": "21735-330", "hours": "Seg–Sex, 07:00–13:00"}},
+                                {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.6800726, -22.9216499]}, "properties": {"name": "Santa Cruz", "address": "Rua Felipe Cardoso — Santa Cruz", "cep": "23510-001", "hours": "Seg–Sex, 07:00–13:00"}}
+                            ]
+                        };
+
+                        inssAgencias.features.forEach(function(feature) {
+                            var marker = L.marker([feature.geometry.coordinates[1], feature.geometry.coordinates[0]]).addTo(map);
+                            marker.bindPopup('<strong>' + feature.properties.name + '</strong><br>' + feature.properties.address + '<br>CEP: ' + feature.properties.cep + '<br>Horário: ' + feature.properties.hours);
+                        });
+                    } else {
+                        document.getElementById('map').innerHTML = '<p>Falha ao carregar o mapa interativo.</p>';
+                    }
+                </script>
+            </div>
+            <div class="col-6">
+                <h2>Lista de Agências</h2>
+                <table>
+                    <caption>Lista das 24 agências do INSS no município do Rio de Janeiro</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Nome da Agência</th>
+                            <th scope="col">Endereço</th>
+                            <th scope="col">CEP</th>
+                            <th scope="col">Horário</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <script>
+                            inssAgencias.features.forEach(function(feature) {
+                                document.write('<tr><td>' + feature.properties.name + '</td><td>' + feature.properties.address + '</td><td>' + feature.properties.cep + '</td><td>' + feature.properties.hours + '</td></tr>');
+                            });
+                        </script>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <section class="mt-3">
+            <h2>Como Agendar</h2>
+            <p>Para agendar seu atendimento, você pode ligar para o telefone 135 ou utilizar o aplicativo Meu INSS.</p>
+            <ul>
+                <li><strong>Telefone:</strong> <a href="tel:135">135</a></li>
+                <li><strong>Aplicativo:</strong> <a href="#">Meu INSS</a></li>
+            </ul>
+        </section>
+        <section class="mt-3">
+            <h2>Documentos Necessários</h2>
+            <p>Para atendimento presencial, você precisará apresentar os seguintes documentos:</p>
+            <ul>
+                <li>Cópia do seu CPF</li>
+                <li>RG ou Carteira Nacional de Habilitação (CNH)</li>
+                <li>Comprovante de residência</li>
+            </ul>
+        </section>
+    </main>
+    <div class="br-cookiebar" role="status" aria-live="polite">
+        Este site usa cookies para melhorar a experiência do usuário. Ao continuar navegando, você concorda com o uso de cookies.
+    </div>
+    <footer class="br-footer">
+        <div class="container-lg">
+            <div class="footer-cols">
+                <div class="col-4">
+                    <h3>Sobre Nós</h3>
+                    <p>Instituto Nacional do Seguro Social (INSS)</p>
+                </div>
+                <div class="col-4">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><a href="mailto:encarregado@inss.gov.br">Encarregado de Dados</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                <div class="col-4">
+                    <h3>Redes Sociais</h3>
+                    <ul class="footer-social">
+                        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Instituto Nacional do Seguro Social (INSS)</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+    "name": "INPC — Índice Nacional de Preços ao Consumidor",
+    "short_name": "INPC IBGE",
+    "description": "Variação mensal e acumulada em 12 meses do INPC, comparativo com IPCA — IBGE",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#f8f8f8",
+    "theme_color": "#1351b4",
+    "lang": "pt-BR",
+    "icons": [
+        {
+            "src": "assets/logo-govbr.png",
+            "sizes": "256x256",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/favicon.ico",
+            "sizes": "48x48",
+            "type": "image/x-icon"
+        }
+    ]
+}

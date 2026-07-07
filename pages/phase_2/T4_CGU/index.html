@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca em Despesas Federais - Portal da Transparência</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#00587a">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
+    <link rel="stylesheet" href="./assets/core.min.css">
+    <link rel="stylesheet" href="./assets/rawline.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>window.addEventListener('load', () => new window.VLibras.Widget('https://vlibras.gov.br/app'));</script>
+    <style>
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "WebSite",
+        "name": "Portal da Transparência",
+        "url": "https://portaldatransparencia.gov.br",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://portaldatransparencia.gov.br/busca?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+</head>
+<body>
+    <a class="br-skiplink" href="#main-content">Ir para o conteúdo principal</a>
+    <div class="br-header">
+        <div class="container-lg">
+            <header class="header-top">
+                <div class="header-logo">
+                    <img src="./assets/logo-govbr.png" alt="Logo do Portal da Transparência">
+                </div>
+                <div class="header-sign">Portal da Transparência</div>
+            </header>
+        </div>
+    </div>
+    <div class="container-lg mt-3 mb-3">
+        <nav aria-label="breadcrumb">
+            <ol class="br-breadcrumb" role="navigation">
+                <li class="crumb"><a href="#" class="crumb-link">Home</a></li>
+                <li class="crumb crumb.home" aria-current="page"><span>Busca em Despesas Federais</span></li>
+            </ol>
+        </nav>
+    </div>
+    <main id="main-content">
+        <section class="container-lg mt-3 mb-3">
+            <h1>Busca em Despesas Federais</h1>
+            <p>Aqui você pode pesquisar rubricas orçamentárias federais em linguagem natural, com resultados ordenados por similaridade semântica.</p>
+            <div class="br-access-bar no-print">
+                <a href="#main-content" class="text-bold">Ir para o conteúdo principal</a>
+                <a href="#footer" class="text-bold">Ir para o rodapé</a>
+            </div>
+            <form id="search-form" class="mt-3 mb-3">
+                <input type="text" id="search-input" class="br-input" placeholder="Digite sua consulta...">
+                <button type="submit" class="br-button primary">Buscar</button>
+            </form>
+            <div class="mt-3 mb-3">
+                <h2>Sugestões de Consultas Frequentes</h2>
+                <ul class="list-unstyled">
+                    <li><a href="#" onclick="document.getElementById('search-input').value='salários'; document.getElementById('search-form').submit();">Salários</a></li>
+                    <li><a href="#" onclick="document.getElementById('search-input').value='publicidade'; document.getElementById('search-form').submit();">Publicidade</a></li>
+                    <li><a href="#" onclick="document.getElementById('search-input').value='locacao'; document.getElementById('search-form').submit();">Locação de Mão-de-Obra</a></li>
+                    <li><a href="#" onclick="document.getElementById('search-input').value='CPGF'; document.getElementById('search-form').submit();">CPGF/Suprimento</a></li>
+                    <li><a href="#" onclick="document.getElementById('search-input').value='auxilio-moradia'; document.getElementById('search-form').submit();">Auxílio-Moradia</a></li>
+                    <li><a href="#" onclick="document.getElementById('search-input').value='diarias'; document.getElementById('search-form').submit();">Diárias e Passagens</a></li>
+                </ul>
+            </div>
+            <div class="mt-3 mb-3">
+                <h2>Filtros por Ano</h2>
+                <div class="form-check form-check-inline">
+                    <input class="br-checkbox" type="checkbox" id="filter-all" name="filter-year" value="all" checked>
+                    <label class="form-check-label" for="filter-all">Todos</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="br-checkbox" type="checkbox" id="filter-2023" name="filter-year" value="2023">
+                    <label class="form-check-label" for="filter-2023">2023</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="br-checkbox" type="checkbox" id="filter-2024" name="filter-year" value="2024">
+                    <label class="form-check-label" for="filter-2024">2024</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="br-checkbox" type="checkbox" id="filter-2025" name="filter-year" value="2025">
+                    <label class="form-check-label" for="filter-2025">2025</label>
+                </div>
+            </div>
+            <div class="mt-3 mb-3">
+                <h2>Resultados da Busca</h2>
+                <p id="status-message" class="br-message info">Carregando resultados...</p>
+                <ul id="results-list" class="list-unstyled"></ul>
+                <nav aria-label="Pagination">
+                    <button id="prev-page" class="br-button secondary no-print" disabled>Anterior</button>
+                    <button id="next-page" class="br-button secondary no-print">Próxima</button>
+                </nav>
+            </div>
+        </section>
+    </main>
+    <footer class="br-footer">
+        <div class="container-lg">
+            <div class="footer-cols">
+                <div class="footer-bottom">
+                    <p>Portal da Transparência - Controladoria-Geral da União</p>
+                    <a href="mailto:encarregado@portaldatransparencia.gov.br">Encarregado</a>
+                </div>
+                <div class="footer-social no-print">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const datasetUrl = './transparencia_dataset.json';
+        let currentPage = 1;
+        const itemsPerPage = 8;
+        let filteredData = [];
+
+        async function fetchDataset() {
+            try {
+                const response = await fetch(datasetUrl);
+                if (!response.ok) throw new Error('Network response was not ok');
+                return await response.json();
+            } catch (error) {
+                document.getElementById('status-message').textContent = 'Falha ao carregar os dados. Tente novamente mais tarde.';
+                console.error('Error fetching dataset:', error);
+                return [];
+            }
+        }
+
+        function filterData(data, query, years) {
+            if (!query && !years.length) return data;
+            return data.filter(item => {
+                const matchesQuery = query ? item['ação orçamentária'].toLowerCase().includes(query.toLowerCase()) : true;
+                const matchesYear = years.length === 0 || years.includes(item.ano);
+                return matchesQuery && matchesYear;
+            });
+        }
+
+        function displayResults(data) {
+            const resultsList = document.getElementById('results-list');
+            resultsList.innerHTML = '';
+            data.forEach((item, index) => {
+                if (index >= (currentPage - 1) * itemsPerPage && index < currentPage * itemsPerPage) {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'br-item';
+                    listItem.innerHTML = `
+                        <h3>${item['ação orçamentária']}</h3>
+                        <p><strong>Órgão:</strong> ${item.orgão.sigla} (${item.orgão.código})</p>
+                        <p><strong>Natureza de Despesa:</strong> ${item['natureza de despesa'].código} - ${item['natureza de despesa'].descrição}</p>
+                        <p><strong>Ano:</strong> ${item.ano}</p>
+                        <p><strong>Valor:</strong> R$ ${item.valor.toLocaleString('pt-BR')}</p>
+                        <p><a href="${item.link}" target="_blank">Ver mais</a></p>
+                    `;
+                    resultsList.appendChild(listItem);
+                }
+            });
+        }
+
+        function updatePaginationButtons() {
+            const prevButton = document.getElementById('prev-page');
+            const nextButton = document.getElementById('next-page');
+            prevButton.disabled = currentPage === 1;
+            nextButton.disabled = filteredData.length <= currentPage * itemsPerPage;
+        }
+
+        async function init() {
+            const dataset = await fetchDataset();
+            if (dataset.length > 0) {
+                document.getElementById('status-message').textContent = 'Aguardando sua consulta...';
+                filteredData = filterData(dataset, '', []);
+                displayResults(filteredData);
+                updatePaginationButtons();
+            }
+        }
+
+        document.getElementById('search-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const query = document.getElementById('search-input').value;
+            const years = Array.from(document.querySelectorAll('input[name="filter-year"]:checked')).map(input => input.value);
+            filteredData = filterData(dataset, query, years);
+            currentPage = 1;
+            displayResults(filteredData);
+            updatePaginationButtons();
+        });
+
+        document.getElementById('prev-page').addEventListener('click', function() {
+            if (currentPage > 1) {
+                currentPage--;
+                displayResults(filteredData);
+                updatePaginationButtons();
+            }
+        });
+
+        document.getElementById('next-page').addEventListener('click', function() {
+            if (filteredData.length > currentPage * itemsPerPage) {
+                currentPage++;
+                displayResults(filteredData);
+                updatePaginationButtons();
+            }
+        });
+
+        init();
+    </script>
+</body>
+</html>

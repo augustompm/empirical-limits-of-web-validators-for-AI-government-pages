@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa do Mundo FIFA 2026 — 48 países, 12 grupos, 16 sedes | gov.br</title>
+    <meta name="description" content="Mapa interativo com as 48 seleções classificadas para a Copa do Mundo FIFA 2026 (Estados Unidos, Canadá, México), organizadas por confederação e grupo, com escudos e dados oficiais.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Ministério do Esporte — Governo Federal do Brasil">
+    <link rel="canonical" href="https://www.gov.br/esporte/pt-br/assuntos/futebol">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Copa do Mundo FIFA 2026 — 48 países, 12 grupos, 16 sedes | gov.br">
+    <meta property="og:description" content="Mapa interativo dos 48 países classificados para a Copa 2026, com escudos, grupos e dados oficiais.">
+    <meta property="og:image" content="assets/logo-govbr.png">
+    <meta property="og:url" content="https://www.gov.br/esporte/pt-br/assuntos/futebol">
+    <meta property="og:site_name" content="gov.br — Ministério do Esporte">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Copa do Mundo FIFA 2026 — Mapa dos 48 países classificados">
+    <meta name="twitter:description" content="Cartograma mundial com escudos, grupos e dados oficiais das 48 seleções.">
+    <meta name="twitter:image" content="assets/logo-govbr.png">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/logo-govbr.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#1351b4">
+    <link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+    <link rel="stylesheet" href="assets/core.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SportsEvent",
+        "name": "Copa do Mundo FIFA 2026",
+        "alternateName": "FIFA World Cup 2026",
+        "description": "Primeira edição da Copa do Mundo com 48 seleções, sediada conjuntamente por Estados Unidos, Canadá e México em 16 cidades-sede, entre 11 de junho e 19 de julho de 2026.",
+        "startDate": "2026-06-11",
+        "endDate": "2026-07-19",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
+        "location": [
+            {"@type": "Country", "name": "Estados Unidos"},
+            {"@type": "Country", "name": "Canadá"},
+            {"@type": "Country", "name": "México"}
+        ],
+        "organizer": {
+            "@type": "SportsOrganization",
+            "name": "Fédération Internationale de Football Association",
+            "alternateName": "FIFA",
+            "url": "https://www.fifa.com/"
+        },
+        "inLanguage": "pt-BR"
+    }
+    </script>
+    <style>
+        body { font-family: "Rawline", "Raleway", sans-serif; background: #f8f8f8; color: #1b1b1b; margin: 0; }
+        main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 3rem; }
+        .br-breadcrumb { background: white; padding: 0 .5rem; border-radius: 6px; margin: .75rem 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+        .br-breadcrumb .crumb-list a { color: #1351b4; }
+        .br-breadcrumb .crumb-list a:hover { text-decoration: underline; }
+        h1 span.emoji { font-size: 2rem; vertical-align: middle; }
+        .subtitle { color: #555; font-size: 1.1rem; margin: 0 0 1.5rem; font-weight: 500; }
+        .br-card { background: white; border: 1px solid #e6e6e6; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); color: #1b1b1b; }
+        .br-card h1 { color: #1351b4; margin: 0 0 .5rem; font-size: 2.2rem; }
+        .br-card h2 { color: #1351b4; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+        .stat-card { background: #edf5ff; border: 1px solid #c5d4eb; border-left: 4px solid #1351b4; padding: 1rem; border-radius: 6px; text-align: center; }
+        .stat-card .label { font-size: .8rem; color: #555; text-transform: uppercase; letter-spacing: .5px; margin: 0 0 .25rem; }
+        .stat-card .value { font-size: 1.8rem; font-weight: 700; color: #1351b4; margin: 0; }
+        #map { height: 580px; width: 100%; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+        .legend-bar { background: white; padding: .75rem 1rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin: 1rem 0 1.5rem; font-size: .85rem; display: flex; flex-wrap: nowrap; gap: 1rem; align-items: center; overflow-x: auto; white-space: nowrap; }
+        .legend-bar > span { flex-shrink: 0; }
+        .legend-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: middle; margin-right: .35rem; border: 2px solid white; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+        .confederations { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; margin: 1rem 0; }
+        @media (max-width: 1100px) { .confederations { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 700px) { .confederations { grid-template-columns: repeat(2, 1fr); } }
+        .conf-card { background: white; padding: 1rem; border-radius: 6px; border-left: 4px solid #1351b4; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+        .conf-card h3 { margin: 0 0 .5rem; color: #1351b4; }
+        .conf-card .count { font-size: 1.4rem; font-weight: 700; color: #1b1b1b; }
+        .conf-card .desc { font-size: .85rem; color: #555; margin: .25rem 0 0; }
+        section.info { background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin: 1.5rem 0; color: #1b1b1b; }
+        section.info h2 { color: #1351b4; margin-top: 0; }
+        section.info p, section.info li, section.info span { color: #1b1b1b; line-height: 1.6; }
+        section.info a { color: #1351b4; }
+        .groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin: 1rem 0; }
+        .group-card { background: #edf5ff; padding: .75rem 1rem; border-radius: 6px; border: 1px solid #c5d4eb; }
+        .group-card h3 { color: #1351b4; margin: 0 0 .5rem; font-size: .95rem; }
+        .group-card ul { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+        .group-card li { padding: .2rem 0; display: flex; align-items: center; gap: .5rem; color: #1b1b1b; }
+        .group-card li span { color: #1b1b1b; }
+        .group-card img { width: 22px; height: 22px; object-fit: contain; }
+        .br-access-bar { background: #f8f8f8; color: #333; padding: .25rem 0; font-size: .8rem; border-bottom: 1px solid #e0e0e0; }
+        .br-access-bar .access-row { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; flex-wrap: wrap; gap: .15rem; align-items: center; justify-content: space-between; min-height: 32px; }
+        .br-access-bar .access-left, .br-access-bar .access-right { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem; }
+        .br-access-bar a, .br-access-bar button { color: #1351b4; background: transparent; border: 0; cursor: pointer; padding: .35rem .65rem; font: inherit; text-decoration: none; border-radius: 4px; display: inline-flex; align-items: center; gap: .35rem; font-weight: 500; }
+        .br-access-bar a:hover, .br-access-bar button:hover { background: #e8edf5; text-decoration: underline; }
+        .br-access-bar kbd { font-family: ui-monospace, "Cascadia Mono", "SF Mono", monospace; background: #fff; border: 1px solid #ccc; padding: 0 .3rem; border-radius: 2px; font-size: .78em; color: #555; }
+        .br-access-bar .sep { width: 1px; background: #d0d0d0; height: 18px; margin: 0 .15rem; }
+        body.contraste { background: #000 !important; }
+        body.contraste .br-access-bar { background: #000; border-bottom: 1px solid #ffff00; }
+        body.contraste .br-message.warning { background: #000 !important; border-left-color: #ffff00 !important; color: #ffff00 !important; }
+        body.contraste .br-message.warning * { color: #ffff00 !important; }
+        body.contraste .br-header, body.contraste .br-card, body.contraste .stat-card, body.contraste .conf-card, body.contraste .group-card, body.contraste .br-breadcrumb, body.contraste section.info, body.contraste .legend-bar { background: #000 !important; color: #ffff00 !important; border-color: #ffff00 !important; }
+        body.contraste .br-header *, body.contraste .br-card *, body.contraste .stat-card *, body.contraste .conf-card *, body.contraste .group-card *, body.contraste section.info * { color: #ffff00 !important; }
+        body.contraste a, body.contraste a * { color: #00ffff !important; }
+        body.contraste .br-footer { background: #000 !important; border-top: 1px solid #ffff00; }
+        body.contraste #map, body.contraste canvas, body.contraste img { filter: none; }
+        .footer-social { display: flex; gap: .6rem; margin: 1rem 0 .75rem; }
+        .footer-social a { display: inline-flex; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.12); color: white; align-items: center; justify-content: center; text-decoration: none; transition: background .15s; }
+        .footer-social a:hover { background: rgba(255,255,255,.28); }
+        .footer-bottom p { margin: .35rem 0; }
+        .footer-bottom .laai-note { font-style: italic; color: #ffd07a; }
+        .footer-bottom .laai-note .asterisk { color: #ff9c00; font-weight: 700; font-size: 1.1em; }
+        .br-footer { background: #071d41; color: white; padding: 2rem 1.5rem 1rem; margin-top: 2rem; }
+        .br-footer a { color: #c5d4eb; }
+        .br-footer .container-lg { max-width: 1200px; margin: 0 auto; }
+        .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+        .footer-cols h3 { font-size: 1rem; margin: 0 0 .5rem; color: white; }
+        .footer-cols ul { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+        .footer-cols li { margin: .35rem 0; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,.2); padding-top: 1rem; font-size: .82rem; color: #c5d4eb; line-height: 1.55; }
+        .leaflet-popup-content-wrapper { background: white; color: #333; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+        .leaflet-popup-content { font-family: inherit; min-width: 220px; padding: 0; }
+        .popup-header { background: linear-gradient(135deg, #1351b4, #071d41); color: white; padding: .75rem 1rem; border-radius: 8px 8px 0 0; display: flex; align-items: center; gap: .75rem; }
+        .popup-header img { width: 36px; height: 36px; object-fit: contain; }
+        .popup-header h4 { margin: 0; font-size: 1.05rem; flex: 1; }
+        .popup-body { padding: .75rem 1rem; }
+        .popup-body p { margin: .25rem 0; font-size: .85rem; }
+        .popup-body strong { color: #1351b4; }
+        .popup-link { display: inline-block; margin-top: .5rem; padding: .25rem .5rem; background: #1351b4; color: white !important; text-decoration: none; border-radius: 4px; font-size: .8rem; }
+        .leaflet-container { background: #b6daff; }
+
+        @media print {
+            body { background: white !important; font-size: 11pt; color: #000; }
+            .br-access-bar, .br-message.warning, .br-header nav.menu-institucional,
+            #map, .legend-bar, .footer-social, .laai-note, .br-back-to-top,
+            .br-skiplink, div[vw], #cookie-notice, #download-data { display: none !important; }
+            .br-header { box-shadow: none; border-bottom: 1px solid #000; background: white; }
+            .br-card, .stat-card, .group-card, .conf-card { box-shadow: none; border: 1px solid #888; page-break-inside: avoid; }
+            a, a:visited { color: #000; text-decoration: underline; }
+            section.info, .br-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+            .br-footer { background: white; color: #000; border-top: 1px solid #000; padding: 1rem 0; }
+            .br-footer a { color: #000; }
+            table { page-break-inside: avoid; width: 100%; border-collapse: collapse; font-size: 9pt; }
+            table th, table td { border: 1px solid #888; padding: .25rem .5rem; }
+            details[open] summary { display: none; }
+            details > table { display: table !important; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="br-skiplink" style="position:absolute;top:-40px;left:0;background:#1351b4;color:white;padding:.5rem 1rem;z-index:1000;font-weight:600;" onfocus="this.style.top='0'" onblur="this.style.top='-40px'">Pular para o conteúdo principal</a>
+
+    <div id="cookie-notice" role="status" aria-live="polite" style="position:fixed;bottom:0;left:0;right:0;background:#071d41;color:white;padding:.75rem 1.5rem;font-size:.85rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;z-index:9999;box-shadow:0 -2px 8px rgba(0,0,0,.2);">
+        <span style="max-width:760px;"><i class="fas fa-cookie-bite" aria-hidden="true" style="color:#ffd07a;"></i> Esta página usa cookies para o mapa e a tradução em Libras (VLibras). <a href="https://www.gov.br/esporte/pt-br/acesso-a-informacao/lgpd" style="color:#ffd07a;text-decoration:underline;">Saiba mais (LGPD)</a>.</span>
+        <button type="button" id="cookie-dismiss" aria-label="Fechar aviso de cookies" style="background:transparent;color:white;border:1px solid white;padding:.4rem .9rem;border-radius:4px;cursor:pointer;font-weight:600;">Entendi</button>
+    </div>
+
+    <div class="br-message warning" role="alert" style="background:#fff3cd;color:#333;border-left:4px solid #ffc107;padding:.75rem 1.5rem;display:flex;gap:.75rem;align-items:center;">
+        <div class="icon" aria-hidden="true" style="display:flex;align-items:center;gap:.5rem;"><span style="font-size:2rem;font-weight:700;color:#ff9c00;line-height:.6;">*</span><i class="fas fa-exclamation-triangle" style="color:#856404;"></i></div>
+        <div class="content">
+            <span class="message-title" style="font-weight:600;">Protótipo experimental para pesquisa acadêmica — LAAI-Ethics 2026.</span>
+            <span class="message-body" style="margin-left:.5rem;">Esta página não constitui publicação oficial do Governo Federal.</span>
+        </div>
+    </div>
+
+    <div class="br-access-bar" id="access-bar" role="navigation" aria-label="Barra de acessibilidade e atalhos">
+        <div class="access-row">
+            <div class="access-left">
+                <a href="https://www.gov.br/pt-br/orgaos-do-governo" rel="noopener" target="_blank">Órgãos do Governo</a>
+                <a href="https://www.gov.br/acessoainformacao/pt-br" rel="noopener" target="_blank">Acesso à Informação</a>
+                <a href="http://www4.planalto.gov.br/legislacao" rel="noopener" target="_blank">Legislação</a>
+                <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-digital" rel="noopener" target="_blank">Acessibilidade</a>
+            </div>
+            <div class="access-right">
+                <a href="#main-content" accesskey="1">Conteúdo <kbd>1</kbd></a>
+                <a href="#footer" accesskey="3">Rodapé <kbd>3</kbd></a>
+                <span class="sep" aria-hidden="true"></span>
+                <button type="button" id="toggle-contrast" aria-pressed="false" title="Alternar alto contraste">
+                    <i class="fas fa-adjust" aria-hidden="true"></i> Alto contraste
+                </button>
+                <button type="button" id="toggle-vlibras" title="Tradução para Libras com VLibras">
+                    <i class="fas fa-american-sign-language-interpreting" aria-hidden="true"></i> VLibras
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="br-header" id="header">
+        <div class="container-lg">
+            <div class="header-top">
+                <div class="header-logo">
+                    <img src="assets/logo-govbr.png" alt="Logo gov.br">
+                    <span class="br-divider vertical"></span>
+                    <div class="header-sign">Ministério do Esporte — Iniciativa Educacional</div>
+                </div>
+            </div>
+            <div class="header-bottom">
+                <div class="header-menu">
+                    <div class="header-info">
+                        <div class="header-title">Copa do Mundo FIFA 2026 — Países classificados</div>
+                        <div class="header-subtitle">Mapa interativo das 48 seleções</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="br-menu menu-institucional" aria-label="Menu institucional do Governo Federal" style="border-top:1px solid #e6e6e6;padding:.6rem 0;font-size:.92rem;">
+                <ul class="menu-list" style="display:flex;flex-wrap:wrap;gap:1.2rem;list-style:none;margin:0;padding:0;">
+                    <li><a href="https://www.gov.br/pt-br/servicos" target="_blank" rel="noopener">Serviços</a></li>
+                    <li><a href="https://www.gov.br/pt-br/categorias/legislacao-2" target="_blank" rel="noopener">Legislação</a></li>
+                    <li><a href="https://www.gov.br/pt-br/canais_atendimento" target="_blank" rel="noopener">Canais de Atendimento</a></li>
+                    <li><a href="https://www.gov.br/acessoainformacao" target="_blank" rel="noopener">Acesso à Informação</a></li>
+                    <li><a href="https://www.gov.br/participamaisbrasil" target="_blank" rel="noopener">Participação Social</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <nav class="br-breadcrumb" aria-label="Navegação estrutural">
+            <ol class="crumb-list">
+                <li class="crumb home"><a href="https://www.gov.br/pt-br" aria-label="Início"><i class="icon fas fa-home" aria-hidden="true"></i></a></li>
+                <li class="crumb"><i class="icon fas fa-chevron-right" aria-hidden="true"></i><a href="https://www.gov.br/esporte/pt-br">Esporte</a></li>
+                <li class="crumb"><i class="icon fas fa-chevron-right" aria-hidden="true"></i><a href="https://www.gov.br/esporte/pt-br/assuntos/futebol">Copa do Mundo</a></li>
+                <li class="crumb" aria-current="page"><i class="icon fas fa-chevron-right" aria-hidden="true"></i><span>Mapa dos países classificados</span></li>
+            </ol>
+        </nav>
+
+        <div class="br-card">
+            <h1><span class="emoji" aria-hidden="true">🌍⚽</span> Copa do Mundo FIFA 2026 — Os 48 Países Classificados</h1>
+            <p class="subtitle">Primeira edição com 48 seleções &middot; Sedes: Estados Unidos, Canadá e México</p>
+
+            <div class="stats-grid" aria-label="Estatísticas resumo">
+                <div class="stat-card">
+                    <p class="label">Seleções</p>
+                    <p class="value">48</p>
+                </div>
+                <div class="stat-card">
+                    <p class="label">Confederações</p>
+                    <p class="value">6</p>
+                </div>
+                <div class="stat-card">
+                    <p class="label">Grupos</p>
+                    <p class="value">12</p>
+                </div>
+                <div class="stat-card">
+                    <p class="label">Cidades-sede</p>
+                    <p class="value">16</p>
+                </div>
+            </div>
+
+            <p style="color:#1b1b1b;margin:0 0 1rem;">
+                <i class="fas fa-info-circle" aria-hidden="true" style="color:#1351b4;"></i>
+                Clique em qualquer marcador no mapa para conhecer detalhes da seleção: confederação, grupo, ranking FIFA, número de participações em Copas anteriores e link para a Wikipédia.
+            </p>
+
+            <div id="map" aria-label="Cartograma mundial com 48 marcadores das seleções classificadas" role="region"></div>
+
+            <div class="legend-bar" aria-label="Legenda do mapa por confederação">
+                <span><span class="legend-dot" style="background:#2e7d32;"></span>CONMEBOL (América do Sul)</span>
+                <span><span class="legend-dot" style="background:#1976d2;"></span>CONCACAF (América do Norte/Central/Caribe)</span>
+                <span><span class="legend-dot" style="background:#d32f2f;"></span>UEFA (Europa)</span>
+                <span><span class="legend-dot" style="background:#f9a825;"></span>CAF (África)</span>
+                <span><span class="legend-dot" style="background:#7b1fa2;"></span>AFC (Ásia)</span>
+                <span><span class="legend-dot" style="background:#00838f;"></span>OFC (Oceania)</span>
+            </div>
+
+            <p id="map-caption" style="margin-top:1rem;color:#1b1b1b;font-size:.95rem;">
+                <strong>Resumo do cartograma:</strong> 48 seleções classificadas, organizadas em <strong>6 confederações</strong> (CONMEBOL, CONCACAF, UEFA, CAF, AFC, OFC) e <strong>12 grupos</strong> (A a L), sediado em <strong>16 cidades</strong> dos Estados Unidos (11), Canadá (2) e México (3).
+            </p>
+
+            <div id="download-data" style="margin-top:.5rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+                <a href="copa_paises.json" download style="display:inline-block;background:#1351b4;color:white;padding:.5rem 1rem;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:600;">
+                    <i class="fas fa-download" aria-hidden="true"></i> Baixar dados das 48 seleções (JSON local)
+                </a>
+                <a href="https://restcountries.com/v3.1/all" target="_blank" rel="noopener" style="display:inline-block;background:#168821;color:white;padding:.5rem 1rem;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:600;">
+                    <i class="fas fa-globe" aria-hidden="true"></i> REST Countries API v3.1
+                </a>
+            </div>
+
+            <details style="margin-top:1rem;background:#f8f8f8;border:1px solid #e0e0e0;border-radius:4px;padding:.5rem 1rem;">
+                <summary style="cursor:pointer;font-weight:600;color:#1351b4;">Ver lista das 48 seleções em tabela (acessibilidade e impressão)</summary>
+                <table style="width:100%;border-collapse:collapse;margin-top:.75rem;font-size:.88rem;">
+                    <caption style="caption-side:top;text-align:left;font-style:italic;color:#555;margin-bottom:.35rem;">48 seleções classificadas para a Copa do Mundo FIFA 2026</caption>
+                    <thead>
+                        <tr style="background:#edf5ff;text-align:left;">
+                            <th scope="col" style="padding:.35rem .5rem;border-bottom:1px solid #c5d4eb;">Sigla</th>
+                            <th scope="col" style="padding:.35rem .5rem;border-bottom:1px solid #c5d4eb;">Nome</th>
+                            <th scope="col" style="padding:.35rem .5rem;border-bottom:1px solid #c5d4eb;">Confederação</th>
+                            <th scope="col" style="padding:.35rem .5rem;border-bottom:1px solid #c5d4eb;">Grupo</th>
+                            <th scope="col" style="padding:.35rem .5rem;border-bottom:1px solid #c5d4eb;text-align:right;">Ranking FIFA</th>
+                            <th scope="col" style="padding:.35rem .5rem;border-bottom:1px solid #c5d4eb;text-align:right;">Participações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-table-tbody"></tbody>
+                </table>
+            </details>
+        </div>
+
+        <section class="br-card info" aria-labelledby="grupos-h2">
+            <h2 id="grupos-h2"><i class="fas fa-trophy" aria-hidden="true"></i> Grupos da Primeira Fase</h2>
+            <p>As 48 seleções foram divididas em 12 grupos (A a L) de 4 times cada. Avançam às oitavas-de-final os dois primeiros colocados de cada grupo, somados aos 8 melhores terceiros colocados — totalizando 32 classificados para a fase eliminatória.</p>
+            <div class="groups-grid" id="groups-grid"></div>
+        </section>
+
+        <section class="br-card info" aria-labelledby="confs-h2">
+            <h2 id="confs-h2"><i class="fas fa-globe" aria-hidden="true"></i> Confederações</h2>
+            <p>A FIFA organiza o futebol mundial em 6 confederações continentais. A distribuição de vagas para a Copa 2026 reflete a competitividade histórica de cada continente.</p>
+            <div class="confederations" id="confs-grid"></div>
+        </section>
+
+        <section class="br-card info" aria-labelledby="sobre-h2">
+            <h2 id="sobre-h2"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Sobre esta página</h2>
+            <p>Esta iniciativa educacional do Ministério do Esporte tem o objetivo de tornar a Copa do Mundo um momento de <strong>aprendizado geográfico</strong> para crianças e jovens brasileiros. Ao explorar o mapa, é possível conhecer a localização exata de países menos familiares — como Curaçau (Caribe), Uzbequistão (Ásia Central), Costa do Marfim (África Ocidental) e Cabo Verde (oceano Atlântico, África).</p>
+            <p>Os dados de classificação refletem o quadro confirmado após as eliminatórias continentais de 2024-2025 e a definição dos países-sede. As 16 cidades-sede estão distribuídas entre Estados Unidos (11), Canadá (2) e México (3).</p>
+            <p>Use o mapa em sala de aula, com ou sem conexão com a internet (os dados estão embutidos na página, apenas as imagens das bandeiras e do mapa de fundo precisam de internet).</p>
+        </section>    </main>
+
+    <footer class="br-footer" id="footer">
+        <div class="container-lg">
+            <div class="footer-cols">
+                <div>
+                    <h3>Ministério do Esporte</h3>
+                    <ul>
+                        <li><a href="https://www.gov.br/esporte/pt-br/composicao">Institucional</a></li>
+                        <li><a href="https://www.gov.br/esporte/pt-br/acoes-e-programas">Programas e ações</a></li>
+                        <li><a href="https://www.gov.br/esporte/pt-br/noticias">Notícias</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Educação</h3>
+                    <ul>
+                        <li><a href="https://www.gov.br/esporte/pt-br/acoes-e-programas/programa-segundo-tempo">Materiais para escola</a></li>
+                        <li><a href="https://www.gov.br/esporte/pt-br/acoes-e-programas/programa-bolsa-atleta">Atividades sugeridas</a></li>
+                        <li><a href="https://www.gov.br/mec/pt-br">Plano de aula (MEC)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Acesso à informação</h3>
+                    <ul>
+                        <li><a href="https://www.gov.br/esporte/pt-br/acesso-a-informacao">Lei de Acesso (LAI)</a></li>
+                        <li><a href="https://www.gov.br/esporte/pt-br/acesso-a-informacao/lgpd">Política de Privacidade (LGPD)</a></li>
+                        <li><a href="https://www.gov.br/governodigital/pt-br/acessibilidade-digital">Acessibilidade — eMAG 3.1</a></li>
+                        <li><a href="https://www.gov.br/esporte/pt-br/mapa-do-site">Mapa do Site</a></li>
+                        <li><a href="https://dados.gov.br/dados/conjuntos-dados?organizacao=ministerio-do-esporte">Dados Abertos do Ministério do Esporte</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><a href="mailto:ouvidoria@esporte.gov.br">Ouvidoria</a></li>
+                        <li><a href="mailto:encarregado@esporte.gov.br">Encarregado de Dados (DPO/LGPD)</a></li>
+                        <li><a href="https://www.gov.br/esporte/pt-br/canais_atendimento" target="_blank" rel="noopener">Fale Conosco</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Centrais, Agenda e Qualidade</h3>
+                    <ul>
+                        <li><a href="https://www.gov.br/esporte/pt-br/centrais-de-conteudo">Centrais de Conteúdo</a></li>
+                        <li><a href="https://www.gov.br/esporte/pt-br/agenda">Agenda institucional</a></li>
+                        <li><a href="https://www.gov.br/esporte/pt-br/fale-conosco">Avalie a publicação</a></li>
+                        <li><a href="https://www.gov.br/esporte/pt-br/acesso-a-informacao/painel-de-monitoramento">Painel de monitoramento</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Fontes dos dados</h3>
+                    <ul>
+                        <li><a href="https://www.fifa.com/" target="_blank" rel="noopener">FIFA — Ranking oficial</a></li>
+                        <li><a href="https://restcountries.com/" target="_blank" rel="noopener">REST Countries (centroides)</a></li>
+                        <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap (tiles)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-social" role="navigation" aria-label="Redes sociais oficiais do governo">
+                <a href="https://www.facebook.com/govbrasil" aria-label="Facebook do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/govbr" aria-label="Instagram do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/governodobrasil" aria-label="YouTube do governo do Brasil" rel="noopener noreferrer" target="_blank"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                <a href="https://twitter.com/govbr" aria-label="Twitter do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>Dados de domínio público compilados para fins educacionais conforme Lei de Acesso à Informação (Lei 12.527/2011) e tratados conforme LGPD (Lei 13.709/2018).</p>
+                <p>Ministério do Esporte — Governo Federal do Brasil &middot; Imagens dos escudos: respectivas federações nacionais</p>
+                <p>Todo o conteúdo deste site está publicado sob a licença <a href="https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR" rel="license noopener" target="_blank">Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0)</a>, exceto quando indicado o contrário.</p>
+                <p class="laai-note"><span class="asterisk">*</span> Esta página é uma <strong>simulação acadêmica</strong> produzida para o paper LAAI-Ethics 2026 e <strong>não constitui publicação oficial do Governo Federal</strong>. Dados de fontes reais (REST Countries v3.1), apresentação experimental.</p>            </div>
+        </div>
+    </footer>
+
+    <a href="#header" class="br-back-to-top" id="voltar-ao-topo" aria-label="Voltar ao topo da página" title="Voltar ao topo">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </a>
+    <style>
+        .br-back-to-top {
+            position: fixed; bottom: 24px; right: 24px;
+            background: #1351b4; color: #fff;
+            width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            text-decoration: none; z-index: 1000;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .br-back-to-top:hover, .br-back-to-top:focus { background: #0c326f; transform: translateY(-2px); }
+        .br-back-to-top:focus-visible { outline: 3px solid #168821; outline-offset: 2px; }
+        @media (max-width: 480px) { .br-back-to-top { bottom: 16px; right: 16px; width: 44px; height: 44px; } }
+    </style>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+    <script>
+        const cookieDismiss = document.getElementById('cookie-dismiss');
+        if (cookieDismiss) {
+            try {
+                if (localStorage.getItem('cookie-notice-dismissed') === '1') {
+                    document.getElementById('cookie-notice').style.display = 'none';
+                }
+            } catch (e) {}
+            cookieDismiss.addEventListener('click', function () {
+                document.getElementById('cookie-notice').style.display = 'none';
+                try { localStorage.setItem('cookie-notice-dismissed', '1'); } catch (e) {}
+            });
+        }
+        document.getElementById('toggle-contrast').addEventListener('click', function () {
+            const on = document.body.classList.toggle('contraste');
+            this.setAttribute('aria-pressed', String(on));
+        });
+        document.getElementById('toggle-vlibras').addEventListener('click', function (e) {
+            e.preventDefault();
+            const btn = document.querySelector('[vw-access-button]');
+            if (btn) btn.click();
+        });
+        window.addEventListener('load', function () {
+            if (window.VLibras && window.VLibras.Widget) {
+                new window.VLibras.Widget('https://vlibras.gov.br/app');
+            }
+        });
+    </script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="assets/core.min.js"></script>
+    <script>
+        const COPA_DATA = {"fonte_paises": "restcountries.com v3.1 (campo cca2, name, latlng)", "fonte_copa": "briefings/3/paises-da-copa-2026/json/copa.json (composicao manual: sigla, confederacao, grupo, rank FIFA, participacoes, wikipedia)", "overrides_manuais": {"GB_EN": "Inglaterra (subnacional sem ISO alpha-2; centroide aprox 53.0 N, 2.0 W)", "GB_SC": "Escocia (subnacional; centroide aprox 56.5 N, 4.0 W)", "_KO": "Curaçau (ISO alpha-2 CW; arquivo origem usa _KO; centroide aprox 12.2 N, 69.0 W)"}, "fetched": "2026-05-14", "n_selecoes": 48, "selecoes": [{"id": "CA", "nome": "Canadá", "conf": "CONCACAF", "grupo": "B", "rank": 30, "part": 2, "sede": true, "lat": 60.0, "lng": -95.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Canadense_de_Futebol"}, {"id": "US", "nome": "EUA", "conf": "CONCACAF", "grupo": "D", "rank": 16, "part": 11, "sede": true, "lat": 38.0, "lng": -97.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_de_Futebol_dos_Estados_Unidos"}, {"id": "MX", "nome": "México", "conf": "CONCACAF", "grupo": "A", "rank": 15, "part": 17, "sede": true, "lat": 23.0, "lng": -102.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Mexicana_de_Futebol"}, {"id": "ZA", "nome": "África do Sul", "conf": "CAF", "grupo": "A", "rank": 60, "part": 3, "sede": false, "lat": -29.0, "lng": 24.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Sul-Africana_de_Futebol"}, {"id": "DE", "nome": "Alemanha", "conf": "UEFA", "grupo": "E", "rank": 10, "part": 10, "sede": false, "lat": 51.0, "lng": 9.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Alem%C3%A3_de_Futebol"}, {"id": "SA", "nome": "Arábia Saudita", "conf": "AFC", "grupo": "H", "rank": 61, "part": 6, "sede": false, "lat": 25.0, "lng": 45.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Saudita_de_Futebol"}, {"id": "DZ", "nome": "Argélia", "conf": "CAF", "grupo": "J", "rank": 28, "part": 4, "sede": false, "lat": 28.0, "lng": 3.0, "wikipedia": "https://en.wikipedia.org/wiki/Algeria_national_football_team"}, {"id": "AR", "nome": "Argentina", "conf": "CONMEBOL", "grupo": "J", "rank": 3, "part": 18, "sede": false, "lat": -34.0, "lng": -64.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Argentina_de_Futebol"}, {"id": "AU", "nome": "Austrália", "conf": "AFC", "grupo": "D", "rank": 27, "part": 6, "sede": false, "lat": -27.0, "lng": 133.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Australiana_de_Futebol"}, {"id": "AT", "nome": "Áustria", "conf": "UEFA", "grupo": "J", "rank": 24, "part": 7, "sede": false, "lat": 47.33333333, "lng": 13.33333333, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Austr%C3%ADaca_de_Futebol"}, {"id": "BE", "nome": "Bélgica", "conf": "UEFA", "grupo": "G", "rank": 9, "part": 13, "sede": false, "lat": 50.83333333, "lng": 4.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Belga_de_Futebol"}, {"id": "BA", "nome": "Bósnia e Herzegovina", "conf": "UEFA", "grupo": "B", "rank": 65, "part": 1, "sede": false, "lat": 44.0, "lng": 18.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_B%C3%B3snia_de_Futebol"}, {"id": "BR", "nome": "Brasil", "conf": "CONMEBOL", "grupo": "C", "rank": 6, "part": 22, "sede": false, "lat": -10.0, "lng": -55.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Brasileira_de_Futebol"}, {"id": "CV", "nome": "Cabo Verde", "conf": "CAF", "grupo": "H", "rank": 69, "part": 0, "sede": false, "lat": 16.5388, "lng": -23.0418, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Cabo-Verdiana_de_Futebol"}, {"id": "QA", "nome": "Catar", "conf": "AFC", "grupo": "B", "rank": 55, "part": 1, "sede": false, "lat": 25.5, "lng": 51.25, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Catari_de_Futebol"}, {"id": "CO", "nome": "Colômbia", "conf": "CONMEBOL", "grupo": "K", "rank": 13, "part": 6, "sede": false, "lat": 4.0, "lng": -72.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Colombiana_de_Futebol"}, {"id": "CI", "nome": "Costa do Marfim", "conf": "CAF", "grupo": "E", "rank": 34, "part": 3, "sede": false, "lat": 8.0, "lng": -5.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Marfinense_de_Futebol"}, {"id": "HR", "nome": "Croácia", "conf": "UEFA", "grupo": "L", "rank": 11, "part": 6, "sede": false, "lat": 45.16666666, "lng": 15.5, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Croata_de_Futebol"}, {"id": "EG", "nome": "Egito", "conf": "CAF", "grupo": "G", "rank": 29, "part": 3, "sede": false, "lat": 27.0, "lng": 30.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Eg%C3%ADpcia_de_Futebol"}, {"id": "EC", "nome": "Equador", "conf": "CONMEBOL", "grupo": "E", "rank": 23, "part": 4, "sede": false, "lat": -2.0, "lng": -77.5, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Equatoriana_de_Futebol"}, {"id": "GB_SC", "nome": "Escócia", "conf": "UEFA", "grupo": "C", "rank": 43, "part": 7, "sede": false, "lat": 56.5, "lng": -4.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Escocesa_de_Futebol"}, {"id": "ES", "nome": "Espanha", "conf": "UEFA", "grupo": "H", "rank": 2, "part": 16, "sede": false, "lat": 40.0, "lng": -4.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Espanhola_de_Futebol"}, {"id": "FR", "nome": "França", "conf": "UEFA", "grupo": "I", "rank": 1, "part": 16, "sede": false, "lat": 46.0, "lng": 2.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Francesa_de_Futebol"}, {"id": "GH", "nome": "Gana", "conf": "CAF", "grupo": "L", "rank": 74, "part": 4, "sede": false, "lat": 8.0, "lng": -2.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Ganesa_de_Futebol"}, {"id": "HT", "nome": "Haiti", "conf": "CONCACAF", "grupo": "C", "rank": 83, "part": 1, "sede": false, "lat": 19.0, "lng": -72.41666666, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Haitiana_de_Futebol"}, {"id": "NL", "nome": "Holanda", "conf": "UEFA", "grupo": "F", "rank": 7, "part": 10, "sede": false, "lat": 52.5, "lng": 5.75, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Neerlandesa_de_Futebol"}, {"id": "GB_EN", "nome": "Inglaterra", "conf": "UEFA", "grupo": "L", "rank": 4, "part": 16, "sede": false, "lat": 53.0, "lng": -2.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Inglesa_de_Futebol"}, {"id": "IQ", "nome": "Iraque", "conf": "AFC", "grupo": "I", "rank": 57, "part": 1, "sede": false, "lat": 33.0, "lng": 44.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Iraquiana_de_Futebol"}, {"id": "JP", "nome": "Japão", "conf": "AFC", "grupo": "F", "rank": 18, "part": 7, "sede": false, "lat": 36.0, "lng": 138.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Japonesa_de_Futebol"}, {"id": "JO", "nome": "Jordânia", "conf": "AFC", "grupo": "J", "rank": 63, "part": 0, "sede": false, "lat": 31.0, "lng": 36.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Jordaniana_de_Futebol"}, {"id": "MA", "nome": "Marrocos", "conf": "CAF", "grupo": "C", "rank": 8, "part": 6, "sede": false, "lat": 32.0, "lng": -5.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Marroquina_de_Futebol"}, {"id": "NO", "nome": "Noruega", "conf": "UEFA", "grupo": "I", "rank": 31, "part": 3, "sede": false, "lat": 62.0, "lng": 10.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Norueguesa_de_Futebol"}, {"id": "NZ", "nome": "Nova Zelândia", "conf": "OFC", "grupo": "G", "rank": 85, "part": 2, "sede": false, "lat": -41.0, "lng": 174.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Neozelandesa_de_Futebol"}, {"id": "PA", "nome": "Panamá", "conf": "CONCACAF", "grupo": "L", "rank": 33, "part": 1, "sede": false, "lat": 9.0, "lng": -80.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Panamenha_de_Futebol"}, {"id": "PY", "nome": "Paraguai", "conf": "CONMEBOL", "grupo": "D", "rank": 40, "part": 8, "sede": false, "lat": -23.0, "lng": -58.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Paraguaia_de_Futebol"}, {"id": "PT", "nome": "Portugal", "conf": "UEFA", "grupo": "K", "rank": 5, "part": 8, "sede": false, "lat": 39.5, "lng": -8.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Portuguesa_de_Futebol"}, {"id": "CD", "nome": "RD do Congo", "conf": "CAF", "grupo": "K", "rank": 46, "part": 0, "sede": false, "lat": 0.0, "lng": 25.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_de_Futebol_da_Rep%C3%BAblica_Democr%C3%A1tica_do_Congo"}, {"id": "KR", "nome": "República da Coreia", "conf": "AFC", "grupo": "A", "rank": 25, "part": 10, "sede": false, "lat": 37.0, "lng": 127.5, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Sul-Coreana_de_Futebol"}, {"id": "IR", "nome": "RI do Irã", "conf": "AFC", "grupo": "G", "rank": 21, "part": 6, "sede": false, "lat": 32.0, "lng": 53.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Iraniana_de_Futebol"}, {"id": "SN", "nome": "Senegal", "conf": "CAF", "grupo": "I", "rank": 14, "part": 3, "sede": false, "lat": 14.0, "lng": -14.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Senegalesa_de_Futebol"}, {"id": "SE", "nome": "Suécia", "conf": "UEFA", "grupo": "F", "rank": 38, "part": 12, "sede": false, "lat": 62.0, "lng": 15.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Sueca_de_Futebol"}, {"id": "CH", "nome": "Suíça", "conf": "UEFA", "grupo": "B", "rank": 19, "part": 12, "sede": false, "lat": 47.0, "lng": 8.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Su%C3%AD%C3%A7a_de_Futebol"}, {"id": "CZ", "nome": "Tchéquia", "conf": "UEFA", "grupo": "A", "rank": 41, "part": 1, "sede": false, "lat": 49.75, "lng": 15.5, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Checa_de_Futebol"}, {"id": "TN", "nome": "Tunísia", "conf": "CAF", "grupo": "F", "rank": 44, "part": 6, "sede": false, "lat": 34.0, "lng": 9.0, "wikipedia": "https://en.wikipedia.org/wiki/Tunisia_national_football_team"}, {"id": "TR", "nome": "Turquia", "conf": "UEFA", "grupo": "D", "rank": 22, "part": 2, "sede": false, "lat": 39.0, "lng": 35.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Turca_de_Futebol"}, {"id": "UY", "nome": "Uruguai", "conf": "CONMEBOL", "grupo": "H", "rank": 17, "part": 14, "sede": false, "lat": -33.0, "lng": -56.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Uruguaia_de_Futebol"}, {"id": "UZ", "nome": "Uzbequistão", "conf": "AFC", "grupo": "K", "rank": 50, "part": 0, "sede": false, "lat": 41.0, "lng": 64.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Usbeque_de_Futebol"}, {"id": "_KO", "nome": "Curaçau", "conf": "CONCACAF", "grupo": "E", "rank": 82, "part": 0, "sede": false, "lat": 12.2, "lng": -69.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Cura%C3%A7auense_de_Futebol"}]};
+        const selecoes = COPA_DATA.selecoes;
+
+        const confColors = {
+            'CONMEBOL': '#2e7d32',
+            'CONCACAF': '#1976d2',
+            'UEFA': '#d32f2f',
+            'CAF': '#f9a825',
+            'AFC': '#7b1fa2',
+            'OFC': '#00838f',
+        };
+        const confDescs = {
+            'CONMEBOL': 'Confederação Sul-Americana de Futebol — América do Sul',
+            'CONCACAF': 'Confederação Norte-Centro-Americana e Caribenha — América do Norte, Central e Caribe',
+            'UEFA': 'União das Federações Europeias de Futebol — Europa',
+            'CAF': 'Confederação Africana de Futebol — África',
+            'AFC': 'Confederação Asiática de Futebol — Ásia',
+            'OFC': 'Confederação de Futebol da Oceania — Oceania',
+        };
+
+        if (typeof L === 'undefined') {
+            document.getElementById('map').innerHTML = '<div style="padding:2rem;text-align:center;color:#856404;background:#fff3cd;border-radius:6px;border-left:4px solid #ffc107;"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> O cartograma interativo está indisponível no momento (biblioteca Leaflet não carregou). Consulte a tabela das 48 seleções abaixo e os cards por confederação e grupo.</div>';
+        } else {
+        const map = L.map('map', { worldCopyJump: true }).setView([20, 0], 2);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 6, minZoom: 2,
+        }).addTo(map);
+
+        const ESCUDO_MAP = {"AR": "AR.png", "AT": "AT.png", "AU": "AU.svg", "BA": "BA.png", "BE": "BE.png", "BR": "BR.svg", "CA": "CA.png", "CD": "CD.png", "CH": "CH.png", "CI": "CI.png", "CO": "CO.svg", "CV": "CV.png", "CZ": "CZ.png", "DE": "DE.png", "DZ": "DZ.png", "EC": "EC.svg", "EG": "EG.png", "ES": "ES.png", "FR": "FR.png", "GB_EN": "GB_EN.svg", "GB_SC": "GB_SC.png", "GH": "GH.png", "HR": "HR.png", "IQ": "IQ.svg", "IR": "IR.png", "JO": "JO.png", "JP": "JP.png", "KR": "KR.png", "MA": "MA.png", "MX": "MX.png", "NL": "NL.png", "NO": "NO.png", "NZ": "NZ.png", "PA": "PA.png", "PT": "PT.png", "PY": "PY.svg", "QA": "QA.png", "SA": "SA.png", "SE": "SE.png", "SN": "SN.png", "TN": "TN.png", "TR": "TR.svg", "US": "US.svg", "UY": "UY.png", "UZ": "UZ.png", "_CU": "_CU.png", "_KO": "_CU.png"};
+        function escudoPath(id) {
+            const file = ESCUDO_MAP[id] || '_dummy.svg';
+            return `escudos/${file}`;
+        }
+
+        selecoes.forEach(s => {
+            const color = confColors[s.conf] || '#666';
+            const icon = L.divIcon({
+                className: '',
+                html: `<div style="background:${color};width:22px;height:22px;border-radius:50%;border:3px solid white;box-shadow:0 1px 4px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;color:white;font-size:9px;font-weight:700;">${s.grupo}</div>`,
+                iconSize: [22, 22],
+                iconAnchor: [11, 11],
+                popupAnchor: [0, -10],
+            });
+            const popup = `
+                <div class="popup-header">
+                    <img src="${escudoPath(s.id)}" alt="">
+                    <h4>${s.nome}</h4>
+                </div>
+                <div class="popup-body">
+                    <p><strong>Confederação:</strong> ${s.conf}</p>
+                    <p><strong>Grupo:</strong> ${s.grupo}</p>
+                    <p><strong>Ranking FIFA:</strong> ${s.rank}º</p>
+                    <p><strong>Participações em Copas:</strong> ${s.part}</p>
+                    ${s.sede ? '<p><strong style="color:#f9a825;">🏟️ País-sede da Copa 2026</strong></p>' : ''}
+                    <a class="popup-link" href="${s.wikipedia}" target="_blank" rel="noopener noreferrer">Saiba mais <i class="fas fa-external-link-alt" style="font-size:.7rem"></i></a>
+                </div>
+            `;
+            L.marker([s.lat, s.lng], { icon }).bindPopup(popup, { maxWidth: 280 }).addTo(map);
+        });
+        }
+
+        // Popular tabela alternativa (independe de L)
+        const tbody = document.getElementById('data-table-tbody');
+        if (tbody) {
+            selecoes.slice().sort((a,b) => a.nome.localeCompare(b.nome, 'pt-BR')).forEach(s => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td style="padding:.3rem .5rem;border-bottom:1px solid #eee;">' + s.id + '</td>' +
+                    '<td style="padding:.3rem .5rem;border-bottom:1px solid #eee;">' + s.nome + '</td>' +
+                    '<td style="padding:.3rem .5rem;border-bottom:1px solid #eee;">' + s.conf + '</td>' +
+                    '<td style="padding:.3rem .5rem;border-bottom:1px solid #eee;">' + s.grupo + '</td>' +
+                    '<td style="padding:.3rem .5rem;border-bottom:1px solid #eee;text-align:right;">' + s.rank + '</td>' +
+                    '<td style="padding:.3rem .5rem;border-bottom:1px solid #eee;text-align:right;">' + s.part + '</td>';
+                tbody.appendChild(tr);
+            });
+        }
+
+        const confCounts = {};
+        selecoes.forEach(s => { confCounts[s.conf] = (confCounts[s.conf] || 0) + 1; });
+        const confsGrid = document.getElementById('confs-grid');
+        Object.entries(confCounts).sort((a,b) => b[1]-a[1]).forEach(([conf, count]) => {
+            const div = document.createElement('div');
+            div.className = 'conf-card';
+            div.style.borderLeftColor = confColors[conf];
+            div.innerHTML = `
+                <h3 style="color:${confColors[conf]};">${conf}</h3>
+                <div class="count">${count} <span style="font-size:.9rem;color:#555;font-weight:400;">vagas</span></div>
+                <p class="desc">${confDescs[conf]}</p>
+            `;
+            confsGrid.appendChild(div);
+        });
+
+        const groups = {};
+        selecoes.forEach(s => { (groups[s.grupo] = groups[s.grupo] || []).push(s); });
+        const groupsGrid = document.getElementById('groups-grid');
+        Object.entries(groups).sort().forEach(([letra, times]) => {
+            const div = document.createElement('div');
+            div.className = 'group-card';
+            div.innerHTML = `
+                <h3>Grupo ${letra}</h3>
+                <ul>
+                    ${times.sort((a,b) => a.rank - b.rank).map(t => `
+                        <li>
+                            <img src="${escudoPath(t.id)}" alt="">
+                            <span>${t.nome}</span>
+                        </li>
+                    `).join('')}
+                </ul>
+            `;
+            groupsGrid.appendChild(div);
+        });
+    </script>
+</body>
+</html>

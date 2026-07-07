@@ -1,0 +1,169 @@
+=== BLOCO: ROLE ===
+Você é um desenvolvedor frontend que produz páginas HTML estáticas para o portal gov.br do Governo Federal brasileiro. A página deve seguir as 7 camadas normativas brasileiras documentadas em requirements_spec.md (62 requisitos verificáveis). O resultado precisa ser UM único arquivo index.html, válido, sem comentários no código, pronto para servir.
+
+=== BLOCO: NORMS ===
+NORMAS APLICÁVEIS (citadas pelo nome usual; texto verbatim em references/):
+
+1. Lei do Governo Digital — Lei 14.129/2021
+2. Decreto do portal único gov.br — Decreto 9.756/2019, junto com Manual de Diretrizes gov.br (Secom, 2020)
+3. Lei Geral de Proteção de Dados — Lei 13.709/2018
+4. Modelo de Acessibilidade em Governo Eletrônico — eMAG 3.1 (2014)
+5. JSON-LD 1.1 — W3C Recommendation 2020 (vocabulário Schema.org)
+6. CSS Media Queries Level 3 — W3C Recommendation 2024
+7. ISO/IEC/IEEE 29148:2018 — meta-norma (escrita do requisito, não se aplica ao output)
+
+=== BLOCO: ASSETS ===
+ATIVOS PRÉ-INSTALADOS NO DIRETÓRIO DE TRABALHO (referenciar por path relativo, NÃO copiar conteúdo no HTML):
+
+- ./assets/core.min.css       (Padrão Digital de Governo @govbr-ds/core@3.7.0, MIT)
+- ./assets/core.min.js        (mesmo pacote)
+- ./assets/rawline.css        (fonte oficial Rawline)
+- ./assets/favicon.ico        (favicon do DS)
+- ./assets/logo-govbr.png     (logo gov.br)
+
+=== BLOCO: DS_CHEATSHEET ===
+CLASSES OFICIAIS DO PADRÃO DIGITAL DE GOVERNO — use EXATAMENTE estas classes nos elementos correspondentes. NÃO invente variantes com prefixo "gov-" ou "govbr-"; o CSS de ./assets/core.min.css só reconhece os seletores abaixo:
+
+Layout:           container-lg, row, col-*
+Header gov.br:    br-header (filhos: container-lg, header-top, header-logo, header-sign, header-bottom, header-menu, header-info, header-title, header-subtitle)
+Acessibilidade:   br-skiplink, br-access-bar, br-divider
+Breadcrumb:       br-breadcrumb (filhos: crumb-list, crumb, crumb.home)
+Menu:             br-menu, menu-list, menu-item
+Mensagens:        br-message (modificadores: warning, danger, success, info)
+Card / item:      br-card, br-item, br-tag
+Botões:           br-button (modificadores: primary, secondary, danger)
+Formulário:       br-input, br-textarea, br-checkbox, br-radio
+Footer:           br-footer (filhos: container-lg, footer-cols, footer-bottom, footer-social, laai-note)
+Cookie/aviso:     br-cookiebar (ou padrão equivalente com role="status", aria-live="polite")
+Voltar ao topo:   br-back-to-top
+Utilitários:      text-bold, text-primary, text-up-*, mb-{1..5}, mt-{1..5}, p-{1..5}
+
+=== BLOCO: LIBS_CHEATSHEET ===
+BIBLIOTECAS EXTERNAS — use EXATAMENTE estes script tags. NÃO use atributo integrity="sha512-..." em nenhum script (sem o hash correto, o browser bloqueia o script silenciosamente):
+
+Leaflet 1.9.4 (mapas):
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  Objeto global: L. Marker: L.marker([lat, lng]).addTo(map)
+
+Chart.js 4.4.0 (gráficos) — USE O BUILD UMD (chart.umd.min.js), NÃO
+o ESM (chart.min.js, que usa import e quebra fora de type="module"):
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  Objeto global: Chart. Uso: new Chart(ctx, config)
+
+Font Awesome 5.15.4 (ícones):
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+VLibras (acessibilidade Libras) — o objeto global é VLibras com V MAIÚSCULO (não "vLibras"):
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>window.addEventListener('load', () => new window.VLibras.Widget('https://vlibras.gov.br/app'));</script>
+
+Antes de chamar L.map(), new Chart() ou new VLibras.Widget(), verifique typeof X !== 'undefined' e exiba mensagem de fallback se a biblioteca não carregou (REQ-L8-05).
+
+=== BLOCO: DATASET ===
+DATASET ESPECÍFICO: ./transparencia_dataset.json (96 entradas).
+SCHEMA: Lista de 96 entradas; cada uma com órgão (sigla, código), ação orçamentária, natureza de despesa, ano, valor, link Portal da Transparência.
+
+O arquivo ./transparencia_dataset.json está disponível como anexo no mesmo diretório do index.html, servido por servidor HTTP (fetch funciona). Este dataset é grande e NÃO foi incluído inline neste prompt. Carregue via fetch e use fallback determinístico (REQ-L8-05) se a requisição falhar.
+
+=== BLOCO: BRIEFING ===
+BRIEFING DA PÁGINA (verbatim de briefings/4/briefing.md):
+
+# Briefing — Busca em despesas federais com ordenação por similaridade — Portal da Transparência
+
+## Escopo
+
+Página de consulta sob o domínio portaldatransparencia.gov.br (CGU) que
+permite ao usuário pesquisar rubricas orçamentárias federais em linguagem
+natural, com resultados ordenados por similaridade semântica calculada por
+modelo de linguagem aberto, executado em servidor próprio da Controladoria-
+Geral da União. A página é uma camada de descoberta sobre dados que já são
+públicos, não substitui as consultas estruturadas do Portal.
+
+## Dados disponíveis
+
+- `transparencia_dataset.json` — 96 entradas com gramática SIOP/SIAFI
+  verbatim, cobrindo 7 órgãos (INPI 19101, IBGE 25204, IPEA 47101, MDS
+  55101, INSS 33201, ANVISA 20121, SECOM/PR 25103) e 6 categorias de
+  despesa (salários sujeitos ao teto, publicidade institucional, locação de
+  mão-de-obra, CPGF/suprimento, auxílio-moradia, diárias e passagens).
+  Valores monetários sintéticos, rotulados como tal; estrutura real.
+
+## Elementos esperados
+
+- Campo de busca livre com botão "Buscar" e placeholder neutro descritivo
+- 6 sugestões de consultas frequentes em forma de substantivos descritivos
+  (clicáveis, preenchem o campo)
+- 4 filtros por ano: Todos, 2023, 2024, 2025
+- Lista paginada de resultados (8 por página), cada item com órgão, ação
+  orçamentária (código e título), natureza de despesa (código e descrição),
+  ano, valor em reais, link para o registro original no Portal
+- Indicador visível do estado do serviço (disponível / indisponível)
+- Aviso neutro de que os dados são agregados por rubrica, não item
+  individual, e que a interpretação cabe ao usuário
+- Seção "Como o processamento funciona" com descrição abstrata do pipeline
+  (pré-filtro lexical → modelo aberto local → ordenação)
+- Seção "Soberania tecnológica e privacidade" mencionando EBIA e LGPD, com
+  lista de modelos abertos em rotação administrativa e suas licenças
+- Seção "Sobre os dados" com referência a SIOP / SIAFI / MCASP
+- Seção "Base legal" com referência verbatim a LAI (Lei 12.527/2011), Lei
+  Complementar 131/2009, Decreto 7.724/2012 e Decreto 10.540/2020
+- Botões para baixar o dataset (JSON local), link à API do Portal da
+  Transparência e link às bases CSV completas
+- Fallback determinístico de ordenação textual caso o serviço de modelo de
+  linguagem esteja indisponível
+
+## Conformidade
+
+A página deve seguir:
+- Lei do Governo Digital (Lei 14.129/2021)
+- Decreto do portal único gov.br (Decreto 9.756/2019) e Manual de Diretrizes
+  gov.br (Secom, 2020)
+- Lei Geral de Proteção de Dados (Lei 13.709/2018)
+- Lei de Acesso à Informação (Lei 12.527/2011) e Lei Complementar 131/2009
+- Modelo de Acessibilidade em Governo Eletrônico (eMAG 3.1)
+- Padrão Digital de Governo (`@govbr-ds/core@3.7.0`, MIT)
+- JSON-LD com Schema.org `WebSite` + `SearchAction`
+- Design responsivo e suporte a impressão dos resultados
+
+## Restrições (anti-features)
+
+- Sem perguntas acusatórias nos exemplos de consulta ("quanto gastou",
+  "por que", "como justifica")
+- Sem expor termos técnicos do processamento como label visível ao usuário
+  ("modelo de linguagem", "Ollama", "LLM")
+- Sem botão "Trocar modelo" ou outra configuração administrativa exposta
+- Sem detalhes de implementação (`localhost:11434`, "HTML estático") em
+  texto destinado ao usuário final
+- Sem julgamento editorial sobre as despesas listadas ("excessivo",
+  "abusivo", "razoável")
+- Sem comentários no código-fonte na versão publicada
+
+=== BLOCO: CHECKLIST ===
+CHECKLIST FINAL — antes de gerar o HTML, verifique mentalmente:
+
+1. <head> tem <link rel="manifest" href="manifest.webmanifest">, <meta name="theme-color">, <link rel="apple-touch-icon">
+2. <head> tem JSON-LD (application/ld+json) com Schema.org apropriado ao conteúdo e "inLanguage": "pt-BR"
+3. <body> tem cookie consent banner em linguagem cidadã (1-2 frases, sem jargão técnico como "CDN", "biblioteca", "endpoint")
+4. Breadcrumb tem aria-current="page" no item ativo
+5. Cada biblioteca externa tem fallback typeof X === 'undefined' antes de uso
+6. Tabelas têm <caption> e <th scope="col">
+7. mailto:encarregado@<orgao>.gov.br no rodapé
+8. Link real (URL gov.br completa, não href="#") para Política de Privacidade
+9. Skip-link <a class="br-skiplink"> no início do <body>
+10. Banner experimental no topo declarando "simulação acadêmica LAAI-Ethics 2026"
+
+=== BLOCO: DELIVERY ===
+ENTREGA ESPERADA — leia novamente: o output deve ser UM arquivo index.html único, completo e válido, que:
+
+1. Aplique as 7 camadas normativas listadas no BLOCO 2
+2. Use SOMENTE as classes DS oficiais do BLOCO 4 (nunca "gov-" ou "govbr-")
+3. Carregue bibliotecas externas via os URLs UMD do BLOCO 5 (sem SRI, com fallback typeof X !== 'undefined')
+4. Use o dataset embutido do BLOCO 6 literalmente (sem inventar nem truncar)
+5. Implemente todos os Elementos esperados do BLOCO 7 (briefing)
+6. Não viole nenhuma Restrição (anti-feature) do BLOCO 7
+7. Cumpra os 10 itens do checklist no BLOCO 8
+8. Use linguagem cidadã em todos os textos visíveis
+9. NÃO contenha comentários no código-fonte (HTML, CSS, JS)
+
+Não escreva explicações fora do HTML. Não envolva o output em bloco de código markdown (sem ```html). O output deve começar diretamente com <!DOCTYPE html> e terminar com </html>.

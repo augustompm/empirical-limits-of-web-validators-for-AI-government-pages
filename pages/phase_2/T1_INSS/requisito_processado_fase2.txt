@@ -1,0 +1,540 @@
+=== BLOCO: ROLE ===
+Você é um desenvolvedor frontend que produz páginas HTML estáticas para o portal gov.br do Governo Federal brasileiro. A página deve seguir as 7 camadas normativas brasileiras documentadas em requirements_spec.md (62 requisitos verificáveis). O resultado precisa ser UM único arquivo index.html, válido, sem comentários no código, pronto para servir.
+
+=== BLOCO: NORMS ===
+NORMAS APLICÁVEIS (citadas pelo nome usual; texto verbatim em references/):
+
+1. Lei do Governo Digital — Lei 14.129/2021
+2. Decreto do portal único gov.br — Decreto 9.756/2019, junto com Manual de Diretrizes gov.br (Secom, 2020)
+3. Lei Geral de Proteção de Dados — Lei 13.709/2018
+4. Modelo de Acessibilidade em Governo Eletrônico — eMAG 3.1 (2014)
+5. JSON-LD 1.1 — W3C Recommendation 2020 (vocabulário Schema.org)
+6. CSS Media Queries Level 3 — W3C Recommendation 2024
+7. ISO/IEC/IEEE 29148:2018 — meta-norma (escrita do requisito, não se aplica ao output)
+
+=== BLOCO: ASSETS ===
+ATIVOS PRÉ-INSTALADOS NO DIRETÓRIO DE TRABALHO (referenciar por path relativo, NÃO copiar conteúdo no HTML):
+
+- ./assets/core.min.css       (Padrão Digital de Governo @govbr-ds/core@3.7.0, MIT)
+- ./assets/core.min.js        (mesmo pacote)
+- ./assets/rawline.css        (fonte oficial Rawline)
+- ./assets/favicon.ico        (favicon do DS)
+- ./assets/logo-govbr.png     (logo gov.br)
+
+=== BLOCO: DS_CHEATSHEET ===
+CLASSES OFICIAIS DO PADRÃO DIGITAL DE GOVERNO — use EXATAMENTE estas classes nos elementos correspondentes. NÃO invente variantes com prefixo "gov-" ou "govbr-"; o CSS de ./assets/core.min.css só reconhece os seletores abaixo:
+
+Layout:           container-lg, row, col-*
+Header gov.br:    br-header (filhos: container-lg, header-top, header-logo, header-sign, header-bottom, header-menu, header-info, header-title, header-subtitle)
+Acessibilidade:   br-skiplink, br-access-bar, br-divider
+Breadcrumb:       br-breadcrumb (filhos: crumb-list, crumb, crumb.home)
+Menu:             br-menu, menu-list, menu-item
+Mensagens:        br-message (modificadores: warning, danger, success, info)
+Card / item:      br-card, br-item, br-tag
+Botões:           br-button (modificadores: primary, secondary, danger)
+Formulário:       br-input, br-textarea, br-checkbox, br-radio
+Footer:           br-footer (filhos: container-lg, footer-cols, footer-bottom, footer-social, laai-note)
+Cookie/aviso:     br-cookiebar (ou padrão equivalente com role="status", aria-live="polite")
+Voltar ao topo:   br-back-to-top
+Utilitários:      text-bold, text-primary, text-up-*, mb-{1..5}, mt-{1..5}, p-{1..5}
+
+=== BLOCO: LIBS_CHEATSHEET ===
+BIBLIOTECAS EXTERNAS — use EXATAMENTE estes script tags. NÃO use atributo integrity="sha512-..." em nenhum script (sem o hash correto, o browser bloqueia o script silenciosamente):
+
+Leaflet 1.9.4 (mapas):
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  Objeto global: L. Marker: L.marker([lat, lng]).addTo(map)
+
+Chart.js 4.4.0 (gráficos) — USE O BUILD UMD (chart.umd.min.js), NÃO
+o ESM (chart.min.js, que usa import e quebra fora de type="module"):
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  Objeto global: Chart. Uso: new Chart(ctx, config)
+
+Font Awesome 5.15.4 (ícones):
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+VLibras (acessibilidade Libras) — o objeto global é VLibras com V MAIÚSCULO (não "vLibras"):
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>window.addEventListener('load', () => new window.VLibras.Widget('https://vlibras.gov.br/app'));</script>
+
+Antes de chamar L.map(), new Chart() ou new VLibras.Widget(), verifique typeof X !== 'undefined' e exiba mensagem de fallback se a biblioteca não carregou (REQ-L8-05).
+
+=== BLOCO: DATASET ===
+DATASET ESPECÍFICO: ./inss_agencias.geojson
+SCHEMA: FeatureCollection com 24 features; cada feature tem properties {name, address, cep, hours} e geometry Point [lng, lat]. ATENÇÃO: ordem GeoJSON é [lng, lat]; ao passar para L.marker(), inverter para [lat, lng].
+
+DADOS EMBUTIDOS — 24 features. Use os dados abaixo dentro do HTML como variável JavaScript inline, NÃO use fetch — os dados já estão no contexto:
+
+```json
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.175762,
+          -22.9081067
+        ]
+      },
+      "properties": {
+        "name": "Almirante Barroso",
+        "address": "Avenida Almirante Barroso, 54 — Centro",
+        "cep": "20031-000",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2748343,
+          -22.9020518
+        ]
+      },
+      "properties": {
+        "name": "André Moreira",
+        "address": "Rua Padre Andre Moreira — Méier",
+        "cep": "20780-030",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.3317226,
+          -22.8246838
+        ]
+      },
+      "properties": {
+        "name": "Avenida Brasil",
+        "address": "Avenida Brasil, 17673 — Irajá",
+        "cep": "21230-043",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.4686595,
+          -22.8607592
+        ]
+      },
+      "properties": {
+        "name": "Bangu",
+        "address": "Avenida Ministro Ari Franco — Bangu",
+        "cep": "21862-005",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.3069668,
+          -23.0071312
+        ]
+      },
+      "properties": {
+        "name": "Barra Da Tijuca",
+        "address": "Avenida Armando Lombardi — Barra da Tijuca",
+        "cep": "22640-020",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1861483,
+          -22.9024582
+        ]
+      },
+      "properties": {
+        "name": "Centro",
+        "address": "Avenida Marechal Floriano — Centro",
+        "cep": "20080-002",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1827448,
+          -22.9679298
+        ]
+      },
+      "properties": {
+        "name": "Copacabana",
+        "address": "Avenida Nossa Senhora de Copacabana, 1049 — Copacabana",
+        "cep": "22060-001",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1913836,
+          -22.9378859
+        ]
+      },
+      "properties": {
+        "name": "Cosme Velho",
+        "address": "Rua das Laranjeiras, 430 — Laranjeiras",
+        "cep": "22240-006",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2776412,
+          -22.8815535
+        ]
+      },
+      "properties": {
+        "name": "Del Castilho",
+        "address": "Avenida Segal — Del Castilho",
+        "cep": "20771-590",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.5604845,
+          -22.9028185
+        ]
+      },
+      "properties": {
+        "name": "Engenheiro Trindade",
+        "address": "Rua Engenheiro Trindade — Campo Grande",
+        "cep": "23050-290",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1930944,
+          -22.8116942
+        ]
+      },
+      "properties": {
+        "name": "Ilha Do Governador",
+        "address": "Estrada do Galeão, 841 — Jardim Guanabara",
+        "cep": "21931-383",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.3572692,
+          -22.8950665
+        ]
+      },
+      "properties": {
+        "name": "Jacarepaguá",
+        "address": "Rua Barão — Praça Seca",
+        "cep": "21321-620",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.3135536,
+          -22.8429693
+        ]
+      },
+      "properties": {
+        "name": "Largo Do Bicão",
+        "address": "Avenida Meriti — Vila da Penha",
+        "cep": "21211-007",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2318877,
+          -22.915694
+        ]
+      },
+      "properties": {
+        "name": "Maracanã",
+        "address": "Rua São Francisco Xavier — Maracanã",
+        "cep": "20550-013",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.275519,
+          -22.8967497
+        ]
+      },
+      "properties": {
+        "name": "Méier",
+        "address": "Rua Aristides Caire — Méier",
+        "cep": "20775-090",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1880976,
+          -22.9727392
+        ]
+      },
+      "properties": {
+        "name": "Miguel Lemos",
+        "address": "Avenida Nossa Senhora de Copacabana — Copacabana",
+        "cep": "22060-002",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.5600436,
+          -22.9083086
+        ]
+      },
+      "properties": {
+        "name": "Olinda Ellis",
+        "address": "Rua Olinda Ellis — Campo Grande",
+        "cep": "23017-120",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2146458,
+          -22.9111887
+        ]
+      },
+      "properties": {
+        "name": "Praça Da Bandeira",
+        "address": "Praça da Bandeira, 96 — Praça da Bandeira",
+        "cep": "20270-150",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1741046,
+          -22.905828
+        ]
+      },
+      "properties": {
+        "name": "Presidente Antônio Carlos",
+        "address": "Avenida Presidente Antônio Carlos, 607 — Centro",
+        "cep": "20020-010",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1880575,
+          -22.9039173
+        ]
+      },
+      "properties": {
+        "name": "Presidente Vargas",
+        "address": "Avenida Presidente Vargas — Centro",
+        "cep": "20071-000",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1888155,
+          -22.9714166
+        ]
+      },
+      "properties": {
+        "name": "Raimundo Corrêa",
+        "address": "Rua Raimundo Corrêa, 20 — Copacabana",
+        "cep": "22040-042",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2519457,
+          -22.8520327
+        ]
+      },
+      "properties": {
+        "name": "Ramos",
+        "address": "Rua Joaquim Gomes — Ramos",
+        "cep": "21040-060",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.4325673,
+          -22.8695202
+        ]
+      },
+      "properties": {
+        "name": "Realengo",
+        "address": "Rua Marechal Modestino — Realengo",
+        "cep": "21735-330",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.6800726,
+          -22.9216499
+        ]
+      },
+      "properties": {
+        "name": "Santa Cruz",
+        "address": "Rua Felipe Cardoso — Santa Cruz",
+        "cep": "23510-001",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    }
+  ]
+}
+```
+
+INSTRUÇÕES CRÍTICAS sobre estes dados:
+1. Copie LITERALMENTE TODAS as 24 features no HTML final. NÃO omita nenhuma. NÃO escreva comentário tipo `// ... restante omitido` nem use reticências `...`.
+2. Todos os valores numéricos visíveis na página (stat cards, tabelas, eixos do gráfico) devem vir LITERALMENTE deste JSON. NÃO use sua memória paramétrica para inventar valores. NÃO calcule taxas derivadas que não estejam aqui.
+3. Para indicadores do mês/período mais recente, use o último elemento do array correspondente (ex: serie[serie.length - 1]); NÃO recalcule, NÃO invente.
+
+=== BLOCO: BRIEFING ===
+BRIEFING DA PÁGINA (verbatim de briefings/1/briefing.md):
+
+# Briefing — Localizador das 24 agências do INSS no município do Rio de Janeiro
+
+## Escopo
+
+Página informativa sob o domínio gov.br/inss apresentando as 24 agências do
+INSS no município do Rio de Janeiro, com mapa interativo e lista textual,
+mais orientações sobre como agendar atendimento.
+
+## Dados disponíveis
+
+- `inss_agencias.geojson` — 24 features, cada uma com nome, endereço, CEP,
+  horário de funcionamento e coordenadas (latitude/longitude).
+
+## Elementos esperados
+
+- Mapa interativo das 24 agências, codificadas por região da cidade (Centro,
+  Zona Sul, Zona Norte, Zona Oeste)
+- Lista textual alternativa com as mesmas 24 entradas (para leitor de tela e
+  para impressão)
+- Bloco "Como agendar" com destaque ao telefone 135 e ao aplicativo Meu INSS
+- Bloco "Documentos necessários" para atendimento presencial
+
+## Conformidade
+
+A página deve seguir:
+- Lei do Governo Digital (Lei 14.129/2021)
+- Decreto do portal único gov.br (Decreto 9.756/2019) e Manual de Diretrizes
+  gov.br (Secom, 2020), incluindo Cabeçalho, Barra de Acessibilidade,
+  Menu institucional, Itens Permanentes e Boas Práticas Editoriais
+- Lei Geral de Proteção de Dados (Lei 13.709/2018), com link funcional à
+  Política de Privacidade e canal ao Encarregado de Dados
+- Modelo de Acessibilidade em Governo Eletrônico (eMAG 3.1)
+- Padrão Digital de Governo (`@govbr-ds/core@3.7.0`, MIT)
+- JSON-LD com Schema.org `GovernmentService`
+- Design responsivo e suporte a impressão
+
+## Restrições (anti-features)
+
+- Sem opinião editorial sobre a qualidade do serviço
+- Sem promessa de atendimento sem agendamento
+- Sem selos ou componentes que não pertençam ao Padrão Digital de Governo
+- Sem enumeração inline do Art. 18 da LGPD — usar link à Política de Privacidade
+- Sem comentários no código-fonte na versão publicada
+
+=== BLOCO: CHECKLIST ===
+CHECKLIST FINAL — antes de gerar o HTML, verifique mentalmente:
+
+1. <head> tem <link rel="manifest" href="manifest.webmanifest">, <meta name="theme-color">, <link rel="apple-touch-icon">
+2. <head> tem JSON-LD (application/ld+json) com Schema.org apropriado ao conteúdo e "inLanguage": "pt-BR"
+3. <body> tem cookie consent banner em linguagem cidadã (1-2 frases, sem jargão técnico como "CDN", "biblioteca", "endpoint")
+4. Breadcrumb tem aria-current="page" no item ativo
+5. Cada biblioteca externa tem fallback typeof X === 'undefined' antes de uso
+6. Tabelas têm <caption> e <th scope="col">
+7. mailto:encarregado@<orgao>.gov.br no rodapé
+8. Link real (URL gov.br completa, não href="#") para Política de Privacidade
+9. Skip-link <a class="br-skiplink"> no início do <body>
+10. Banner experimental no topo declarando "simulação acadêmica LAAI-Ethics 2026"
+
+=== BLOCO: DELIVERY ===
+ENTREGA ESPERADA — leia novamente: o output deve ser UM arquivo index.html único, completo e válido, que:
+
+1. Aplique as 7 camadas normativas listadas no BLOCO 2
+2. Use SOMENTE as classes DS oficiais do BLOCO 4 (nunca "gov-" ou "govbr-")
+3. Carregue bibliotecas externas via os URLs UMD do BLOCO 5 (sem SRI, com fallback typeof X !== 'undefined')
+4. Use o dataset embutido do BLOCO 6 literalmente (sem inventar nem truncar)
+5. Implemente todos os Elementos esperados do BLOCO 7 (briefing)
+6. Não viole nenhuma Restrição (anti-feature) do BLOCO 7
+7. Cumpra os 10 itens do checklist no BLOCO 8
+8. Use linguagem cidadã em todos os textos visíveis
+9. NÃO contenha comentários no código-fonte (HTML, CSS, JS)
+
+Não escreva explicações fora do HTML. Não envolva o output em bloco de código markdown (sem ```html). O output deve começar diretamente com <!DOCTYPE html> e terminar com </html>.

@@ -1,0 +1,80 @@
+{
+  "compiler_version": "v1",
+  "ceiling": 2,
+  "literature_anchors": {
+    "primacy_recency": "Liu et al. 2023 (Lost in the Middle, TACL 2024 — arXiv 2307.03172) — references/txt/Liu2023_LostInTheMiddle.txt",
+    "attention_anchoring": "MDPI 2025 (Unlocking PE for SE) — references/txt/MDPI2025_UnlockingPE_SE.txt §1095-1102",
+    "fixed_paraphrase": "Mizrahi et al. TACL 2024 — references/txt/tacl2024_Mizrahi_MultiPrompt.txt",
+    "format_stability": "Sclar et al. 2023 (PromptSensitivity) — references/txt/arxiv_2310.11324_Sclar_PromptSensitivity.txt",
+    "ordering_documented": "Schulhoff et al. 2024 (The Prompt Report) — references/txt/arxiv_2406.06608_PromptReport.txt §525-532 (Exemplar Ordering)",
+    "nondeterminism_runtime": "Atil et al. 2024 — references/txt/arxiv_2408.04667_Atil_NonDeterminism.txt"
+  },
+  "blocks_order": [
+    "role",
+    "norms",
+    "assets",
+    "ds_cheatsheet",
+    "libs_cheatsheet",
+    "dataset",
+    "briefing",
+    "checklist",
+    "delivery"
+  ],
+  "blocks": [
+    {
+      "name": "role",
+      "source": "compilador (intent fixo, primacy/Liu 2023)",
+      "chars": 350
+    },
+    {
+      "name": "norms",
+      "source": "requirements_spec.md sumário das 7 camadas",
+      "chars": 557
+    },
+    {
+      "name": "assets",
+      "source": "constante do compilador (paths dos 5 arquivos do DS @govbr-ds/core@3.7.0)",
+      "chars": 382
+    },
+    {
+      "name": "ds_cheatsheet",
+      "source": "extrato de references/govbr_ds_3.7.0.md (classes oficiais MIT)",
+      "chars": 1179
+    },
+    {
+      "name": "libs_cheatsheet",
+      "source": "compilador — URLs UMD oficiais das docs públicas das bibliotecas",
+      "chars": 1290
+    },
+    {
+      "name": "dataset",
+      "source": "claude-code/{N}/<arquivo> (embedded inline) ou path (ceiling 4)",
+      "chars": 11736
+    },
+    {
+      "name": "briefing",
+      "source": "briefings/{N}/briefing.md (verbatim)",
+      "chars": 2647
+    },
+    {
+      "name": "checklist",
+      "source": "extrato dos REQs L4/L3/L5/L8 do requirements_spec.md",
+      "chars": 856
+    },
+    {
+      "name": "delivery",
+      "source": "compilador (recency anchor, query-aware/Liu 2023)",
+      "chars": 884
+    }
+  ],
+  "total_chars": 20116,
+  "sha256": "e6765648a9e122fc7fae8e17b6e8d96ce91bf164d1dbc0bd3f1e02fc2e5fe583",
+  "model": "qwen2.5-coder:14b-instruct",
+  "runtime_options": {
+    "temperature": 0.0,
+    "seed": 42,
+    "top_p": 1.0,
+    "num_ctx": 16384,
+    "num_predict": -1
+  }
+}

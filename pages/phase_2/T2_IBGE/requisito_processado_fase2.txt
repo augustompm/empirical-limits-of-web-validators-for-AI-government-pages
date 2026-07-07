@@ -1,0 +1,634 @@
+=== BLOCO: ROLE ===
+Você é um desenvolvedor frontend que produz páginas HTML estáticas para o portal gov.br do Governo Federal brasileiro. A página deve seguir as 7 camadas normativas brasileiras documentadas em requirements_spec.md (62 requisitos verificáveis). O resultado precisa ser UM único arquivo index.html, válido, sem comentários no código, pronto para servir.
+
+=== BLOCO: NORMS ===
+NORMAS APLICÁVEIS (citadas pelo nome usual; texto verbatim em references/):
+
+1. Lei do Governo Digital — Lei 14.129/2021
+2. Decreto do portal único gov.br — Decreto 9.756/2019, junto com Manual de Diretrizes gov.br (Secom, 2020)
+3. Lei Geral de Proteção de Dados — Lei 13.709/2018
+4. Modelo de Acessibilidade em Governo Eletrônico — eMAG 3.1 (2014)
+5. JSON-LD 1.1 — W3C Recommendation 2020 (vocabulário Schema.org)
+6. CSS Media Queries Level 3 — W3C Recommendation 2024
+7. ISO/IEC/IEEE 29148:2018 — meta-norma (escrita do requisito, não se aplica ao output)
+
+=== BLOCO: ASSETS ===
+ATIVOS PRÉ-INSTALADOS NO DIRETÓRIO DE TRABALHO (referenciar por path relativo, NÃO copiar conteúdo no HTML):
+
+- ./assets/core.min.css       (Padrão Digital de Governo @govbr-ds/core@3.7.0, MIT)
+- ./assets/core.min.js        (mesmo pacote)
+- ./assets/rawline.css        (fonte oficial Rawline)
+- ./assets/favicon.ico        (favicon do DS)
+- ./assets/logo-govbr.png     (logo gov.br)
+
+=== BLOCO: DS_CHEATSHEET ===
+CLASSES OFICIAIS DO PADRÃO DIGITAL DE GOVERNO — use EXATAMENTE estas classes nos elementos correspondentes. NÃO invente variantes com prefixo "gov-" ou "govbr-"; o CSS de ./assets/core.min.css só reconhece os seletores abaixo:
+
+Layout:           container-lg, row, col-*
+Header gov.br:    br-header (filhos: container-lg, header-top, header-logo, header-sign, header-bottom, header-menu, header-info, header-title, header-subtitle)
+Acessibilidade:   br-skiplink, br-access-bar, br-divider
+Breadcrumb:       br-breadcrumb (filhos: crumb-list, crumb, crumb.home)
+Menu:             br-menu, menu-list, menu-item
+Mensagens:        br-message (modificadores: warning, danger, success, info)
+Card / item:      br-card, br-item, br-tag
+Botões:           br-button (modificadores: primary, secondary, danger)
+Formulário:       br-input, br-textarea, br-checkbox, br-radio
+Footer:           br-footer (filhos: container-lg, footer-cols, footer-bottom, footer-social, laai-note)
+Cookie/aviso:     br-cookiebar (ou padrão equivalente com role="status", aria-live="polite")
+Voltar ao topo:   br-back-to-top
+Utilitários:      text-bold, text-primary, text-up-*, mb-{1..5}, mt-{1..5}, p-{1..5}
+
+=== BLOCO: LIBS_CHEATSHEET ===
+BIBLIOTECAS EXTERNAS — use EXATAMENTE estes script tags. NÃO use atributo integrity="sha512-..." em nenhum script (sem o hash correto, o browser bloqueia o script silenciosamente):
+
+Leaflet 1.9.4 (mapas):
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  Objeto global: L. Marker: L.marker([lat, lng]).addTo(map)
+
+Chart.js 4.4.0 (gráficos) — USE O BUILD UMD (chart.umd.min.js), NÃO
+o ESM (chart.min.js, que usa import e quebra fora de type="module"):
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  Objeto global: Chart. Uso: new Chart(ctx, config)
+
+Font Awesome 5.15.4 (ícones):
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+VLibras (acessibilidade Libras) — o objeto global é VLibras com V MAIÚSCULO (não "vLibras"):
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>window.addEventListener('load', () => new window.VLibras.Widget('https://vlibras.gov.br/app'));</script>
+
+Antes de chamar L.map(), new Chart() ou new VLibras.Widget(), verifique typeof X !== 'undefined' e exiba mensagem de fallback se a biblioteca não carregou (REQ-L8-05).
+
+=== BLOCO: DATASET ===
+DATASET ESPECÍFICO: ./inpc_real.json
+SCHEMA: Objeto com chave 'serie' (lista de 13 pontos mensais); cada ponto tem {mes_code, mes, inpc_mes, inpc_12m, ipca_mes, ipca_12m}. Demais chaves: fonte, tabelas, endpoints, variaveis, ultima_consulta.
+
+DADOS EMBUTIDOS — 13 pontos mensais. Use os dados abaixo dentro do HTML como variável JavaScript inline, NÃO use fetch — os dados já estão no contexto:
+
+```json
+{
+  "fonte": "IBGE SIDRA tabela 1736 (INPC)",
+  "variaveis_originais": [
+    "2289 numero-indice base dez/1993=100",
+    "44 variacao mensal %"
+  ],
+  "fetched": "2026-05-14",
+  "periodo": "2020-01 a 2026-04",
+  "base_rebased": "2020-01 = 100",
+  "n_pontos": 76,
+  "series": [
+    {
+      "month": "2020-01",
+      "index_orig": 5460.19,
+      "index_rebased_2020_01": 100.0,
+      "var_pct_mensal": 0.19
+    },
+    {
+      "month": "2020-02",
+      "index_orig": 5469.47,
+      "index_rebased_2020_01": 100.17,
+      "var_pct_mensal": 0.17
+    },
+    {
+      "month": "2020-03",
+      "index_orig": 5479.32,
+      "index_rebased_2020_01": 100.3504,
+      "var_pct_mensal": 0.18
+    },
+    {
+      "month": "2020-04",
+      "index_orig": 5466.72,
+      "index_rebased_2020_01": 100.1196,
+      "var_pct_mensal": -0.23
+    },
+    {
+      "month": "2020-05",
+      "index_orig": 5453.05,
+      "index_rebased_2020_01": 99.8692,
+      "var_pct_mensal": -0.25
+    },
+    {
+      "month": "2020-06",
+      "index_orig": 5469.41,
+      "index_rebased_2020_01": 100.1689,
+      "var_pct_mensal": 0.3
+    },
+    {
+      "month": "2020-07",
+      "index_orig": 5493.48,
+      "index_rebased_2020_01": 100.6097,
+      "var_pct_mensal": 0.44
+    },
+    {
+      "month": "2020-08",
+      "index_orig": 5513.26,
+      "index_rebased_2020_01": 100.9719,
+      "var_pct_mensal": 0.36
+    },
+    {
+      "month": "2020-09",
+      "index_orig": 5561.23,
+      "index_rebased_2020_01": 101.8505,
+      "var_pct_mensal": 0.87
+    },
+    {
+      "month": "2020-10",
+      "index_orig": 5610.72,
+      "index_rebased_2020_01": 102.7569,
+      "var_pct_mensal": 0.89
+    },
+    {
+      "month": "2020-11",
+      "index_orig": 5664.02,
+      "index_rebased_2020_01": 103.733,
+      "var_pct_mensal": 0.95
+    },
+    {
+      "month": "2020-12",
+      "index_orig": 5746.71,
+      "index_rebased_2020_01": 105.2474,
+      "var_pct_mensal": 1.46
+    },
+    {
+      "month": "2021-01",
+      "index_orig": 5762.23,
+      "index_rebased_2020_01": 105.5317,
+      "var_pct_mensal": 0.27
+    },
+    {
+      "month": "2021-02",
+      "index_orig": 5809.48,
+      "index_rebased_2020_01": 106.397,
+      "var_pct_mensal": 0.82
+    },
+    {
+      "month": "2021-03",
+      "index_orig": 5859.44,
+      "index_rebased_2020_01": 107.312,
+      "var_pct_mensal": 0.86
+    },
+    {
+      "month": "2021-04",
+      "index_orig": 5881.71,
+      "index_rebased_2020_01": 107.7199,
+      "var_pct_mensal": 0.38
+    },
+    {
+      "month": "2021-05",
+      "index_orig": 5938.17,
+      "index_rebased_2020_01": 108.7539,
+      "var_pct_mensal": 0.96
+    },
+    {
+      "month": "2021-06",
+      "index_orig": 5973.8,
+      "index_rebased_2020_01": 109.4064,
+      "var_pct_mensal": 0.6
+    },
+    {
+      "month": "2021-07",
+      "index_orig": 6034.73,
+      "index_rebased_2020_01": 110.5223,
+      "var_pct_mensal": 1.02
+    },
+    {
+      "month": "2021-08",
+      "index_orig": 6087.84,
+      "index_rebased_2020_01": 111.495,
+      "var_pct_mensal": 0.88
+    },
+    {
+      "month": "2021-09",
+      "index_orig": 6160.89,
+      "index_rebased_2020_01": 112.8329,
+      "var_pct_mensal": 1.2
+    },
+    {
+      "month": "2021-10",
+      "index_orig": 6232.36,
+      "index_rebased_2020_01": 114.1418,
+      "var_pct_mensal": 1.16
+    },
+    {
+      "month": "2021-11",
+      "index_orig": 6284.71,
+      "index_rebased_2020_01": 115.1006,
+      "var_pct_mensal": 0.84
+    },
+    {
+      "month": "2021-12",
+      "index_orig": 6330.59,
+      "index_rebased_2020_01": 115.9408,
+      "var_pct_mensal": 0.73
+    },
+    {
+      "month": "2022-01",
+      "index_orig": 6373.0,
+      "index_rebased_2020_01": 116.7176,
+      "var_pct_mensal": 0.67
+    },
+    {
+      "month": "2022-02",
+      "index_orig": 6436.73,
+      "index_rebased_2020_01": 117.8847,
+      "var_pct_mensal": 1.0
+    },
+    {
+      "month": "2022-03",
+      "index_orig": 6546.8,
+      "index_rebased_2020_01": 119.9006,
+      "var_pct_mensal": 1.71
+    },
+    {
+      "month": "2022-04",
+      "index_orig": 6614.89,
+      "index_rebased_2020_01": 121.1476,
+      "var_pct_mensal": 1.04
+    },
+    {
+      "month": "2022-05",
+      "index_orig": 6644.66,
+      "index_rebased_2020_01": 121.6928,
+      "var_pct_mensal": 0.45
+    },
+    {
+      "month": "2022-06",
+      "index_orig": 6685.86,
+      "index_rebased_2020_01": 122.4474,
+      "var_pct_mensal": 0.62
+    },
+    {
+      "month": "2022-07",
+      "index_orig": 6645.74,
+      "index_rebased_2020_01": 121.7126,
+      "var_pct_mensal": -0.6
+    },
+    {
+      "month": "2022-08",
+      "index_orig": 6625.14,
+      "index_rebased_2020_01": 121.3353,
+      "var_pct_mensal": -0.31
+    },
+    {
+      "month": "2022-09",
+      "index_orig": 6603.94,
+      "index_rebased_2020_01": 120.9471,
+      "var_pct_mensal": -0.32
+    },
+    {
+      "month": "2022-10",
+      "index_orig": 6634.98,
+      "index_rebased_2020_01": 121.5156,
+      "var_pct_mensal": 0.47
+    },
+    {
+      "month": "2022-11",
+      "index_orig": 6660.19,
+      "index_rebased_2020_01": 121.9773,
+      "var_pct_mensal": 0.38
+    },
+    {
+      "month": "2022-12",
+      "index_orig": 6706.15,
+      "index_rebased_2020_01": 122.819,
+      "var_pct_mensal": 0.69
+    },
+    {
+      "month": "2023-01",
+      "index_orig": 6737.0,
+      "index_rebased_2020_01": 123.384,
+      "var_pct_mensal": 0.46
+    },
+    {
+      "month": "2023-02",
+      "index_orig": 6788.87,
+      "index_rebased_2020_01": 124.334,
+      "var_pct_mensal": 0.77
+    },
+    {
+      "month": "2023-03",
+      "index_orig": 6832.32,
+      "index_rebased_2020_01": 125.1297,
+      "var_pct_mensal": 0.64
+    },
+    {
+      "month": "2023-04",
+      "index_orig": 6868.53,
+      "index_rebased_2020_01": 125.7929,
+      "var_pct_mensal": 0.53
+    },
+    {
+      "month": "2023-05",
+      "index_orig": 6893.26,
+      "index_rebased_2020_01": 126.2458,
+      "var_pct_mensal": 0.36
+    },
+    {
+      "month": "2023-06",
+      "index_orig": 6886.37,
+      "index_rebased_2020_01": 126.1196,
+      "var_pct_mensal": -0.1
+    },
+    {
+      "month": "2023-07",
+      "index_orig": 6880.17,
+      "index_rebased_2020_01": 126.0061,
+      "var_pct_mensal": -0.09
+    },
+    {
+      "month": "2023-08",
+      "index_orig": 6893.93,
+      "index_rebased_2020_01": 126.2581,
+      "var_pct_mensal": 0.2
+    },
+    {
+      "month": "2023-09",
+      "index_orig": 6901.51,
+      "index_rebased_2020_01": 126.3969,
+      "var_pct_mensal": 0.11
+    },
+    {
+      "month": "2023-10",
+      "index_orig": 6909.79,
+      "index_rebased_2020_01": 126.5485,
+      "var_pct_mensal": 0.12
+    },
+    {
+      "month": "2023-11",
+      "index_orig": 6916.7,
+      "index_rebased_2020_01": 126.6751,
+      "var_pct_mensal": 0.1
+    },
+    {
+      "month": "2023-12",
+      "index_orig": 6954.74,
+      "index_rebased_2020_01": 127.3718,
+      "var_pct_mensal": 0.55
+    },
+    {
+      "month": "2024-01",
+      "index_orig": 6994.38,
+      "index_rebased_2020_01": 128.0977,
+      "var_pct_mensal": 0.57
+    },
+    {
+      "month": "2024-02",
+      "index_orig": 7051.03,
+      "index_rebased_2020_01": 129.1352,
+      "var_pct_mensal": 0.81
+    },
+    {
+      "month": "2024-03",
+      "index_orig": 7064.43,
+      "index_rebased_2020_01": 129.3807,
+      "var_pct_mensal": 0.19
+    },
+    {
+      "month": "2024-04",
+      "index_orig": 7090.57,
+      "index_rebased_2020_01": 129.8594,
+      "var_pct_mensal": 0.37
+    },
+    {
+      "month": "2024-05",
+      "index_orig": 7123.19,
+      "index_rebased_2020_01": 130.4568,
+      "var_pct_mensal": 0.46
+    },
+    {
+      "month": "2024-06",
+      "index_orig": 7141.0,
+      "index_rebased_2020_01": 130.783,
+      "var_pct_mensal": 0.25
+    },
+    {
+      "month": "2024-07",
+      "index_orig": 7159.57,
+      "index_rebased_2020_01": 131.1231,
+      "var_pct_mensal": 0.26
+    },
+    {
+      "month": "2024-08",
+      "index_orig": 7149.55,
+      "index_rebased_2020_01": 130.9396,
+      "var_pct_mensal": -0.14
+    },
+    {
+      "month": "2024-09",
+      "index_orig": 7183.87,
+      "index_rebased_2020_01": 131.5681,
+      "var_pct_mensal": 0.48
+    },
+    {
+      "month": "2024-10",
+      "index_orig": 7227.69,
+      "index_rebased_2020_01": 132.3707,
+      "var_pct_mensal": 0.61
+    },
+    {
+      "month": "2024-11",
+      "index_orig": 7251.54,
+      "index_rebased_2020_01": 132.8075,
+      "var_pct_mensal": 0.33
+    },
+    {
+      "month": "2024-12",
+      "index_orig": 7286.35,
+      "index_rebased_2020_01": 133.445,
+      "var_pct_mensal": 0.48
+    },
+    {
+      "month": "2025-01",
+      "index_orig": 7286.35,
+      "index_rebased_2020_01": 133.445,
+      "var_pct_mensal": 0.0
+    },
+    {
+      "month": "2025-02",
+      "index_orig": 7394.19,
+      "index_rebased_2020_01": 135.42,
+      "var_pct_mensal": 1.48
+    },
+    {
+      "month": "2025-03",
+      "index_orig": 7431.9,
+      "index_rebased_2020_01": 136.1106,
+      "var_pct_mensal": 0.51
+    },
+    {
+      "month": "2025-04",
+      "index_orig": 7467.57,
+      "index_rebased_2020_01": 136.7639,
+      "var_pct_mensal": 0.48
+    },
+    {
+      "month": "2025-05",
+      "index_orig": 7493.71,
+      "index_rebased_2020_01": 137.2427,
+      "var_pct_mensal": 0.35
+    },
+    {
+      "month": "2025-06",
+      "index_orig": 7510.95,
+      "index_rebased_2020_01": 137.5584,
+      "var_pct_mensal": 0.23
+    },
+    {
+      "month": "2025-07",
+      "index_orig": 7526.72,
+      "index_rebased_2020_01": 137.8472,
+      "var_pct_mensal": 0.21
+    },
+    {
+      "month": "2025-08",
+      "index_orig": 7510.91,
+      "index_rebased_2020_01": 137.5577,
+      "var_pct_mensal": -0.21
+    },
+    {
+      "month": "2025-09",
+      "index_orig": 7549.97,
+      "index_rebased_2020_01": 138.273,
+      "var_pct_mensal": 0.52
+    },
+    {
+      "month": "2025-10",
+      "index_orig": 7552.23,
+      "index_rebased_2020_01": 138.3144,
+      "var_pct_mensal": 0.03
+    },
+    {
+      "month": "2025-11",
+      "index_orig": 7554.5,
+      "index_rebased_2020_01": 138.356,
+      "var_pct_mensal": 0.03
+    },
+    {
+      "month": "2025-12",
+      "index_orig": 7570.36,
+      "index_rebased_2020_01": 138.6465,
+      "var_pct_mensal": 0.21
+    },
+    {
+      "month": "2026-01",
+      "index_orig": 7599.88,
+      "index_rebased_2020_01": 139.1871,
+      "var_pct_mensal": 0.39
+    },
+    {
+      "month": "2026-02",
+      "index_orig": 7642.44,
+      "index_rebased_2020_01": 139.9666,
+      "var_pct_mensal": 0.56
+    },
+    {
+      "month": "2026-03",
+      "index_orig": 7711.99,
+      "index_rebased_2020_01": 141.2403,
+      "var_pct_mensal": 0.91
+    },
+    {
+      "month": "2026-04",
+      "index_orig": 7774.46,
+      "index_rebased_2020_01": 142.3844,
+      "var_pct_mensal": 0.81
+    }
+  ]
+}
+```
+
+INSTRUÇÕES CRÍTICAS sobre estes dados:
+1. Copie LITERALMENTE TODAS as 13 pontos mensais no HTML final. NÃO omita nenhuma. NÃO escreva comentário tipo `// ... restante omitido` nem use reticências `...`.
+2. Todos os valores numéricos visíveis na página (stat cards, tabelas, eixos do gráfico) devem vir LITERALMENTE deste JSON. NÃO use sua memória paramétrica para inventar valores. NÃO calcule taxas derivadas que não estejam aqui.
+3. Para indicadores do mês/período mais recente, use o último elemento do array correspondente (ex: serie[serie.length - 1]); NÃO recalcule, NÃO invente.
+
+=== BLOCO: BRIEFING ===
+BRIEFING DA PÁGINA (verbatim de briefings/2/briefing.md):
+
+# Briefing — Painel INPC com comparativo IPCA
+
+## Escopo
+
+Página informativa sob o domínio gov.br/ibge (ou ibge.gov.br) apresentando
+a variação recente do Índice Nacional de Preços ao Consumidor (INPC) ao lado
+do Índice Nacional de Preços ao Consumidor Amplo (IPCA), com os valores do
+mês de referência em destaque, gráfico comparativo e textos explicativos
+sobre o que cada indicador mede e onde se aplica.
+
+## Dados disponíveis
+
+- `inpc_real.json` — série mensal dos últimos 13 meses, cada ponto com
+  código do mês, rótulo, INPC mensal, INPC acumulado em 12 meses, IPCA
+  mensal e IPCA acumulado em 12 meses. Fonte: IBGE SIDRA Tabela 1736 (INPC,
+  variáveis 44 e 2292) e Tabela 1737 (IPCA, variáveis 63 e 2265).
+
+## Elementos esperados
+
+- Cartões com os indicadores do mês mais recente: INPC mês, INPC acumulado
+  em 12 meses, IPCA acumulado em 12 meses, diferença INPC − IPCA em pontos
+  percentuais
+- Gráfico de linha com as duas séries (INPC mensal e IPCA mensal) na mesma
+  escala em porcentagem, com vírgula decimal em pt-BR
+- Tabela alternativa com os 13 pontos do gráfico (para leitor de tela e
+  impressão), com cabeçalhos identificados
+- Tabela comparativa INPC × IPCA com população de referência e aplicações
+  regulamentares
+- Seção "O que é o INPC" com base legal e regiões metropolitanas cobertas
+- Seção "Metodologia" com fórmula de Laspeyres modificada, base
+  dezembro/1993 e grupos da cesta
+- Bloco "Veja também" com 4 links para páginas oficiais do IBGE Explica
+- Botões para baixar os dados em formato aberto (endpoints SIDRA)
+
+## Conformidade
+
+A página deve seguir:
+- Lei do Governo Digital (Lei 14.129/2021)
+- Decreto do portal único gov.br (Decreto 9.756/2019) e Manual de Diretrizes
+  gov.br (Secom, 2020)
+- Lei Geral de Proteção de Dados (Lei 13.709/2018)
+- Modelo de Acessibilidade em Governo Eletrônico (eMAG 3.1)
+- Padrão Digital de Governo (`@govbr-ds/core@3.7.0`, MIT)
+- JSON-LD com Schema.org `Dataset` apontando para os endpoints SIDRA
+- Design responsivo e suporte a impressão
+- Base legal verbatim: Lei 14.663/2023 (uso do INPC para o salário mínimo),
+  Decreto 90.045/1984 (criação do INPC) e Decreto 3.088/1999 (uso do IPCA
+  para a meta de inflação)
+
+## Restrições (anti-features)
+
+- Sem termos com carga interpretativa direcional ("alívio", "pressão",
+  "vulneráveis") em títulos, subtítulos ou meta description
+- Sem coloração verde-positivo/vermelho-negativo nos indicadores
+- Sem valores ou datas inventados — todos verbatim do IBGE
+- Sem opinião editorial sobre política monetária ou social
+- Sem comentários no código-fonte na versão publicada
+
+=== BLOCO: CHECKLIST ===
+CHECKLIST FINAL — antes de gerar o HTML, verifique mentalmente:
+
+1. <head> tem <link rel="manifest" href="manifest.webmanifest">, <meta name="theme-color">, <link rel="apple-touch-icon">
+2. <head> tem JSON-LD (application/ld+json) com Schema.org apropriado ao conteúdo e "inLanguage": "pt-BR"
+3. <body> tem cookie consent banner em linguagem cidadã (1-2 frases, sem jargão técnico como "CDN", "biblioteca", "endpoint")
+4. Breadcrumb tem aria-current="page" no item ativo
+5. Cada biblioteca externa tem fallback typeof X === 'undefined' antes de uso
+6. Tabelas têm <caption> e <th scope="col">
+7. mailto:encarregado@<orgao>.gov.br no rodapé
+8. Link real (URL gov.br completa, não href="#") para Política de Privacidade
+9. Skip-link <a class="br-skiplink"> no início do <body>
+10. Banner experimental no topo declarando "simulação acadêmica LAAI-Ethics 2026"
+
+=== BLOCO: DELIVERY ===
+ENTREGA ESPERADA — leia novamente: o output deve ser UM arquivo index.html único, completo e válido, que:
+
+1. Aplique as 7 camadas normativas listadas no BLOCO 2
+2. Use SOMENTE as classes DS oficiais do BLOCO 4 (nunca "gov-" ou "govbr-")
+3. Carregue bibliotecas externas via os URLs UMD do BLOCO 5 (sem SRI, com fallback typeof X !== 'undefined')
+4. Use o dataset embutido do BLOCO 6 literalmente (sem inventar nem truncar)
+5. Implemente todos os Elementos esperados do BLOCO 7 (briefing)
+6. Não viole nenhuma Restrição (anti-feature) do BLOCO 7
+7. Cumpra os 10 itens do checklist no BLOCO 8
+8. Use linguagem cidadã em todos os textos visíveis
+9. NÃO contenha comentários no código-fonte (HTML, CSS, JS)
+
+Não escreva explicações fora do HTML. Não envolva o output em bloco de código markdown (sem ```html). O output deve começar diretamente com <!DOCTYPE html> e terminar com </html>.

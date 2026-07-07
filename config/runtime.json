@@ -1,0 +1,24 @@
+{
+  "model": "qwen2.5-coder:14b-instruct",
+  "provider": "Ollama (local, HTTP API at http://localhost:11434/api/generate)",
+  "hardware": "Consumer GPU, 16 GB VRAM",
+  "quantization": "Q4_K_M (default Ollama tag), approximately 8.9 GB on disk",
+  "options": {
+    "temperature": 0.0,
+    "seed": 42,
+    "top_p": 1.0,
+    "num_ctx": 16384,
+    "num_predict": -1
+  },
+  "request": {
+    "stream": false,
+    "format": "raw text",
+    "timeout_seconds": 900
+  },
+  "candidate_models_evaluated_and_discarded": [
+    {"model": "starcoder2", "reason": "produced Python rather than HTML"},
+    {"model": "codellama", "reason": "produced twenty-four fictitious INSS agencies for T1"},
+    {"model": "deepseek-coder-v2", "reason": "template-literal bug broke generated JavaScript"}
+  ],
+  "selected": "qwen2.5-coder:14b-instruct (only candidate producing syntactically valid HTML without large-scale fabrication)"
+}

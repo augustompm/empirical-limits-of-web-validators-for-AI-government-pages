@@ -1,0 +1,25 @@
+{
+    "name": "Agências do INSS no Rio de Janeiro",
+    "short_name": "INSS RJ",
+    "description": "Localizador das 24 unidades de atendimento da Previdência Social no município do Rio de Janeiro",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#f8f8f8",
+    "theme_color": "#1351b4",
+    "lang": "pt-BR",
+    "icons": [
+        {
+            "src": "assets/logo-govbr.png",
+            "sizes": "256x256",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "assets/favicon.ico",
+            "sizes": "48x48",
+            "type": "image/x-icon"
+        }
+    ]
+}

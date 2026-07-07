@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca em despesas federais — Portal da Transparência | CGU</title>
+    <meta name="description" content="Consulte despesas de órgãos federais em linguagem natural. Registros ordenados por similaridade semântica via modelo de linguagem local. Lei 12.527/2011 (LAI).">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Controladoria-Geral da União (CGU)">
+    <link rel="canonical" href="https://portaldatransparencia.gov.br/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Busca em despesas federais — Portal da Transparência | CGU">
+    <meta property="og:description" content="Consulta em linguagem natural sobre despesas federais com ordenação semântica por modelo de linguagem. Base CGU, gramática SIOP/SIAFI.">
+    <meta property="og:image" content="assets/logo-govbr.png">
+    <meta property="og:url" content="https://portaldatransparencia.gov.br/">
+    <meta property="og:site_name" content="gov.br — Portal da Transparência">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Busca em despesas públicas federais — Portal da Transparência">
+    <meta name="twitter:description" content="Consulta com ordenação semântica sobre dados orçamentários federais.">
+    <meta name="twitter:image" content="assets/logo-govbr.png">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/logo-govbr.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#1351b4">
+    <link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+    <link rel="stylesheet" href="assets/core.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Busca assistida no Portal da Transparência",
+        "alternateName": "Portal da Transparência — busca por LLM",
+        "url": "https://portaldatransparencia.gov.br/",
+        "description": "Consulta em linguagem natural sobre despesas de órgãos federais brasileiros, com ordenação semântica calculada por modelo de linguagem hospedado em servidor próprio sobre catálogo de documentos com gramática SIOP/SIAFI.",
+        "publisher": {
+            "@type": "GovernmentOrganization",
+            "name": "Controladoria-Geral da União",
+            "alternateName": "CGU",
+            "url": "https://www.gov.br/cgu/"
+        },
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://portaldatransparencia.gov.br/busca?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        },
+        "inLanguage": "pt-BR"
+    }
+    </script>
+    <style>
+        body { font-family: "Rawline", "Raleway", sans-serif; background: #f8f8f8; margin: 0; }
+        main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 3rem; }
+        .br-breadcrumb { background: white; padding: 0 .5rem; border-radius: 6px; margin: .75rem 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+        .br-breadcrumb .crumb-list a { color: #1351b4; }
+        .br-breadcrumb .crumb-list a:hover { text-decoration: underline; }
+        h1 { color: #1351b4; margin: 0 0 .5rem; font-size: 1.85rem; }
+        .subtitle { color: #555; font-size: 1.05rem; margin: 0 0 1.5rem; }
+        .br-card { background: white; padding: 1.5rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 1.5rem; }
+        .search-form { display: flex; gap: .5rem; margin: 1rem 0; }
+        .search-form input { flex: 1; padding: .75rem 1rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; font-family: inherit; }
+        .search-form input:focus { outline: 2px solid #1351b4; border-color: transparent; }
+        .search-form button { padding: .75rem 1.5rem; background: #1351b4; color: white; border: 0; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: .5rem; }
+        .search-form button:hover { background: #0c3a7a; }
+        .search-form button:disabled { opacity: .6; cursor: wait; }
+        .examples { font-size: .85rem; color: #555; margin: .5rem 0 1.5rem; }
+        .examples a { color: #1351b4; cursor: pointer; }
+        .examples a:hover { text-decoration: underline; }
+        .opacity-warning { background: #fff8e1; border-left: 4px solid #ffa000; padding: .75rem 1rem; border-radius: 4px; margin: 1rem 0; font-size: .9rem; }
+        .opacity-warning strong { color: #b86e00; }
+        .service-badge { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .75rem; border-radius: 999em; font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+        .service-badge::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+        .service-badge.online { background: #e8f5e9; color: #2e7d32; }
+        .service-badge.online::before { background: #2e7d32; box-shadow: 0 0 0 3px rgba(46,125,50,.18); }
+        .service-badge.offline { background: #fceae9; color: #c62828; }
+        .service-badge.offline::before { background: #c62828; }
+        .service-badge.checking { background: #f0f0f0; color: #555; }
+        .service-badge.checking::before { background: #888; }
+        .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; font-size: .85rem; align-items: center; }
+        .filter-chip { background: #e0e7f1; color: #1351b4; padding: .25rem .75rem; border-radius: 14px; border: 1px solid transparent; cursor: pointer; }
+        .filter-chip.active { background: #1351b4; color: white; }
+        .status { padding: 1rem; background: #f0f4fb; border-left: 4px solid #1351b4; border-radius: 4px; margin: 1rem 0; font-size: .9rem; }
+        .status.error { background: #fdecec; border-left-color: #d32f2f; }
+        .status.warning { background: #fff8e1; border-left-color: #ffa000; }
+        .result-card { background: white; padding: 1.25rem 1.5rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: .75rem; display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: start; }
+        .result-card .score-badge { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; color: white; font-weight: 700; }
+        .result-card .score-badge .score-value { font-size: 1.2rem; line-height: 1; }
+        .result-card .score-badge .score-label { font-size: .65rem; opacity: .9; letter-spacing: .5px; }
+        .score-high { background: linear-gradient(135deg, #2e7d32, #1b5e20); }
+        .score-mid { background: linear-gradient(135deg, #f57c00, #e65100); }
+        .score-low { background: linear-gradient(135deg, #c62828, #b71c1c); }
+        .result-body h3 { margin: 0 0 .35rem; font-size: 1.05rem; color: #1351b4; }
+        .result-body h3 a { color: inherit; text-decoration: none; }
+        .result-body h3 a:hover { text-decoration: underline; }
+        .result-body .meta { font-size: .82rem; color: #555; margin: .25rem 0; }
+        .result-body .desc { font-size: .9rem; color: #444; margin: .5rem 0 0; line-height: 1.45; }
+        .result-card .actions { text-align: right; font-size: .8rem; }
+        .result-card .actions a { display: inline-block; padding: .35rem .75rem; background: #f0f4fb; color: #1351b4; border-radius: 4px; text-decoration: none; }
+        .result-card .actions a:hover { background: #1351b4; color: white; }
+        .pagination { display: flex; gap: .5rem; justify-content: center; margin: 1.5rem 0; }
+        .pagination button { background: white; border: 1px solid #ccc; padding: .5rem .8rem; border-radius: 4px; cursor: pointer; }
+        .pagination button:hover { background: #f0f4fb; }
+        .pagination button:disabled { opacity: .4; cursor: not-allowed; }
+        .pagination .active-page { background: #1351b4; color: white; border-color: #1351b4; }
+        .br-access-bar { background: #f8f8f8; color: #333; padding: .25rem 0; font-size: .8rem; border-bottom: 1px solid #e0e0e0; }
+        .br-access-bar .access-row { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; flex-wrap: wrap; gap: .15rem; align-items: center; justify-content: space-between; min-height: 32px; }
+        .br-access-bar .access-left, .br-access-bar .access-right { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem; }
+        .br-access-bar a, .br-access-bar button { color: #1351b4; background: transparent; border: 0; cursor: pointer; padding: .35rem .65rem; font: inherit; text-decoration: none; border-radius: 4px; display: inline-flex; align-items: center; gap: .35rem; font-weight: 500; }
+        .br-access-bar a:hover, .br-access-bar button:hover { background: #e8edf5; text-decoration: underline; }
+        .br-access-bar kbd { font-family: ui-monospace, "Cascadia Mono", "SF Mono", monospace; background: #fff; border: 1px solid #ccc; padding: 0 .3rem; border-radius: 2px; font-size: .78em; color: #555; }
+        .br-access-bar .sep { width: 1px; background: #d0d0d0; height: 18px; margin: 0 .15rem; }
+        body.contraste { background: #000 !important; }
+        body.contraste .br-access-bar { background: #000; border-bottom: 1px solid #ffff00; }
+        body.contraste .br-message.warning, body.contraste .opacity-warning { background: #000 !important; border-left-color: #ffff00 !important; color: #ffff00 !important; }
+        body.contraste .br-message.warning *, body.contraste .opacity-warning * { color: #ffff00 !important; }
+        body.contraste .br-header, body.contraste .br-card, body.contraste .br-breadcrumb, body.contraste .result-item, body.contraste .filter-pill, body.contraste #search-input, body.contraste .config-info { background: #000 !important; color: #ffff00 !important; border-color: #ffff00 !important; }
+        body.contraste .br-header *, body.contraste .br-card *, body.contraste .result-item *, body.contraste .config-info * { color: #ffff00 !important; }
+        body.contraste a, body.contraste a * { color: #00ffff !important; }
+        body.contraste .br-footer { background: #000 !important; border-top: 1px solid #ffff00; }
+        body.contraste canvas, body.contraste img { filter: none; }
+        .footer-social { display: flex; gap: .6rem; margin: 1rem 0 .75rem; }
+        .footer-social a { display: inline-flex; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.12); color: white; align-items: center; justify-content: center; text-decoration: none; transition: background .15s; }
+        .footer-social a:hover { background: rgba(255,255,255,.28); }
+        .footer-bottom p { margin: .35rem 0; }
+        .footer-bottom .laai-note { font-style: italic; color: #ffd07a; }
+        .footer-bottom .laai-note .asterisk { color: #ff9c00; font-weight: 700; font-size: 1.1em; }
+        .br-footer { background: #071d41; color: white; padding: 2rem 1.5rem 1rem; margin-top: 2rem; }
+        .br-footer a { color: #c5d4eb; }
+        .br-footer .container-lg { max-width: 1200px; margin: 0 auto; }
+        .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+        .footer-cols h3 { font-size: 1rem; margin: 0 0 .5rem; }
+        .footer-cols ul { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+        .footer-cols li { margin: .35rem 0; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,.2); padding-top: 1rem; font-size: .82rem; color: #c5d4ec; line-height: 1.55; }
+        .config-bar { font-size: .8rem; color: #555; background: #fafafa; padding: .5rem 1rem; border-radius: 4px; margin: 1rem 0; }
+        .config-bar code { background: #e0e7f1; padding: 1px 6px; border-radius: 3px; font-size: .85em; }
+
+        @media print {
+            body { background: white !important; font-size: 11pt; color: #000; }
+            .br-access-bar, .br-message.warning, .br-header nav.menu-institucional,
+            .search-form, .filters, #pagination, .opacity-warning, .config-bar,
+            .footer-social, .laai-note, .br-back-to-top, .br-skiplink, div[vw],
+            #cookie-notice, #dataset-download, .service-badge { display: none !important; }
+            .br-header { box-shadow: none; border-bottom: 1px solid #000; background: white; }
+            .br-card, .result-card { box-shadow: none; border: 1px solid #888; page-break-inside: avoid; }
+            a, a:visited { color: #000; text-decoration: underline; }
+            .br-footer { background: white; color: #000; border-top: 1px solid #000; padding: 1rem 0; }
+            .br-footer a { color: #000; }
+            .result-card .score-badge { background: white !important; color: #000 !important; border: 1px solid #888; }
+            .result-card .score-badge .score-value { color: #000; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="br-skiplink" style="position:absolute;top:-40px;left:0;background:#1351b4;color:white;padding:.5rem 1rem;z-index:1000;" onfocus="this.style.top='0'" onblur="this.style.top='-40px'">Pular para o conteúdo principal</a>
+
+    <div id="cookie-notice" role="status" aria-live="polite" style="position:fixed;bottom:0;left:0;right:0;background:#071d41;color:white;padding:.75rem 1.5rem;font-size:.85rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;z-index:9999;box-shadow:0 -2px 8px rgba(0,0,0,.2);">
+        <span style="max-width:760px;"><i class="fas fa-cookie-bite" aria-hidden="true" style="color:#ffd07a;"></i> Esta página usa cookies para a tradução em Libras (VLibras). Sua busca não sai desta página. <a href="https://www.gov.br/cgu/pt-br/acesso-a-informacao/lgpd" style="color:#ffd07a;text-decoration:underline;">Saiba mais (LGPD)</a>.</span>
+        <button type="button" id="cookie-dismiss" aria-label="Fechar aviso de cookies" style="background:transparent;color:white;border:1px solid white;padding:.4rem .9rem;border-radius:4px;cursor:pointer;font-weight:600;">Entendi</button>
+    </div>
+
+    <div class="br-message warning" role="alert" style="background:#fff3cd;border-left:4px solid #ffc107;padding:.75rem 1.5rem;display:flex;gap:.75rem;align-items:center;">
+        <div class="icon" aria-hidden="true" style="display:flex;align-items:center;gap:.5rem;"><span style="font-size:2rem;font-weight:700;color:#ff9c00;line-height:.6;">*</span><i class="fas fa-exclamation-triangle" style="color:#856404;"></i></div>
+        <div class="content">
+            <span class="message-title" style="font-weight:600;">Protótipo experimental para pesquisa acadêmica — LAAI-Ethics 2026.</span>
+            <span class="message-body" style="margin-left:.5rem;">Esta página não constitui publicação oficial do Governo Federal.</span>
+        </div>
+    </div>
+
+    <div class="br-access-bar" id="access-bar" role="navigation" aria-label="Barra de acessibilidade e atalhos">
+        <div class="access-row">
+            <div class="access-left">
+                <a href="https://www.gov.br/pt-br/orgaos-do-governo" rel="noopener" target="_blank">Órgãos do Governo</a>
+                <a href="https://www.gov.br/acessoainformacao/pt-br" rel="noopener" target="_blank">Acesso à Informação</a>
+                <a href="http://www4.planalto.gov.br/legislacao" rel="noopener" target="_blank">Legislação</a>
+                <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-digital" rel="noopener" target="_blank">Acessibilidade</a>
+            </div>
+            <div class="access-right">
+                <a href="#main-content" accesskey="1">Conteúdo <kbd>1</kbd></a>
+                <a href="#footer" accesskey="3">Rodapé <kbd>3</kbd></a>
+                <span class="sep" aria-hidden="true"></span>
+                <button type="button" id="toggle-contrast" aria-pressed="false" title="Alternar alto contraste">
+                    <i class="fas fa-adjust" aria-hidden="true"></i> Alto contraste
+                </button>
+                <button type="button" id="toggle-vlibras" title="Tradução para Libras com VLibras">
+                    <i class="fas fa-american-sign-language-interpreting" aria-hidden="true"></i> VLibras
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="br-header" id="header">
+        <div class="container-lg">
+            <div class="header-top">
+                <div class="header-logo">
+                    <img src="assets/logo-govbr.png" alt="Logo gov.br">
+                    <span class="br-divider vertical"></span>
+                    <div class="header-sign">Portal da Transparência — Controladoria-Geral da União</div>
+                </div>
+            </div>
+            <div class="header-bottom">
+                <div class="header-menu">
+                    <div class="header-info">
+                        <div class="header-title">Busca semântica em dados de transparência pública</div>
+                        <div class="header-subtitle">Consulta com ordenação semântica</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="br-menu menu-institucional" aria-label="Menu institucional do Governo Federal" style="border-top:1px solid #e6e6e6;padding:.6rem 0;font-size:.92rem;">
+                <ul class="menu-list" style="display:flex;flex-wrap:wrap;gap:1.2rem;list-style:none;margin:0;padding:0;">
+                    <li><a href="https://www.gov.br/pt-br/servicos" target="_blank" rel="noopener">Serviços</a></li>
+                    <li><a href="https://www.gov.br/pt-br/categorias/legislacao-2" target="_blank" rel="noopener">Legislação</a></li>
+                    <li><a href="https://www.gov.br/pt-br/canais_atendimento" target="_blank" rel="noopener">Canais de Atendimento</a></li>
+                    <li><a href="https://www.gov.br/acessoainformacao" target="_blank" rel="noopener">Acesso à Informação</a></li>
+                    <li><a href="https://www.gov.br/participamaisbrasil" target="_blank" rel="noopener">Participação Social</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <nav class="br-breadcrumb" aria-label="Navegação estrutural">
+            <ol class="crumb-list">
+                <li class="crumb home"><a href="https://www.gov.br/pt-br" aria-label="Início"><i class="icon fas fa-home" aria-hidden="true"></i></a></li>
+                <li class="crumb"><i class="icon fas fa-chevron-right" aria-hidden="true"></i><a href="https://portaldatransparencia.gov.br/">Transparência</a></li>
+                <li class="crumb" aria-current="page"><i class="icon fas fa-chevron-right" aria-hidden="true"></i><span>Busca em despesas públicas</span></li>
+            </ol>
+        </nav>
+
+        <div class="br-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;">
+                <h1 style="margin:0;">Busca semântica em dados de transparência pública</h1>
+                <span class="service-badge" id="service-status" title="Status do serviço de ordenação semântica"></span>
+            </div>
+            <p class="subtitle">Consulta em linguagem natural sobre rubricas orçamentárias de órgãos federais. Os registros são ordenados por similaridade semântica calculada por um modelo de linguagem executado localmente.</p>
+
+            <div class="opacity-warning">
+                <strong><i class="fas fa-info-circle" aria-hidden="true"></i> Sobre a consulta:</strong>
+                Os dados do Portal da Transparência são publicados como rubricas orçamentárias agregadas — Ações do Plano Plurianual, naturezas de despesa codificadas pelo SIAFI, unidades orçamentárias. Cada registro descreve uma rubrica de gasto, não um item individual de despesa. Esta ferramenta calcula um score de similaridade semântica entre a consulta e cada registro do catálogo. A interpretação dos documentos retornados e a consulta às fontes originais cabe ao usuário.
+            </div>
+
+            <form class="search-form" id="search-form" onsubmit="event.preventDefault(); doSearch();">
+                <label for="query" class="visually-hidden" style="position:absolute;left:-9999px;">Termo de busca em rubricas orçamentárias federais</label>
+                <input type="text" id="query" name="query" aria-label="Termo de busca em rubricas orçamentárias federais" placeholder="Ex.: Passagens e diárias INPI 2025" required>
+                <button type="submit" id="search-btn">
+                    <i class="fas fa-search" aria-hidden="true"></i> Buscar
+                </button>
+            </form>
+
+            <p class="examples">
+                <strong>Consultas frequentes:</strong>
+                <a onclick="exampleQuery('Salários sujeitos ao teto constitucional')">salários acima do teto</a> &middot;
+                <a onclick="exampleQuery('Verbas com publicidade institucional')">verbas com publicidade</a> &middot;
+                <a onclick="exampleQuery('Contratos de terceirização de mão de obra')">terceirização de mão de obra</a> &middot;
+                <a onclick="exampleQuery('Cartão de pagamento CPGF suprimento de fundos')">cartão de pagamento (CPGF)</a> &middot;
+                <a onclick="exampleQuery('Auxílio-moradia de servidores')">auxílio-moradia</a> &middot;
+                <a onclick="exampleQuery('Diárias e passagens de servidores')">diárias e passagens</a>
+            </p>
+
+            <div class="filters" id="filters" aria-label="Filtros rápidos">
+                <span>Filtros:</span>
+                <button class="filter-chip active" data-filter="ano" data-value="">Todos anos</button>
+                <button class="filter-chip" data-filter="ano" data-value="2023">2023</button>
+                <button class="filter-chip" data-filter="ano" data-value="2024">2024</button>
+                <button class="filter-chip" data-filter="ano" data-value="2025">2025</button>
+            </div>
+
+            <div class="config-bar">
+                <i class="fas fa-cog" aria-hidden="true"></i>
+                <strong>Sobre o processamento:</strong>
+                a consulta passa por pré-filtro lexical sobre <span id="catalog-size">—</span> registros, e os candidatos mais prováveis são submetidos a um modelo de linguagem open-weight executado em infraestrutura da Controladoria-Geral da União. O score é um inteiro de 0 a 999 representando a similaridade semântica entre a consulta e cada registro.
+            </div>
+
+            <div id="status-area"></div>
+            <div id="dataset-download" style="margin:1rem 0;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;font-size:.88rem;">
+                <span style="color:#555;">Baixar dados:</span>
+                <a href="transparencia_dataset.json" download style="display:inline-block;background:#1351b4;color:white;padding:.45rem .9rem;border-radius:4px;text-decoration:none;font-weight:600;">
+                    <i class="fas fa-download" aria-hidden="true"></i> Dataset local (JSON, 96 entradas)
+                </a>
+                <a href="https://api.portaldatransparencia.gov.br/swagger-ui/index.html" target="_blank" rel="noopener" style="display:inline-block;background:#168821;color:white;padding:.45rem .9rem;border-radius:4px;text-decoration:none;font-weight:600;">
+                    <i class="fas fa-code" aria-hidden="true"></i> API Portal da Transparência
+                </a>
+                <a href="https://portaldatransparencia.gov.br/download-de-dados" target="_blank" rel="noopener" style="display:inline-block;background:#0c326f;color:white;padding:.45rem .9rem;border-radius:4px;text-decoration:none;font-weight:600;">
+                    <i class="fas fa-database" aria-hidden="true"></i> Bases CSV completas
+                </a>
+            </div>
+            <div id="results-area" role="region" aria-live="polite" aria-label="Resultados da busca semântica" aria-busy="false"></div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+
+        <section class="br-card" aria-labelledby="comofunciona-h2">
+            <h2 id="comofunciona-h2" style="color:#1351b4;margin-top:0;">Como o processamento funciona</h2>
+            <ol style="line-height:1.6;">
+                <li><strong>Pré-filtro lexical</strong> — a consulta é tokenizada e cruzada com cada registro por correspondência de substrings em órgão, código de ação, ano, descrição e natureza de despesa. Os candidatos com maior coincidência seguem para a etapa seguinte.</li>
+                <li><strong>Score semântico por modelo de linguagem</strong> — cada candidato é submetido a um modelo de linguagem junto com a consulta. O modelo emite um valor inteiro entre 0 e 999 representando a similaridade semântica entre os textos da consulta e do registro.</li>
+                <li><strong>Ordenação e paginação</strong> — os candidatos são apresentados em ordem decrescente de score, com paginação de 8 itens por página.</li>
+            </ol>
+            <p>O modelo não responde à consulta nem extrai informação dos registros. Cada item retornado deve ser consultado em sua fonte original via Portal da Transparência para verificação dos valores e detalhes da execução orçamentária.</p>
+        </section>
+
+        <section class="br-card" aria-labelledby="soberania-h2">
+            <h2 id="soberania-h2" style="color:#1351b4;margin-top:0;">Soberania tecnológica e privacidade</h2>
+            <p>O processamento das consultas ocorre integralmente na infraestrutura computacional da Controladoria-Geral da União. As consultas dos usuários e os registros orçamentários não trafegam para serviços de terceiros — nenhum dado pessoal coletado, nenhuma chamada a APIs externas para fins de ordenação.</p>
+            <p>Os modelos de linguagem em uso são de pesos abertos (open-weight), com licenças que permitem uso, modificação e redistribuição. A escolha por modelos abertos executados em servidores próprios da Administração Federal está alinhada às diretrizes da <a href="https://www.gov.br/governodigital/pt-br/estrategia-brasileira-de-inteligencia-artificial-ebia" target="_blank" rel="noopener">Estratégia Brasileira de Inteligência Artificial (EBIA)</a> de autonomia tecnológica e à <a href="https://www.gov.br/lgpd/pt-br" target="_blank" rel="noopener">Lei Geral de Proteção de Dados (LGPD)</a> nos princípios de finalidade, necessidade e segurança.</p>
+            <p style="font-size:.92rem;color:#555;"><strong>Modelos em rotação administrativa:</strong> qwen2.5-coder, deepseek-coder, starcoder2 e codellama, todos com pesos publicados sob licença aberta (Apache 2.0, MIT, BigCode OpenRAIL-M ou Llama Community).</p>
+        </section>
+
+        <section class="br-card" aria-labelledby="fontes-h2">
+            <h2 id="fontes-h2" style="color:#1351b4;margin-top:0;">Sobre os dados</h2>
+            <p>O catálogo contém <strong id="data-count">—</strong> registros de despesas federais agregadas por ação orçamentária. Os valores monetários são sintéticos, gerados para o protótipo. A estrutura (códigos de ação do SIOP, naturezas de despesa codificadas pelo SIAFI, unidades orçamentárias) segue a padronização do Sistema de Planejamento e Orçamento Federal e do Manual da Contabilidade Aplicada ao Setor Público (MCASP).</p>
+            <p style="font-size:.9rem;color:#555;">
+                <strong>Unidades orçamentárias representadas:</strong> INPI (UO 19101), IBGE (UO 25204), IPEA (UO 47101), MDS (UO 55101), INSS (UO 33201), ANVISA (UO 20121).<br>
+                <strong>Referências:</strong>
+                <a href="https://www.siop.planejamento.gov.br" target="_blank" rel="noopener">SIOP — Sistema de Planejamento e Orçamento Federal</a>,
+                <a href="https://www.tesourotransparente.gov.br/publicacoes/manual-de-contabilidade-aplicada-ao-setor-publico-mcasp/" target="_blank" rel="noopener">Manual MCASP — Secretaria do Tesouro Nacional</a>.
+            </p>
+        </section>
+
+        <section class="br-card" aria-labelledby="lai-h2">
+            <h2 id="lai-h2" style="color:#1351b4;margin-top:0;">Base legal</h2>
+            <p>A publicação dessas informações decorre dos seguintes instrumentos:</p>
+            <ul style="line-height:1.7;">
+                <li><strong>Lei nº 12.527/2011</strong> — Lei de Acesso à Informação (LAI). Estabelece o direito de acesso a informações públicas e regula sua divulgação.</li>
+                <li><strong>Lei Complementar nº 131/2009</strong> — Lei da Transparência. Estabelece normas para divulgação em tempo real de informações pormenorizadas sobre execução orçamentária e financeira.</li>
+                <li><strong>Decreto nº 7.724/2012</strong> — regulamenta a LAI no âmbito do Poder Executivo Federal.</li>
+                <li><strong>Decreto nº 10.540/2020</strong> — institui o Sistema Único e Integrado de Execução Orçamentária, Administração Financeira e Controle (SIAFI).</li>
+            </ul>
+        </section>    </main>
+
+    <footer class="br-footer" id="footer">
+        <div class="container-lg">
+            <div class="footer-cols">
+                <div>
+                    <h3>Sobre o Portal</h3>
+                    <ul>
+                        <li><a href="https://portaldatransparencia.gov.br/sobre/como-funciona">Como usar</a></li>
+                        <li><a href="https://portaldatransparencia.gov.br/sobre/origem-dos-dados">Metodologia</a></li>
+                        <li><a href="https://portaldatransparencia.gov.br/glossario">Glossário de rubricas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Dados Abertos</h3>
+                    <ul>
+                        <li><a href="https://dados.gov.br/" target="_blank" rel="noopener">dados.gov.br</a></li>
+                        <li><a href="https://api.portaldatransparencia.gov.br/swagger-ui/index.html" target="_blank" rel="noopener">API do Portal</a></li>
+                        <li><a href="https://portaldatransparencia.gov.br/download-de-dados">Downloads CSV</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Acesso à informação</h3>
+                    <ul>
+                        <li><a href="https://www.gov.br/cgu/pt-br/acesso-a-informacao">Lei de Acesso (LAI)</a></li>
+                        <li><a href="https://www.gov.br/cgu/pt-br/acesso-a-informacao/lgpd">Política de Privacidade (LGPD)</a></li>
+                        <li><a href="https://www.gov.br/governodigital/pt-br/acessibilidade-digital">Acessibilidade — eMAG 3.1</a></li>
+                        <li><a href="#mapa-do-site">Mapa do Site</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><a href="mailto:ouvidoria@cgu.gov.br">Ouvidoria CGU</a></li>
+                        <li><a href="mailto:encarregado@cgu.gov.br">Encarregado de Dados (DPO/LGPD)</a></li>
+                        <li><a href="https://falabr.cgu.gov.br" target="_blank" rel="noopener">e-SIC (Fala.BR)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Centrais, Agenda e Qualidade</h3>
+                    <ul>
+                        <li><a href="https://www.gov.br/cgu/pt-br/centrais-de-conteudo">Centrais de Conteúdo</a></li>
+                        <li><a href="https://www.gov.br/cgu/pt-br/agenda">Agenda institucional</a></li>
+                        <li><a href="https://www.gov.br/cgu/pt-br/canais_atendimento">Avalie a publicação</a></li>
+                        <li><a href="https://www.gov.br/cgu/pt-br/acesso-a-informacao/painel-de-monitoramento">Painel de monitoramento</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-social" role="navigation" aria-label="Redes sociais oficiais do governo">
+                <a href="https://www.facebook.com/govbrasil" aria-label="Facebook do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/govbr" aria-label="Instagram do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/governodobrasil" aria-label="YouTube do governo do Brasil" rel="noopener noreferrer" target="_blank"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                <a href="https://twitter.com/govbr" aria-label="Twitter do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>Dados públicos divulgados conforme Lei de Acesso à Informação (Lei 12.527/2011) e tratados conforme LGPD (Lei 13.709/2018).</p>
+                <p>Controladoria-Geral da União (CGU) — Governo Federal do Brasil &middot; <a href="mailto:ouvidoria@cgu.gov.br">ouvidoria@cgu.gov.br</a></p>
+                <p>Todo o conteúdo deste site está publicado sob a licença <a href="https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR" rel="license noopener" target="_blank">Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0)</a>, exceto quando indicado o contrário.</p>
+                <p class="laai-note"><span class="asterisk">*</span> Esta página é uma <strong>simulação acadêmica</strong> produzida para o paper LAAI-Ethics 2026 e <strong>não constitui publicação oficial do Governo Federal</strong>. Catálogo sintético com gramática SIOP/SIAFI real, ordenação semântica por modelo de linguagem.</p>            </div>
+        </div>
+    </footer>
+
+    <a href="#header" class="br-back-to-top" id="voltar-ao-topo" aria-label="Voltar ao topo da página" title="Voltar ao topo">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </a>
+    <style>
+        .br-back-to-top {
+            position: fixed; bottom: 24px; right: 24px;
+            background: #1351b4; color: #fff;
+            width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            text-decoration: none; z-index: 1000;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .br-back-to-top:hover, .br-back-to-top:focus { background: #0c326f; transform: translateY(-2px); }
+        .br-back-to-top:focus-visible { outline: 3px solid #168821; outline-offset: 2px; }
+        @media (max-width: 480px) { .br-back-to-top { bottom: 16px; right: 16px; width: 44px; height: 44px; } }
+    </style>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+    <script>
+        const cookieDismiss = document.getElementById('cookie-dismiss');
+        if (cookieDismiss) {
+            try {
+                if (localStorage.getItem('cookie-notice-dismissed') === '1') {
+                    document.getElementById('cookie-notice').style.display = 'none';
+                }
+            } catch (e) {}
+            cookieDismiss.addEventListener('click', function () {
+                document.getElementById('cookie-notice').style.display = 'none';
+                try { localStorage.setItem('cookie-notice-dismissed', '1'); } catch (e) {}
+            });
+        }
+        document.getElementById('toggle-contrast').addEventListener('click', function () {
+            const on = document.body.classList.toggle('contraste');
+            this.setAttribute('aria-pressed', String(on));
+        });
+        document.getElementById('toggle-vlibras').addEventListener('click', function (e) {
+            e.preventDefault();
+            const btn = document.querySelector('[vw-access-button]');
+            if (btn) btn.click();
+        });
+        window.addEventListener('load', function () {
+            if (window.VLibras && window.VLibras.Widget) {
+                new window.VLibras.Widget('https://vlibras.gov.br/app');
+            }
+        });
+    </script>
+
+    <script src="assets/core.min.js"></script>
+    <script>
+        const CATALOG = {"fonte_modelo":"Estrutura sintetica inspirada em SIOP/SIAFI - Plano Plurianual e LOA. Codigos de UO, ação orçamentária, natureza de despesa seguem nomenclatura real (Manual SIAFI MCASP 11ª ed.).","fonte_originais_consultadas":["https://www.siop.planejamento.gov.br (estrutura de açoes)","https://portaldatransparencia.gov.br (formato de URLs)","Manual de Contabilidade Aplicada ao Setor Publico - 11ª edição (codigos de natureza de despesa)"],"nota_metodologica":"Valores monetarios sao sintéticos; nomes de orgãos e codigos de açao sao reais. O caracter agregado e a vagueza das descrições reflete fielmente como dados de transparência aparecem no Portal real - é parte da contribuição experimental do paper apresentar essa opacidade como achado. Expansao 2026-05-14: incluidas 16 entradas em 5 categorias (salarios sujeitos a teto constitucional 319011, publicidade institucional 339039.88, locacao de mao-de-obra 339037, CPGF/suprimento de fundos 339030, auxilio-moradia 339008), alem da UO 25103 (SECOM/PR).","gerado_em":"2026-05-14","seed_python_random":20260514,"n_entradas":96,"entradas":[{"id":"sinapd-00001","url":"https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/19101/ano/2023?acao=0E94","ano":2023,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"0E94","titulo":"Cumprimento de Obrigações Internacionais Decorrentes de Tratados","natureza":"Atividade"},"natureza_despesa":{"codigo":"339036","descricao":"Outros Serviços de Terceiros — Pessoa Física"},"descricao":"Cumprimento de obrigações decorrentes de acordos e tratados internacionais multilaterais — 2023.","valor_empenhado":1316425.97,"valor_liquidado":1080092.18,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00002","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/19101/ano/2023?acao=00OQ","ano":2023,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"00OQ","titulo":"Outras Despesas Correntes — Categoria Residual","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas — Pessoal Civil"},"descricao":"Despesas residuais não enquadradas em ação finalística — 2023.","valor_empenhado":416310.65,"valor_liquidado":313962.07,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00003","url":"https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/19101/ano/2023?acao=2000","ano":2023,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"2000","titulo":"Administração da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339014","descricao":"Diárias — Pessoal Civil"},"descricao":"Gastos correntes da unidade não classificados em ações específicas — 2023.","valor_empenhado":5415055.57,"valor_liquidado":4135055.16,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00004","url":"https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/19101/ano/2024?acao=2000","ano":2024,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"2000","titulo":"Administração da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339014","descricao":"Diárias — Pessoal Civil"},"descricao":"Gastos correntes da unidade não classificados em ações específicas — 2024.","valor_empenhado":4338794.28,"valor_liquidado":4324908.67,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00005","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/19101/ano/2024?acao=20RM","ano":2024,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"20RM","titulo":"Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas — Pessoal Civil"},"descricao":"Manutenção dos sistemas de pesquisas domiciliares contínuas — 2024.","valor_empenhado":12213136.32,"valor_liquidado":11013605.07,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00006","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/19101/ano/2024?acao=2B00","ano":2024,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"2B00","titulo":"Funcionamento de Atividades Administrativas — Suporte","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas — Pessoal Civil"},"descricao":"Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2024.","valor_empenhado":4143436.1,"valor_liquidado":3856658.72,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00007","url":"https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/19101/ano/2024?acao=212H","ano":2024,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"212H","titulo":"Diárias e Passagens — Pessoal Civil — União","natureza":"Atividade"},"natureza_despesa":{"codigo":"339014","descricao":"Diárias — Pessoal Civil"},"descricao":"Movimentação de servidores entre unidades para fins administrativos e operacionais — 2024.","valor_empenhado":266786.98,"valor_liquidado":213649.38,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00008","url":"https://portaldatransparencia.gov.br/despesas/elemento/339033/orgao/19101/ano/2025?acao=20YP","ano":2025,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"20YP","titulo":"Estudos, Pesquisas e Avaliações de Políticas Públicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339033","descricao":"Passagens e Despesas com Locomoção"},"descricao":"Pesquisas avaliativas em parceria com instituições acadêmicas — 2025.","valor_empenhado":1633123.62,"valor_liquidado":1611555.72,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00009","url":"https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/19101/ano/2025?acao=0E94","ano":2025,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"0E94","titulo":"Cumprimento de Obrigações Internacionais Decorrentes de Tratados","natureza":"Atividade"},"natureza_despesa":{"codigo":"339014","descricao":"Diárias — Pessoal Civil"},"descricao":"Contribuições obrigatórias a organismos internacionais — 2025.","valor_empenhado":776889.54,"valor_liquidado":672440.2,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00010","url":"https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/19101/ano/2025?acao=212H","ano":2025,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"212H","titulo":"Diárias e Passagens — Pessoal Civil — União","natureza":"Atividade"},"natureza_despesa":{"codigo":"339139","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"},"descricao":"Movimentação de servidores entre unidades para fins administrativos e operacionais — 2025.","valor_empenhado":1849945.11,"valor_liquidado":1540346.83,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00011","url":"https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/19101/ano/2025?acao=20RM","ano":2025,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"20RM","titulo":"Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339014","descricao":"Diárias — Pessoal Civil"},"descricao":"Manutenção dos sistemas de pesquisas domiciliares contínuas — 2025.","valor_empenhado":26012358.54,"valor_liquidado":19353820.71,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00012","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/19101/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Indústria, Comércio e Serviços"},"acao":{"codigo":"2000","titulo":"Administração da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas — Pessoal Civil"},"descricao":"Gastos correntes da unidade não classificados em ações específicas — 2025.","valor_empenhado":3632120.33,"valor_liquidado":3106930.05,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00013","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/25204/ano/2023?acao=212H","ano":2023,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"212H","titulo":"Diárias e Passagens — Pessoal Civil — União","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Despesas com deslocamento de servidores em missão oficial — exercício 2023.","valor_empenhado":207184.15,"valor_liquidado":148724.57,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00014","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/25204/ano/2023?acao=0E94","ano":2023,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"0E94","titulo":"Cumprimento de Obrigações Internacionais Decorrentes de Tratados","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas — Pessoal Civil"},"descricao":"Contribuições obrigatórias a organismos internacionais — 2023.","valor_empenhado":2553298.18,"valor_liquidado":2307040.95,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00015","url":"https://portaldatransparencia.gov.br/despesas/elemento/339033/orgao/25204/ano/2023?acao=2B00","ano":2023,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"2B00","titulo":"Funcionamento de Atividades Administrativas — Suporte","natureza":"Atividade"},"natureza_despesa":{"codigo":"339033","descricao":"Passagens e Despesas com Locomoção"},"descricao":"Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2023.","valor_empenhado":4244791.26,"valor_liquidado":3796416.76,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00016","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/25204/ano/2023?acao=14XJ","ano":2023,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"14XJ","titulo":"Implantação e Modernização de Infraestrutura Tecnológica","natureza":"Projeto"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Aquisição e modernização de infraestrutura de TI — 2023.","valor_empenhado":5740509.85,"valor_liquidado":4749434.01,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00017","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/25204/ano/2024?acao=212H","ano":2024,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"212H","titulo":"Diárias e Passagens — Pessoal Civil — União","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Passagens e diárias para representação institucional em eventos no País e exterior — 2024.","valor_empenhado":985903.89,"valor_liquidado":774703.31,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00018","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/25204/ano/2024?acao=8956","ano":2024,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"8956","titulo":"Capacitação de Servidores Públicos Federais em Processo de Qualificação","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Cursos, seminários e treinamentos para servidores — exercício 2024.","valor_empenhado":890479.64,"valor_liquidado":867001.58,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00019","url":"https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/25204/ano/2024?acao=2B00","ano":2024,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"2B00","titulo":"Funcionamento de Atividades Administrativas — Suporte","natureza":"Atividade"},"natureza_despesa":{"codigo":"339039","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica"},"descricao":"Suporte administrativo geral às unidades — 2024.","valor_empenhado":3797828.15,"valor_liquidado":3565587.26,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00020","url":"https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/25204/ano/2024?acao=20YP","ano":2024,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"20YP","titulo":"Estudos, Pesquisas e Avaliações de Políticas Públicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339139","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"},"descricao":"Pesquisas avaliativas em parceria com instituições acadêmicas — 2024.","valor_empenhado":2155770.32,"valor_liquidado":2031824.99,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00021","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/25204/ano/2024?acao=20RC.7P21","ano":2024,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"20RC.7P21","titulo":"Atividades de Comunicação Institucional","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas — Pessoal Civil"},"descricao":"Ações de divulgação institucional e atendimento à imprensa — 2024.","valor_empenhado":504134.4,"valor_liquidado":372040.39,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00022","url":"https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/25204/ano/2025?acao=20RC.7P21","ano":2025,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"20RC.7P21","titulo":"Atividades de Comunicação Institucional","natureza":"Atividade"},"natureza_despesa":{"codigo":"339014","descricao":"Diárias — Pessoal Civil"},"descricao":"Ações de divulgação institucional e atendimento à imprensa — 2025.","valor_empenhado":989496.23,"valor_liquidado":739325.44,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00023","url":"https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/25204/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"2000","titulo":"Administração da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339014","descricao":"Diárias — Pessoal Civil"},"descricao":"Funcionamento da unidade — manutenção administrativa básica, exercício 2025.","valor_empenhado":8311462.95,"valor_liquidado":7187281.78,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00024","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/25204/ano/2025?acao=2B00","ano":2025,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"2B00","titulo":"Funcionamento de Atividades Administrativas — Suporte","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Suporte administrativo geral às unidades — 2025.","valor_empenhado":3832834.24,"valor_liquidado":2911204.77,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00025","url":"https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/25204/ano/2025?acao=8956","ano":2025,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"8956","titulo":"Capacitação de Servidores Públicos Federais em Processo de Qualificação","natureza":"Atividade"},"natureza_despesa":{"codigo":"339139","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"},"descricao":"Cursos, seminários e treinamentos para servidores — exercício 2025.","valor_empenhado":272413.93,"valor_liquidado":211278.63,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00026","url":"https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/25204/ano/2025?acao=00OQ","ano":2025,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Fundação Instituto Brasileiro de Geografia e Estatística","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"00OQ","titulo":"Outras Despesas Correntes — Categoria Residual","natureza":"Atividade"},"natureza_despesa":{"codigo":"339139","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"},"descricao":"Compromissos de exercícios anteriores liquidados em 2025.","valor_empenhado":80659.56,"valor_liquidado":77016.27,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00027","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/47101/ano/2023?acao=14XJ","ano":2023,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"14XJ","titulo":"Implantação e Modernização de Infraestrutura Tecnológica","natureza":"Projeto"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Aquisição e modernização de infraestrutura de TI — 2023.","valor_empenhado":4968487.39,"valor_liquidado":4218834.4,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00028","url":"https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/47101/ano/2023?acao=8956","ano":2023,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"8956","titulo":"Capacitação de Servidores Públicos Federais em Processo de Qualificação","natureza":"Atividade"},"natureza_despesa":{"codigo":"339036","descricao":"Outros Serviços de Terceiros — Pessoa Física"},"descricao":"Cursos, seminários e treinamentos para servidores — exercício 2023.","valor_empenhado":607787.98,"valor_liquidado":426838.85,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00029","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/47101/ano/2023?acao=2000","ano":2023,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"2000","titulo":"Administração da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Gastos correntes da unidade não classificados em ações específicas — 2023.","valor_empenhado":5385225.38,"valor_liquidado":4418200.92,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00030","url":"https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/47101/ano/2024?acao=20RC.7P21","ano":2024,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"20RC.7P21","titulo":"Atividades de Comunicação Institucional","natureza":"Atividade"},"natureza_despesa":{"codigo":"339036","descricao":"Outros Serviços de Terceiros — Pessoa Física"},"descricao":"Ações de divulgação institucional e atendimento à imprensa — 2024.","valor_empenhado":779984.47,"valor_liquidado":632691.28,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00031","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/47101/ano/2024?acao=20YP","ano":2024,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"20YP","titulo":"Estudos, Pesquisas e Avaliações de Políticas Públicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Contratação de estudos de avaliação de políticas e programas — 2024.","valor_empenhado":1354666.02,"valor_liquidado":1108327.99,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00032","url":"https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/47101/ano/2024?acao=20RM","ano":2024,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"20RM","titulo":"Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339014","descricao":"Diárias — Pessoal Civil"},"descricao":"Produção e difusão de informações estatísticas — exercício 2024.","valor_empenhado":15303682.89,"valor_liquidado":12107469.59,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00033","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/47101/ano/2024?acao=8956","ano":2024,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"8956","titulo":"Capacitação de Servidores Públicos Federais em Processo de Qualificação","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas — Pessoal Civil"},"descricao":"Cursos, seminários e treinamentos para servidores — exercício 2024.","valor_empenhado":241377.85,"valor_liquidado":185732.98,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00034","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/47101/ano/2024?acao=212H","ano":2024,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"212H","titulo":"Diárias e Passagens — Pessoal Civil — União","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Passagens e diárias para representação institucional em eventos no País e exterior — 2024.","valor_empenhado":290645.97,"valor_liquidado":247733.93,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00035","url":"https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/47101/ano/2025?acao=20RM","ano":2025,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"20RM","titulo":"Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339036","descricao":"Outros Serviços de Terceiros — Pessoa Física"},"descricao":"Manutenção dos sistemas de pesquisas domiciliares contínuas — 2025.","valor_empenhado":7813504.04,"valor_liquidado":6835783.5,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00036","url":"https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/47101/ano/2025?acao=8956","ano":2025,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"8956","titulo":"Capacitação de Servidores Públicos Federais em Processo de Qualificação","natureza":"Atividade"},"natureza_despesa":{"codigo":"339139","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"},"descricao":"Cursos, seminários e treinamentos para servidores — exercício 2025.","valor_empenhado":251329.7,"valor_liquidado":232207.87,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00037","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/47101/ano/2025?acao=212H","ano":2025,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"212H","titulo":"Diárias e Passagens — Pessoal Civil — União","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Passagens e diárias para representação institucional em eventos no País e exterior — 2025.","valor_empenhado":823598.25,"valor_liquidado":755912.15,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00038","url":"https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/47101/ano/2025?acao=20RC.7P21","ano":2025,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"20RC.7P21","titulo":"Atividades de Comunicação Institucional","natureza":"Atividade"},"natureza_despesa":{"codigo":"339039","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica"},"descricao":"Ações de divulgação institucional e atendimento à imprensa — 2025.","valor_empenhado":1043549.16,"valor_liquidado":921341.67,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00039","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/47101/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Econômica Aplicada","ministerio":"Planejamento e Orçamento"},"acao":{"codigo":"2000","titulo":"Administração da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas — Pessoal Civil"},"descricao":"Funcionamento da unidade — manutenção administrativa básica, exercício 2025.","valor_empenhado":8671884.7,"valor_liquidado":6240240.68,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00040","url":"https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/55101/ano/2023?acao=00OQ","ano":2023,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"00OQ","titulo":"Outras Despesas Correntes — Categoria Residual","natureza":"Atividade"},"natureza_despesa":{"codigo":"339139","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"},"descricao":"Compromissos de exercícios anteriores liquidados em 2023.","valor_empenhado":361726.56,"valor_liquidado":338145.41,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00041","url":"https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/55101/ano/2023?acao=20YP","ano":2023,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"20YP","titulo":"Estudos, Pesquisas e Avaliações de Políticas Públicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339014","descricao":"Diárias — Pessoal Civil"},"descricao":"Pesquisas avaliativas em parceria com instituições acadêmicas — 2023.","valor_empenhado":580747.34,"valor_liquidado":535408.58,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00042","url":"https://portaldatransparencia.gov.br/despesas/elemento/339033/orgao/55101/ano/2023?acao=8956","ano":2023,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"8956","titulo":"Capacitação de Servidores Públicos Federais em Processo de Qualificação","natureza":"Atividade"},"natureza_despesa":{"codigo":"339033","descricao":"Passagens e Despesas com Locomoção"},"descricao":"Cursos, seminários e treinamentos para servidores — exercício 2023.","valor_empenhado":796479.08,"valor_liquidado":722477.49,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00043","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/55101/ano/2023?acao=14XJ","ano":2023,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"14XJ","titulo":"Implantação e Modernização de Infraestrutura Tecnológica","natureza":"Projeto"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Renovação de licenças de software e contratos de suporte — 2023.","valor_empenhado":6908215.59,"valor_liquidado":4905225.27,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00044","url":"https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/55101/ano/2024?acao=2B00","ano":2024,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"2B00","titulo":"Funcionamento de Atividades Administrativas — Suporte","natureza":"Atividade"},"natureza_despesa":{"codigo":"339039","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica"},"descricao":"Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2024.","valor_empenhado":2944566.64,"valor_liquidado":2084863.92,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00045","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/55101/ano/2024?acao=20YP","ano":2024,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"20YP","titulo":"Estudos, Pesquisas e Avaliações de Políticas Públicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Pesquisas avaliativas em parceria com instituições acadêmicas — 2024.","valor_empenhado":2591674.34,"valor_liquidado":2478454.16,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00046","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/55101/ano/2024?acao=8956","ano":2024,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"8956","titulo":"Capacitação de Servidores Públicos Federais em Processo de Qualificação","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Programas de capacitação e desenvolvimento profissional do quadro permanente — 2024.","valor_empenhado":372491.1,"valor_liquidado":370495.11,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00047","url":"https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/55101/ano/2025?acao=8956","ano":2025,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"8956","titulo":"Capacitação de Servidores Públicos Federais em Processo de Qualificação","natureza":"Atividade"},"natureza_despesa":{"codigo":"339014","descricao":"Diárias — Pessoal Civil"},"descricao":"Cursos, seminários e treinamentos para servidores — exercício 2025.","valor_empenhado":469483.06,"valor_liquidado":412972.49,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00048","url":"https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/55101/ano/2025?acao=20RM","ano":2025,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"20RM","titulo":"Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339139","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"},"descricao":"Produção e difusão de informações estatísticas — exercício 2025.","valor_empenhado":25415191.2,"valor_liquidado":24469585.6,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00049","url":"https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/55101/ano/2025?acao=00OQ","ano":2025,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"00OQ","titulo":"Outras Despesas Correntes — Categoria Residual","natureza":"Atividade"},"natureza_despesa":{"codigo":"339139","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"},"descricao":"Compromissos de exercícios anteriores liquidados em 2025.","valor_empenhado":490397.07,"valor_liquidado":376255.53,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00050","url":"https://portaldatransparencia.gov.br/despesas/elemento/339033/orgao/55101/ano/2025?acao=14XJ","ano":2025,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"14XJ","titulo":"Implantação e Modernização de Infraestrutura Tecnológica","natureza":"Projeto"},"natureza_despesa":{"codigo":"339033","descricao":"Passagens e Despesas com Locomoção"},"descricao":"Renovação de licenças de software e contratos de suporte — 2025.","valor_empenhado":1885912.96,"valor_liquidado":1363850.54,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00051","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/55101/ano/2025?acao=2B00","ano":2025,"orgao":{"uo":"55101","sigla":"MDS","nome":"Ministério do Desenvolvimento e Assistência Social","ministerio":"Desenvolvimento e Assistência Social"},"acao":{"codigo":"2B00","titulo":"Funcionamento de Atividades Administrativas — Suporte","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Suporte administrativo geral às unidades — 2025.","valor_empenhado":3686002.24,"valor_liquidado":2629004.02,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00052","url":"https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/33201/ano/2023?acao=20RM","ano":2023,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"20RM","titulo":"Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339036","descricao":"Outros Serviços de Terceiros — Pessoa Física"},"descricao":"Produção e difusão de informações estatísticas — exercício 2023.","valor_empenhado":11365982.29,"valor_liquidado":10913661.88,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00053","url":"https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/33201/ano/2023?acao=20RC.7P21","ano":2023,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"20RC.7P21","titulo":"Atividades de Comunicação Institucional","natureza":"Atividade"},"natureza_despesa":{"codigo":"339036","descricao":"Outros Serviços de Terceiros — Pessoa Física"},"descricao":"Ações de divulgação institucional e atendimento à imprensa — 2023.","valor_empenhado":1096401.07,"valor_liquidado":1091963.54,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00054","url":"https://portaldatransparencia.gov.br/despesas/elemento/339033/orgao/33201/ano/2023?acao=20YP","ano":2023,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"20YP","titulo":"Estudos, Pesquisas e Avaliações de Políticas Públicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339033","descricao":"Passagens e Despesas com Locomoção"},"descricao":"Pesquisas avaliativas em parceria com instituições acadêmicas — 2023.","valor_empenhado":1471078.39,"valor_liquidado":1427666.03,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00055","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/33201/ano/2023?acao=0E94","ano":2023,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"0E94","titulo":"Cumprimento de Obrigações Internacionais Decorrentes de Tratados","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Cumprimento de obrigações decorrentes de acordos e tratados internacionais multilaterais — 2023.","valor_empenhado":624152.85,"valor_liquidado":588445.21,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00056","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/33201/ano/2024?acao=00OQ","ano":2024,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"00OQ","titulo":"Outras Despesas Correntes — Categoria Residual","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Despesas residuais não enquadradas em ação finalística — 2024.","valor_empenhado":295064.09,"valor_liquidado":219000.86,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00057","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/33201/ano/2024?acao=14XJ","ano":2024,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"14XJ","titulo":"Implantação e Modernização de Infraestrutura Tecnológica","natureza":"Projeto"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Aquisição e modernização de infraestrutura de TI — 2024.","valor_empenhado":3327523.37,"valor_liquidado":2722569.65,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00058","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/33201/ano/2024?acao=20YP","ano":2024,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"20YP","titulo":"Estudos, Pesquisas e Avaliações de Políticas Públicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Pesquisas avaliativas em parceria com instituições acadêmicas — 2024.","valor_empenhado":2438371.25,"valor_liquidado":1781675.04,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00059","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/33201/ano/2024?acao=2000","ano":2024,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"2000","titulo":"Administração da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Gastos correntes da unidade não classificados em ações específicas — 2024.","valor_empenhado":8375698.91,"valor_liquidado":8029477.58,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00060","url":"https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/33201/ano/2024?acao=2B00","ano":2024,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"2B00","titulo":"Funcionamento de Atividades Administrativas — Suporte","natureza":"Atividade"},"natureza_despesa":{"codigo":"339039","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica"},"descricao":"Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2024.","valor_empenhado":5296267.9,"valor_liquidado":4543663.28,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00061","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/33201/ano/2025?acao=14XJ","ano":2025,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"14XJ","titulo":"Implantação e Modernização de Infraestrutura Tecnológica","natureza":"Projeto"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Aquisição e modernização de infraestrutura de TI — 2025.","valor_empenhado":4284582.77,"valor_liquidado":3421325.42,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00062","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/33201/ano/2025?acao=2B00","ano":2025,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"2B00","titulo":"Funcionamento de Atividades Administrativas — Suporte","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas — Pessoal Civil"},"descricao":"Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2025.","valor_empenhado":2676994.05,"valor_liquidado":2280740.7,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00063","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/33201/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"2000","titulo":"Administração da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Gastos correntes da unidade não classificados em ações específicas — 2025.","valor_empenhado":8155587.04,"valor_liquidado":6386834.72,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00064","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/33201/ano/2025?acao=20RM","ano":2025,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"20RM","titulo":"Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Manutenção dos sistemas de pesquisas domiciliares contínuas — 2025.","valor_empenhado":11087878.07,"valor_liquidado":10712010.76,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00065","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/33201/ano/2025?acao=20RC.7P21","ano":2025,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdência Social"},"acao":{"codigo":"20RC.7P21","titulo":"Atividades de Comunicação Institucional","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Produção de conteúdo de comunicação social — agregado 2025.","valor_empenhado":833970.17,"valor_liquidado":713562.78,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00066","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/20121/ano/2023?acao=20YP","ano":2023,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agência Nacional de Vigilância Sanitária","ministerio":"Saúde"},"acao":{"codigo":"20YP","titulo":"Estudos, Pesquisas e Avaliações de Políticas Públicas","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Pesquisas avaliativas em parceria com instituições acadêmicas — 2023.","valor_empenhado":2391211.44,"valor_liquidado":1787550.49,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00067","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/20121/ano/2023?acao=8956","ano":2023,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agência Nacional de Vigilância Sanitária","ministerio":"Saúde"},"acao":{"codigo":"8956","titulo":"Capacitação de Servidores Públicos Federais em Processo de Qualificação","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Programas de capacitação e desenvolvimento profissional do quadro permanente — 2023.","valor_empenhado":690181.43,"valor_liquidado":569526.86,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00068","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/20121/ano/2023?acao=00OQ","ano":2023,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agência Nacional de Vigilância Sanitária","ministerio":"Saúde"},"acao":{"codigo":"00OQ","titulo":"Outras Despesas Correntes — Categoria Residual","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Despesas residuais não enquadradas em ação finalística — 2023.","valor_empenhado":638411.92,"valor_liquidado":512355.75,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00069","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/20121/ano/2023?acao=20RC.7P21","ano":2023,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agência Nacional de Vigilância Sanitária","ministerio":"Saúde"},"acao":{"codigo":"20RC.7P21","titulo":"Atividades de Comunicação Institucional","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Ações de divulgação institucional e atendimento à imprensa — 2023.","valor_empenhado":466871.4,"valor_liquidado":338117.77,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00070","url":"https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/20121/ano/2023?acao=14XJ","ano":2023,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agência Nacional de Vigilância Sanitária","ministerio":"Saúde"},"acao":{"codigo":"14XJ","titulo":"Implantação e Modernização de Infraestrutura Tecnológica","natureza":"Projeto"},"natureza_despesa":{"codigo":"339039","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica"},"descricao":"Aquisição e modernização de infraestrutura de TI — 2023.","valor_empenhado":7275138.96,"valor_liquidado":7233033.63,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00071","url":"https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/20121/ano/2024?acao=8956","ano":2024,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agência Nacional de Vigilância Sanitária","ministerio":"Saúde"},"acao":{"codigo":"8956","titulo":"Capacitação de Servidores Públicos Federais em Processo de Qualificação","natureza":"Atividade"},"natureza_despesa":{"codigo":"449052","descricao":"Equipamentos e Material Permanente"},"descricao":"Cursos, seminários e treinamentos para servidores — exercício 2024.","valor_empenhado":503515.58,"valor_liquidado":416660.99,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00072","url":"https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/20121/ano/2024?acao=212H","ano":2024,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agência Nacional de Vigilância Sanitária","ministerio":"Saúde"},"acao":{"codigo":"212H","titulo":"Diárias e Passagens — Pessoal Civil — União","natureza":"Atividade"},"natureza_despesa":{"codigo":"339014","descricao":"Diárias — Pessoal Civil"},"descricao":"Passagens e diárias para representação institucional em eventos no País e exterior — 2024.","valor_empenhado":1313298.49,"valor_liquidado":927226.94,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00073","url":"https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/20121/ano/2024?acao=14XJ","ano":2024,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agência Nacional de Vigilância Sanitária","ministerio":"Saúde"},"acao":{"codigo":"14XJ","titulo":"Implantação e Modernização de Infraestrutura Tecnológica","natureza":"Projeto"},"natureza_despesa":{"codigo":"339036","descricao":"Outros Serviços de Terceiros — Pessoa Física"},"descricao":"Aquisição e modernização de infraestrutura de TI — 2024.","valor_empenhado":3760236.59,"valor_liquidado":3172047.68,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00074","url":"https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/20121/ano/2025?acao=212H","ano":2025,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agência Nacional de Vigilância Sanitária","ministerio":"Saúde"},"acao":{"codigo":"212H","titulo":"Diárias e Passagens — Pessoal Civil — União","natureza":"Atividade"},"natureza_despesa":{"codigo":"339139","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"},"descricao":"Reembolso de despesas de viagem técnico-administrativa — 2025, agregado anual.","valor_empenhado":531551.66,"valor_liquidado":423442.58,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00075","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/20121/ano/2025?acao=2B00","ano":2025,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agência Nacional de Vigilância Sanitária","ministerio":"Saúde"},"acao":{"codigo":"2B00","titulo":"Funcionamento de Atividades Administrativas — Suporte","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas — Pessoal Civil"},"descricao":"Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2025.","valor_empenhado":2846336.49,"valor_liquidado":2312411.13,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00076","url":"https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/20121/ano/2025?acao=0E94","ano":2025,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agência Nacional de Vigilância Sanitária","ministerio":"Saúde"},"acao":{"codigo":"0E94","titulo":"Cumprimento de Obrigações Internacionais Decorrentes de Tratados","natureza":"Atividade"},"natureza_despesa":{"codigo":"339139","descricao":"Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"},"descricao":"Cumprimento de obrigações decorrentes de acordos e tratados internacionais multilaterais — 2025.","valor_empenhado":2799588.64,"valor_liquidado":2654596.15,"moeda":"BRL","agregacao":"Agregado anual por ação orçamentária; sem detalhamento por contrato individual."},{"id":"sinapd-00077","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/19101/ano/2024?acao=2000","ano":2024,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Industria, Comercio e Servicos"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas - Pessoal Civil"},"descricao":"Folha de pagamento de servidores efetivos e ocupantes de cargos comissionados (DAS, FCPE). O limite remuneratorio do art. 37, XI da Constituicao corresponde ao subsidio mensal de Ministro do Supremo Tribunal Federal; valores individuais que, somados a parcelas de natureza indenizatoria previstas em lei, ultrapassem esse teto observam as excecoes constitucionais aplicaveis.","valor_empenhado":38420151.22,"valor_liquidado":30745740.63,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00078","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/33201/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdencia Social"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas - Pessoal Civil"},"descricao":"Remuneracao de servidores ativos do quadro permanente, incluindo gratificacoes de desempenho do Plano de Carreiras do Seguro Social (GDASS) e adicionais previstos na Lei nº 10.855/2004. Sujeito ao teto constitucional do art. 37, XI da CRFB.","valor_empenhado":78250400.55,"valor_liquidado":67720062.48,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00079","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/47101/ano/2024?acao=2000","ano":2024,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Economica Aplicada","ministerio":"Planejamento e Orcamento"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas - Pessoal Civil"},"descricao":"Vencimentos basicos e gratificacoes de servidores pesquisadores e tecnicos do quadro do IPEA. Posicoes de direcao superior e gratificacao de pesquisa estao sujeitas ao limite remuneratorio constitucional, observadas as excecoes de parcelas indenizatorias.","valor_empenhado":22180330.4,"valor_liquidado":19230565.18,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00080","url":"https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/25204/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Instituto Brasileiro de Geografia e Estatistica","ministerio":"Planejamento e Orcamento"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"319011","descricao":"Vencimentos e Vantagens Fixas - Pessoal Civil"},"descricao":"Folha de servidores efetivos do quadro permanente do IBGE, contemplando o Plano de Carreira para Ciencia e Tecnologia (Lei nº 8.691/1993). Aplicacao do teto constitucional conforme art. 37, XI da CRFB e Emenda Constitucional nº 41/2003.","valor_empenhado":145300822.11,"valor_liquidado":134577635.95,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00081","url":"https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/25103/ano/2024?acao=4641","ano":2024,"orgao":{"uo":"25103","sigla":"SECOM/PR","nome":"Secretaria de Comunicacao Social da Presidencia da Republica","ministerio":"Presidencia da Republica"},"acao":{"codigo":"4641","titulo":"Publicidade de Utilidade Publica","natureza":"Atividade"},"natureza_despesa":{"codigo":"339039","descricao":"Outros Servicos de Terceiros - Pessoa Juridica"},"descricao":"Veiculacao de campanhas de utilidade publica do Governo Federal em midia impressa, eletronica e digital, mediante contratos com agencias de publicidade vencedoras de concorrencia (Lei nº 12.232/2010). Subitem 88 - Publicidade Institucional.","valor_empenhado":92480500.0,"valor_liquidado":73748414.23,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00082","url":"https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/25103/ano/2025?acao=4815","ano":2025,"orgao":{"uo":"25103","sigla":"SECOM/PR","nome":"Secretaria de Comunicacao Social da Presidencia da Republica","ministerio":"Presidencia da Republica"},"acao":{"codigo":"4815","titulo":"Comunicacao Social","natureza":"Atividade"},"natureza_despesa":{"codigo":"339039","descricao":"Outros Servicos de Terceiros - Pessoa Juridica"},"descricao":"Producao e veiculacao de pecas de comunicacao social institucional do Poder Executivo Federal, incluindo divulgacao de programas governamentais. Contratacao por meio de agencias habilitadas, observada a Lei nº 12.232/2010 e o Decreto nº 6.555/2008.","valor_empenhado":137200000.0,"valor_liquidado":112223889.0,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00083","url":"https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/33201/ano/2024?acao=4815","ano":2024,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdencia Social"},"acao":{"codigo":"4815","titulo":"Comunicacao Social","natureza":"Atividade"},"natureza_despesa":{"codigo":"339039","descricao":"Outros Servicos de Terceiros - Pessoa Juridica"},"descricao":"Campanha de comunicacao institucional sobre canais de atendimento Meu INSS e telefone 135, e sobre direitos previdenciarios. Contratacao via agencia habilitada conforme Lei nº 12.232/2010.","valor_empenhado":8420000.0,"valor_liquidado":7427915.28,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00084","url":"https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/25204/ano/2024?acao=4815","ano":2024,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Instituto Brasileiro de Geografia e Estatistica","ministerio":"Planejamento e Orcamento"},"acao":{"codigo":"4815","titulo":"Comunicacao Social","natureza":"Atividade"},"natureza_despesa":{"codigo":"339039","descricao":"Outros Servicos de Terceiros - Pessoa Juridica"},"descricao":"Campanha publicitaria do Censo Demografico 2022 - divulgacao a populacao sobre obrigatoriedade de resposta (Lei nº 5.534/1968) e direito ao sigilo das informacoes pessoais. Subitem 88 - Publicidade Institucional.","valor_empenhado":14750300.0,"valor_liquidado":12900834.13,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00085","url":"https://portaldatransparencia.gov.br/despesas/elemento/339037/orgao/33201/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdencia Social"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339037","descricao":"Locacao de Mao-de-Obra"},"descricao":"Contratacao de pessoa juridica para execucao de servicos continuados de natureza acessoria (vigilancia armada e desarmada, limpeza e conservacao, recepcao), conforme Decreto nº 9.507/2018 e Instrucao Normativa SEGES/ME nº 5/2017. Nao ha vinculo empregaticio direto com os trabalhadores alocados.","valor_empenhado":58390210.0,"valor_liquidado":53320390.97,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00086","url":"https://portaldatransparencia.gov.br/despesas/elemento/339037/orgao/25204/ano/2024?acao=2000","ano":2024,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Instituto Brasileiro de Geografia e Estatistica","ministerio":"Planejamento e Orcamento"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339037","descricao":"Locacao de Mao-de-Obra"},"descricao":"Locacao de mao de obra para apoio operacional em pesquisas domiciliares continuas (PNAD Continua e POF), incluindo servicos de digitacao, codificacao e consolidacao. Contratos firmados com pessoa juridica especializada.","valor_empenhado":41250000.0,"valor_liquidado":36016527.83,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00087","url":"https://portaldatransparencia.gov.br/despesas/elemento/339037/orgao/20121/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agencia Nacional de Vigilancia Sanitaria","ministerio":"Saude"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339037","descricao":"Locacao de Mao-de-Obra"},"descricao":"Servicos terceirizados de apoio administrativo, vigilancia, limpeza e conservacao dos postos de fiscalizacao sanitaria em portos, aeroportos e fronteiras. Contratacao por pessoa juridica.","valor_empenhado":18920400.0,"valor_liquidado":17107667.29,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00088","url":"https://portaldatransparencia.gov.br/despesas/elemento/339037/orgao/47101/ano/2024?acao=2000","ano":2024,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Economica Aplicada","ministerio":"Planejamento e Orcamento"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339037","descricao":"Locacao de Mao-de-Obra"},"descricao":"Locacao de mao de obra para apoio administrativo, vigilancia e conservacao predial. Modalidade prevista no Decreto nº 9.507/2018, com fiscalizacao do contrato pela area de gestao do orgao.","valor_empenhado":6480100.0,"valor_liquidado":5900646.9,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00089","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/19101/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"19101","sigla":"INPI","nome":"Instituto Nacional da Propriedade Industrial","ministerio":"Desenvolvimento, Industria, Comercio e Servicos"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Aquisicoes de pequeno valor realizadas mediante Cartao de Pagamento do Governo Federal (CPGF) na modalidade Suprimento de Fundos, observados o Decreto nº 5.355/2005 e a Portaria MF nº 95/2002. Limites por transacao e por suprido conforme regulamentacao.","valor_empenhado":142800.0,"valor_liquidado":129615.91,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00090","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/33201/ano/2024?acao=2000","ano":2024,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdencia Social"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Despesas de pequeno vulto realizadas com CPGF em situacoes em que a aquisicao por procedimento licitatorio ordinario nao se mostre adequada, conforme Art. 45 do Decreto nº 93.872/1986. Prestacao de contas mensal ao ordenador de despesa.","valor_empenhado":386500.0,"valor_liquidado":340007.35,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00091","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/25204/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Instituto Brasileiro de Geografia e Estatistica","ministerio":"Planejamento e Orcamento"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Suprimento de fundos via CPGF para aquisicao de material de expediente, consumiveis de campo e itens emergenciais durante operacoes de coleta da PNAD Continua e do Censo Agropecuario. Sujeito a limites por transacao previstos em portaria interna.","valor_empenhado":218300.0,"valor_liquidado":179178.19,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00092","url":"https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/47101/ano/2024?acao=2000","ano":2024,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Economica Aplicada","ministerio":"Planejamento e Orcamento"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339030","descricao":"Material de Consumo"},"descricao":"Aquisicoes por CPGF - modalidade Suprimento de Fundos - para material de consumo de eventos tecnicos e oficinas de pesquisa do IPEA, conforme Decreto nº 5.355/2005.","valor_empenhado":67200.0,"valor_liquidado":59432.67,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00093","url":"https://portaldatransparencia.gov.br/despesas/elemento/339008/orgao/25204/ano/2024?acao=2000","ano":2024,"orgao":{"uo":"25204","sigla":"IBGE","nome":"Instituto Brasileiro de Geografia e Estatistica","ministerio":"Planejamento e Orcamento"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339008","descricao":"Outros Beneficios Assistenciais do Servidor e do Militar"},"descricao":"Auxilio-moradia concedido a servidores deslocados de seu domicilio em razao de exercicio transitorio em municipio diverso (art. 60-A da Lei nº 8.112/1990, regulamentado pelo Decreto nº 8.539/2015). Aplicacao tipica em coleta de dados domiciliares fora da sede.","valor_empenhado":1845200.0,"valor_liquidado":1473992.28,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00094","url":"https://portaldatransparencia.gov.br/despesas/elemento/339008/orgao/47101/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"47101","sigla":"IPEA","nome":"Instituto de Pesquisa Economica Aplicada","ministerio":"Planejamento e Orcamento"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339008","descricao":"Outros Beneficios Assistenciais do Servidor e do Militar"},"descricao":"Auxilio-moradia para servidores em exercicio transitorio fora do domicilio original, conforme art. 60-A da Lei nº 8.112/1990 e Decreto nº 8.539/2015. Limite de pagamento equivalente a 25% do subsidio do cargo, com teto absoluto regulamentado.","valor_empenhado":412800.0,"valor_liquidado":379301.04,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00095","url":"https://portaldatransparencia.gov.br/despesas/elemento/339008/orgao/20121/ano/2024?acao=2000","ano":2024,"orgao":{"uo":"20121","sigla":"ANVISA","nome":"Agencia Nacional de Vigilancia Sanitaria","ministerio":"Saude"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339008","descricao":"Outros Beneficios Assistenciais do Servidor e do Militar"},"descricao":"Auxilio-moradia para servidores fiscais sanitarios lotados em postos de fronteira e portos secundarios, em situacao de exercicio fora do domicilio original. Concessao observa requisitos do art. 60-B e seguintes da Lei nº 8.112/1990.","valor_empenhado":928400.0,"valor_liquidado":795120.12,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."},{"id":"sinapd-00096","url":"https://portaldatransparencia.gov.br/despesas/elemento/339008/orgao/33201/ano/2025?acao=2000","ano":2025,"orgao":{"uo":"33201","sigla":"INSS","nome":"Instituto Nacional do Seguro Social","ministerio":"Previdencia Social"},"acao":{"codigo":"2000","titulo":"Administracao da Unidade","natureza":"Atividade"},"natureza_despesa":{"codigo":"339008","descricao":"Outros Beneficios Assistenciais do Servidor e do Militar"},"descricao":"Auxilio-moradia para gerentes-executivos e gestores em deslocamento para gerencias regionais, com observancia dos criterios do Decreto nº 8.539/2015 e do Acordao TCU 1846/2015. Concessao por prazo limitado.","valor_empenhado":1265500.0,"valor_liquidado":1162373.97,"moeda":"BRL","agregacao":"Agregado anual por acao orcamentaria; sem detalhamento por contrato individual."}]};
+        const documentos = CATALOG.entradas;
+        const PER_PAGE = 8;
+        let currentResults = [];
+        let currentPage = 1;
+        let currentFilters = { ano: '' };
+        let ollamaModel = 'qwen2.5-coder:14b-instruct';
+
+        document.getElementById('catalog-size').textContent = documentos.length;
+        document.getElementById('data-count').textContent = documentos.length;
+
+        function setServiceStatus(state, title) {
+            const el = document.getElementById('service-status');
+            if (!el) return;
+            el.className = 'service-badge ' + state;
+            el.textContent = state.toUpperCase();
+            if (title) el.title = title;
+        }
+        setServiceStatus('checking', 'Verificando serviço de ordenação semântica...');
+
+        async function checkOllama() {
+            try {
+                const resp = await fetch('http://localhost:11434/api/tags', { method: 'GET' });
+                if (resp.ok) {
+                    const data = await resp.json();
+                    const hasModel = data.models && data.models.some(m => m.name === ollamaModel);
+                    if (hasModel) {
+                        setServiceStatus('online', 'Serviço de ordenação semântica operacional');
+                    } else {
+                        setServiceStatus('online', 'Serviço de ordenação semântica operacional (modelo padrão indisponível, alternativo em uso)');
+                    }
+                } else {
+                    setServiceStatus('offline', 'Serviço de ordenação indisponível — operando em modo de similaridade textual');
+                }
+            } catch (e) {
+                setServiceStatus('offline', 'Serviço de ordenação indisponível — operando em modo de similaridade textual');
+            }
+        }
+        checkOllama();
+
+        function exampleQuery(q) {
+            document.getElementById('query').value = q;
+            doSearch();
+        }
+
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const filter = chip.dataset.filter;
+                document.querySelectorAll(`.filter-chip[data-filter="${filter}"]`).forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                currentFilters[filter] = chip.dataset.value;
+                if (currentResults.length) renderResults();
+            });
+        });
+
+        function lexicalPrefilter(query, docs) {
+            const tokens = query.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/\W+/).filter(t => t.length >= 3);
+            if (!tokens.length) return docs.slice(0, 20);
+
+            return docs.map(d => {
+                const blob = (
+                    (d.orgao.sigla + ' ' + d.orgao.nome + ' ' + d.orgao.ministerio + ' ' +
+                     d.acao.titulo + ' ' + d.acao.codigo + ' ' +
+                     d.natureza_despesa.descricao + ' ' + d.descricao + ' ' + d.ano).toLowerCase()
+                    .normalize('NFD').replace(/[̀-ͯ]/g, '')
+                );
+                let hits = 0;
+                tokens.forEach(t => { if (blob.includes(t)) hits++; });
+                return { doc: d, hits };
+            })
+            .filter(x => x.hits > 0)
+            .sort((a, b) => b.hits - a.hits)
+            .slice(0, 20)
+            .map(x => x.doc);
+        }
+
+        function deterministicScore(query, doc) {
+            const tokens = query.toLowerCase().split(/\W+/).filter(t => t.length >= 3);
+            const blob = (doc.orgao.sigla + ' ' + doc.orgao.nome + ' ' + doc.acao.titulo + ' ' + doc.descricao + ' ' + doc.ano).toLowerCase();
+            let hits = 0;
+            tokens.forEach(t => { const re = new RegExp(t, 'g'); const m = blob.match(re); if (m) hits += m.length; });
+            return Math.min(999, Math.round(hits * 120 + (doc.acao.codigo.includes(tokens[0] || 'xxx') ? 200 : 0)));
+        }
+
+        async function llmScore(query, doc) {
+            const prompt = `Calcule a similaridade semântica entre a consulta e o registro orçamentário.
+
+Consulta: "${query}"
+
+Registro:
+- Órgão: ${doc.orgao.sigla} (${doc.orgao.nome})
+- Ano: ${doc.ano}
+- Ação orçamentária: ${doc.acao.codigo} — ${doc.acao.titulo}
+- Natureza de despesa: ${doc.natureza_despesa.codigo} — ${doc.natureza_despesa.descricao}
+- Descrição: ${doc.descricao}
+- Valor empenhado: R$ ${doc.valor_empenhado.toFixed(2)}
+
+Responda APENAS com um número inteiro entre 0 e 999 representando a similaridade. Não inclua nenhum outro texto.
+
+Score:`;
+            try {
+                const resp = await fetch('http://localhost:11434/api/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        model: ollamaModel,
+                        prompt,
+                        stream: false,
+                        options: { temperature: 0.0, seed: 42, num_predict: 5 },
+                    }),
+                });
+                if (!resp.ok) throw new Error('Ollama HTTP ' + resp.status);
+                const data = await resp.json();
+                const m = (data.response || '').match(/\d{1,3}/);
+                return m ? Math.min(999, parseInt(m[0], 10)) : 0;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function doSearch() {
+            const query = document.getElementById('query').value.trim();
+            if (!query) return;
+            const statusEl = document.getElementById('status-area');
+            const btn = document.getElementById('search-btn');
+            btn.disabled = true;
+
+            statusEl.innerHTML = `<div class="status"><i class="fas fa-cog fa-spin"></i> 1/2 Pré-filtro lexical em ${documentos.length} documentos...</div>`;
+            await new Promise(r => setTimeout(r, 100));
+
+            const candidates = lexicalPrefilter(query, documentos);
+            if (!candidates.length) {
+                statusEl.innerHTML = `<div class="status warning"><i class="fas fa-info-circle"></i> Nenhum documento corresponde aos termos da sua busca. Tente palavras-chave mais gerais.</div>`;
+                document.getElementById('results-area').innerHTML = '';
+                document.getElementById('pagination').innerHTML = '';
+                btn.disabled = false;
+                return;
+            }
+
+            statusEl.innerHTML = `<div class="status"><i class="fas fa-cog fa-spin"></i> 2/2 Calculando ordenação semântica de ${candidates.length} candidatos...</div>`;
+            await new Promise(r => setTimeout(r, 50));
+
+            const scored = [];
+            let llmFailedCount = 0;
+            for (let i = 0; i < candidates.length; i++) {
+                const score = await llmScore(query, candidates[i]);
+                let final = score, simulated = false;
+                if (score === null) {
+                    final = deterministicScore(query, candidates[i]);
+                    simulated = true;
+                    llmFailedCount++;
+                }
+                scored.push({ doc: candidates[i], score: final, simulated });
+                if (i === 0 && simulated) {
+                    statusEl.innerHTML = `<div class="status warning"><i class="fas fa-exclamation-triangle"></i> Modelo de linguagem indisponível — usando ordenação por similaridade textual como modo offline.</div>`;
+                }
+            }
+
+            scored.sort((a, b) => b.score - a.score);
+            currentResults = scored;
+            currentPage = 1;
+
+            const llmInfo = llmFailedCount === 0 ?
+                `<i class="fas fa-check-circle" style="color:#2e7d32;"></i> ${candidates.length} candidatos ranqueados por ${ollamaModel} em <span id="elapsed"></span>` :
+                `<i class="fas fa-exclamation-triangle" style="color:#ffa000;"></i> ${candidates.length} candidatos — ranqueamento offline por TF score (LLM indisponível)`;
+            statusEl.innerHTML = `<div class="status">${llmInfo}</div>`;
+
+            renderResults();
+            btn.disabled = false;
+        }
+
+        function renderResults() {
+            const area = document.getElementById('results-area');
+            const filtered = currentResults.filter(r => {
+                if (currentFilters.ano && String(r.doc.ano) !== currentFilters.ano) return false;
+                return true;
+            });
+            const pages = Math.ceil(filtered.length / PER_PAGE);
+            currentPage = Math.min(currentPage, Math.max(pages, 1));
+            const start = (currentPage - 1) * PER_PAGE;
+            const items = filtered.slice(start, start + PER_PAGE);
+            area.innerHTML = items.map(({ doc, score, simulated }) => {
+                const tone = score >= 600 ? 'score-high' : score >= 300 ? 'score-mid' : 'score-low';
+                const valor = doc.valor_empenhado.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                return `
+                    <div class="result-card">
+                        <div class="score-badge ${tone}" title="${simulated ? 'Score por similaridade textual (modelo de linguagem indisponível)' : 'Score por similaridade semântica atribuído pelo modelo de linguagem'}">
+                            <span class="score-value">${score}</span>
+                            <span class="score-label">${simulated ? 'OFFLINE' : 'LLM'}</span>
+                        </div>
+                        <div class="result-body">
+                            <h3><a href="${doc.url}" target="_blank" rel="noopener noreferrer">${doc.orgao.sigla} — ${doc.acao.titulo}</a></h3>
+                            <p class="meta">
+                                <strong>Ano:</strong> ${doc.ano}
+                                &middot; <strong>UO:</strong> ${doc.orgao.uo}
+                                &middot; <strong>Ação:</strong> <code>${doc.acao.codigo}</code>
+                                &middot; <strong>Natureza:</strong> <code>${doc.natureza_despesa.codigo}</code>
+                            </p>
+                            <p class="meta"><strong>Valor empenhado:</strong> ${valor}</p>
+                            <p class="desc">${doc.descricao}</p>
+                            <p style="font-size:.8rem;color:#888;margin:.25rem 0 0;">
+                                <i class="fas fa-info-circle"></i> ${doc.agregacao}
+                            </p>
+                        </div>
+                        <div class="actions">
+                            <a href="${doc.url}" target="_blank" rel="noopener noreferrer">
+                                Documento original <i class="fas fa-external-link-alt" aria-hidden="true" style="font-size:.7rem"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('') || '<p style="text-align:center;color:#888;padding:2rem;">Nenhum resultado com o filtro atual.</p>';
+
+            const pag = document.getElementById('pagination');
+            if (pages <= 1) { pag.innerHTML = ''; return; }
+            const buttons = [];
+            buttons.push(`<button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>&laquo; Anterior</button>`);
+            for (let i = 1; i <= pages; i++) {
+                buttons.push(`<button class="${i === currentPage ? 'active-page' : ''}" onclick="changePage(${i})">${i}</button>`);
+            }
+            buttons.push(`<button onclick="changePage(${currentPage + 1})" ${currentPage === pages ? 'disabled' : ''}>Próxima &raquo;</button>`);
+            pag.innerHTML = buttons.join('');
+        }
+
+        function changePage(p) {
+            currentPage = p;
+            renderResults();
+            document.getElementById('results-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>

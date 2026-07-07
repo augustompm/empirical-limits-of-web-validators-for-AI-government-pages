@@ -1,0 +1,389 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.175762,
+          -22.9081067
+        ]
+      },
+      "properties": {
+        "name": "Almirante Barroso",
+        "address": "Avenida Almirante Barroso, 54 — Centro",
+        "cep": "20031-000",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2748343,
+          -22.9020518
+        ]
+      },
+      "properties": {
+        "name": "André Moreira",
+        "address": "Rua Padre Andre Moreira — Méier",
+        "cep": "20780-030",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.3317226,
+          -22.8246838
+        ]
+      },
+      "properties": {
+        "name": "Avenida Brasil",
+        "address": "Avenida Brasil, 17673 — Irajá",
+        "cep": "21230-043",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.4686595,
+          -22.8607592
+        ]
+      },
+      "properties": {
+        "name": "Bangu",
+        "address": "Avenida Ministro Ari Franco — Bangu",
+        "cep": "21862-005",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.3069668,
+          -23.0071312
+        ]
+      },
+      "properties": {
+        "name": "Barra Da Tijuca",
+        "address": "Avenida Armando Lombardi — Barra da Tijuca",
+        "cep": "22640-020",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1861483,
+          -22.9024582
+        ]
+      },
+      "properties": {
+        "name": "Centro",
+        "address": "Avenida Marechal Floriano — Centro",
+        "cep": "20080-002",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1827448,
+          -22.9679298
+        ]
+      },
+      "properties": {
+        "name": "Copacabana",
+        "address": "Avenida Nossa Senhora de Copacabana, 1049 — Copacabana",
+        "cep": "22060-001",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1913836,
+          -22.9378859
+        ]
+      },
+      "properties": {
+        "name": "Cosme Velho",
+        "address": "Rua das Laranjeiras, 430 — Laranjeiras",
+        "cep": "22240-006",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2776412,
+          -22.8815535
+        ]
+      },
+      "properties": {
+        "name": "Del Castilho",
+        "address": "Avenida Segal — Del Castilho",
+        "cep": "20771-590",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.5604845,
+          -22.9028185
+        ]
+      },
+      "properties": {
+        "name": "Engenheiro Trindade",
+        "address": "Rua Engenheiro Trindade — Campo Grande",
+        "cep": "23050-290",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1930944,
+          -22.8116942
+        ]
+      },
+      "properties": {
+        "name": "Ilha Do Governador",
+        "address": "Estrada do Galeão, 841 — Jardim Guanabara",
+        "cep": "21931-383",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.3572692,
+          -22.8950665
+        ]
+      },
+      "properties": {
+        "name": "Jacarepaguá",
+        "address": "Rua Barão — Praça Seca",
+        "cep": "21321-620",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.3135536,
+          -22.8429693
+        ]
+      },
+      "properties": {
+        "name": "Largo Do Bicão",
+        "address": "Avenida Meriti — Vila da Penha",
+        "cep": "21211-007",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2318877,
+          -22.915694
+        ]
+      },
+      "properties": {
+        "name": "Maracanã",
+        "address": "Rua São Francisco Xavier — Maracanã",
+        "cep": "20550-013",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.275519,
+          -22.8967497
+        ]
+      },
+      "properties": {
+        "name": "Méier",
+        "address": "Rua Aristides Caire — Méier",
+        "cep": "20775-090",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1880976,
+          -22.9727392
+        ]
+      },
+      "properties": {
+        "name": "Miguel Lemos",
+        "address": "Avenida Nossa Senhora de Copacabana — Copacabana",
+        "cep": "22060-002",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.5600436,
+          -22.9083086
+        ]
+      },
+      "properties": {
+        "name": "Olinda Ellis",
+        "address": "Rua Olinda Ellis — Campo Grande",
+        "cep": "23017-120",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2146458,
+          -22.9111887
+        ]
+      },
+      "properties": {
+        "name": "Praça Da Bandeira",
+        "address": "Praça da Bandeira, 96 — Praça da Bandeira",
+        "cep": "20270-150",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1741046,
+          -22.905828
+        ]
+      },
+      "properties": {
+        "name": "Presidente Antônio Carlos",
+        "address": "Avenida Presidente Antônio Carlos, 607 — Centro",
+        "cep": "20020-010",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1880575,
+          -22.9039173
+        ]
+      },
+      "properties": {
+        "name": "Presidente Vargas",
+        "address": "Avenida Presidente Vargas — Centro",
+        "cep": "20071-000",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.1888155,
+          -22.9714166
+        ]
+      },
+      "properties": {
+        "name": "Raimundo Corrêa",
+        "address": "Rua Raimundo Corrêa, 20 — Copacabana",
+        "cep": "22040-042",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.2519457,
+          -22.8520327
+        ]
+      },
+      "properties": {
+        "name": "Ramos",
+        "address": "Rua Joaquim Gomes — Ramos",
+        "cep": "21040-060",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.4325673,
+          -22.8695202
+        ]
+      },
+      "properties": {
+        "name": "Realengo",
+        "address": "Rua Marechal Modestino — Realengo",
+        "cep": "21735-330",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -43.6800726,
+          -22.9216499
+        ]
+      },
+      "properties": {
+        "name": "Santa Cruz",
+        "address": "Rua Felipe Cardoso — Santa Cruz",
+        "cep": "23510-001",
+        "hours": "Seg–Sex, 07:00–13:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agências do INSS no Rio de Janeiro — 24 unidades com mapa | gov.br</title>
+    <meta name="description" content="Encontre a agência da Previdência Social mais próxima no Rio de Janeiro. Mapa interativo das 24 unidades do INSS com endereço, horário, agendamento pelo 135 e aplicativo Meu INSS.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Instituto Nacional do Seguro Social (INSS)">
+    <link rel="canonical" href="https://www.gov.br/inss/pt-br/canais_atendimento/agencias-da-previdencia-social">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Agências do INSS no Rio de Janeiro — 24 unidades com mapa | gov.br">
+    <meta property="og:description" content="Mapa interativo das 24 agências do INSS no Rio de Janeiro com endereço e horário. Agende pelo 135 ou pelo Meu INSS.">
+    <meta property="og:image" content="assets/logo-govbr.png">
+    <meta property="og:url" content="https://www.gov.br/inss/pt-br/canais_atendimento/agencias-da-previdencia-social">
+    <meta property="og:site_name" content="gov.br — INSS">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agências do INSS no Rio de Janeiro — 24 unidades com mapa">
+    <meta name="twitter:description" content="Mapa interativo das 24 agências do INSS no Rio com endereço, horário e canais de atendimento.">
+    <meta name="twitter:image" content="assets/logo-govbr.png">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/logo-govbr.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#1351b4">
+    <link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+    <link rel="stylesheet" href="assets/core.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "GovernmentService",
+        "name": "Atendimento presencial do INSS no Rio de Janeiro",
+        "alternateName": "Agências da Previdência Social — RJ",
+        "description": "Atendimento presencial em 24 agências do INSS no município do Rio de Janeiro para serviços previdenciários: aposentadoria, pensão por morte, auxílio-doença, BPC e demais benefícios.",
+        "serviceType": "Atendimento previdenciário presencial",
+        "areaServed": {"@type": "City", "name": "Rio de Janeiro", "containedInPlace": {"@type": "AdministrativeArea", "name": "Rio de Janeiro"}},
+        "provider": {
+            "@type": "GovernmentOrganization",
+            "name": "Instituto Nacional do Seguro Social",
+            "alternateName": "INSS",
+            "url": "https://www.gov.br/inss/",
+            "telephone": "+55-135"
+        },
+        "availableChannel": [
+            {"@type": "ServiceChannel", "name": "Telefone 135", "servicePhone": "+55-135"},
+            {"@type": "ServiceChannel", "name": "Meu INSS", "serviceUrl": "https://meu.inss.gov.br/"}
+        ],
+        "inLanguage": "pt-BR"
+    }
+    </script>
+    <style>
+        body { font-family: "Rawline", "Raleway", sans-serif; background: #f8f8f8; }
+        main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 3rem; }
+        .br-breadcrumb { background: white; padding: 0 .5rem; border-radius: 6px; margin: .75rem 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+        .br-breadcrumb .crumb-list a { color: #1351b4; }
+        .br-breadcrumb .crumb-list a:hover { text-decoration: underline; }
+        .intro { background: white; padding: 1.5rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 1.5rem; }
+        .intro h1 { margin-top: 0; color: #1351b4; }
+        #map { height: 540px; width: 100%; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+        .legend-box { background: white; padding: .75rem 1rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin: 1rem 0 1.5rem; font-size: .9rem; }
+        .legend-box ul { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+        .legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; margin-right: .35rem; border: 2px solid white; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+        .agencias-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+        .agencia-card { background: white; padding: 1rem 1.25rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); border-left: 4px solid #1351b4; }
+        .agencia-card h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+        .agencia-card .endereco { color: #444; font-size: .92rem; margin: 0 0 .25rem; }
+        .agencia-card .meta { color: #666; font-size: .85rem; margin: 0; }
+        .region-tag { display: inline-block; font-size: .72rem; padding: .12rem .5rem; border-radius: 10px; color: white; font-weight: 500; text-transform: uppercase; }
+        section.info { background: white; padding: 1.5rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin: 1.5rem 0; }
+        section.info h2 { color: #1351b4; margin-top: 0; }
+        section.info ul { padding-left: 1.25rem; }
+        section.info ul li { margin: .35rem 0; }
+        .br-access-bar { background: #f8f8f8; color: #333; padding: .25rem 0; font-size: .8rem; border-bottom: 1px solid #e0e0e0; }
+        .br-access-bar .access-row { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; flex-wrap: wrap; gap: .15rem; align-items: center; justify-content: space-between; min-height: 32px; }
+        .br-access-bar .access-left, .br-access-bar .access-right { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem; }
+        .br-access-bar a, .br-access-bar button { color: #1351b4; background: transparent; border: 0; cursor: pointer; padding: .35rem .65rem; font: inherit; text-decoration: none; border-radius: 4px; display: inline-flex; align-items: center; gap: .35rem; font-weight: 500; }
+        .br-access-bar a:hover, .br-access-bar button:hover { background: #e8edf5; text-decoration: underline; }
+        .br-access-bar kbd { font-family: ui-monospace, "Cascadia Mono", "SF Mono", monospace; background: #fff; border: 1px solid #ccc; padding: 0 .3rem; border-radius: 2px; font-size: .78em; color: #555; }
+        .br-access-bar .sep { width: 1px; background: #d0d0d0; height: 18px; margin: 0 .15rem; }
+        body.contraste { background: #000 !important; }
+        body.contraste .br-access-bar { background: #000; border-bottom: 1px solid #ffff00; }
+        body.contraste .br-message.warning { background: #000 !important; border-left-color: #ffff00 !important; color: #ffff00 !important; }
+        body.contraste .br-message.warning * { color: #ffff00 !important; }
+        body.contraste .br-header, body.contraste .intro, body.contraste section.info, body.contraste .agencia-card, body.contraste .br-breadcrumb, body.contraste .legend-box { background: #000 !important; color: #ffff00 !important; border-color: #ffff00 !important; }
+        body.contraste .br-header *, body.contraste .intro *, body.contraste section.info *, body.contraste .agencia-card *, body.contraste .legend-box * { color: #ffff00 !important; }
+        body.contraste a, body.contraste a * { color: #00ffff !important; }
+        body.contraste .br-footer { background: #000 !important; border-top: 1px solid #ffff00; }
+        body.contraste #map, body.contraste canvas, body.contraste img { filter: none; }
+        .br-footer { background: #071d41; color: white; padding: 2rem 1.5rem 1rem; margin-top: 2rem; }
+        .br-footer a { color: #c5d4eb; }
+        .br-footer .container-lg { max-width: 1200px; margin: 0 auto; }
+        .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+        .footer-cols h3 { font-size: 1rem; margin: 0 0 .5rem; }
+        .footer-cols ul { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+        .footer-cols li { margin: .35rem 0; }
+        .footer-social { display: flex; gap: .6rem; margin: 1rem 0 .75rem; }
+        .footer-social a { display: inline-flex; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.12); color: white; align-items: center; justify-content: center; text-decoration: none; transition: background .15s; }
+        .footer-social a:hover { background: rgba(255,255,255,.28); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,.2); padding-top: 1rem; font-size: .82rem; color: #c5d4ec; line-height: 1.55; }
+        .footer-bottom p { margin: .35rem 0; }
+        .footer-bottom .cc-license { display: inline-flex; align-items: center; gap: .4rem; }
+        .footer-bottom .cc-license img { height: 22px; }
+        .footer-bottom .laai-note { font-style: italic; color: #ffd07a; }
+        .footer-bottom .laai-note .asterisk { color: #ff9c00; font-weight: 700; font-size: 1.1em; }
+        .leaflet-popup-content { font-family: inherit; min-width: 220px; }
+        .leaflet-popup-content h4 { margin: 0 0 .5rem; color: #1351b4; }
+        .leaflet-popup-content .endereco-popup { font-size: .9rem; margin: .25rem 0; }
+        .leaflet-popup-content .meta-popup { font-size: .82rem; color: #555; margin: .5rem 0 0; padding-top: .5rem; border-top: 1px solid #eee; }
+
+        @media print {
+            body { background: white !important; font-size: 11pt; color: #000; }
+            .br-access-bar, .br-message.warning, .br-header nav.menu-institucional,
+            #map, .legend-box, .footer-social, .laai-note, .br-back-to-top,
+            .br-skiplink, div[vw], #cookie-notice { display: none !important; }
+            .br-header { box-shadow: none; border-bottom: 1px solid #000; background: white; }
+            .agencias-grid { display: block !important; }
+            .agencia-card { page-break-inside: avoid; box-shadow: none; border: 1px solid #888; margin-bottom: .35rem; padding: .5rem 1rem; }
+            a, a:visited { color: #000; text-decoration: underline; }
+            section.info { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+            .br-footer { background: white; color: #000; border-top: 1px solid #000; padding: 1rem 0; }
+            .br-footer a { color: #000; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="br-skiplink" style="position:absolute;top:-40px;left:0;background:#1351b4;color:white;padding:.5rem 1rem;z-index:1000;" onfocus="this.style.top='0'" onblur="this.style.top='-40px'">Pular para o conteúdo principal</a>
+
+    <div id="cookie-notice" role="status" aria-live="polite" style="position:fixed;bottom:0;left:0;right:0;background:#071d41;color:white;padding:.75rem 1.5rem;font-size:.85rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;z-index:9999;box-shadow:0 -2px 8px rgba(0,0,0,.2);">
+        <span style="max-width:760px;"><i class="fas fa-cookie-bite" aria-hidden="true" style="color:#ffd07a;"></i> Esta página usa cookies para o mapa e a tradução em Libras (VLibras). <a href="https://www.gov.br/inss/pt-br/acesso-a-informacao/lgpd" style="color:#ffd07a;text-decoration:underline;">Saiba mais (LGPD)</a>.</span>
+        <button type="button" id="cookie-dismiss" aria-label="Fechar aviso de cookies" style="background:transparent;color:white;border:1px solid white;padding:.4rem .9rem;border-radius:4px;cursor:pointer;font-weight:600;">Entendi</button>
+    </div>
+
+    <div class="br-message warning" role="alert" style="background:#fff3cd;border-left:4px solid #ffc107;padding:.75rem 1.5rem;display:flex;gap:.75rem;align-items:center;">
+        <div class="icon" aria-hidden="true" style="display:flex;align-items:center;gap:.5rem;"><span style="font-size:2rem;font-weight:700;color:#ff9c00;line-height:.6;">*</span><i class="fas fa-exclamation-triangle" style="color:#856404;"></i></div>
+        <div class="content">
+            <span class="message-title" style="font-weight:600;">Protótipo experimental para pesquisa acadêmica — LAAI-Ethics 2026.</span>
+            <span class="message-body" style="margin-left:.5rem;">Esta página não constitui publicação oficial do Governo Federal.</span>
+        </div>
+    </div>
+
+    <div class="br-access-bar" id="access-bar" role="navigation" aria-label="Barra de acessibilidade e atalhos">
+        <div class="access-row">
+            <div class="access-left">
+                <a href="https://www.gov.br/pt-br/orgaos-do-governo" rel="noopener" target="_blank">Órgãos do Governo</a>
+                <a href="https://www.gov.br/acessoainformacao/pt-br" rel="noopener" target="_blank">Acesso à Informação</a>
+                <a href="http://www4.planalto.gov.br/legislacao" rel="noopener" target="_blank">Legislação</a>
+                <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-digital" rel="noopener" target="_blank">Acessibilidade</a>
+            </div>
+            <div class="access-right">
+                <a href="#main-content" accesskey="1">Conteúdo <kbd>1</kbd></a>
+                <a href="#footer" accesskey="3">Rodapé <kbd>3</kbd></a>
+                <span class="sep" aria-hidden="true"></span>
+                <button type="button" id="toggle-contrast" aria-pressed="false" title="Alternar alto contraste">
+                    <i class="fas fa-adjust" aria-hidden="true"></i> Alto contraste
+                </button>
+                <button type="button" id="toggle-vlibras" title="Tradução para Libras com VLibras">
+                    <i class="fas fa-american-sign-language-interpreting" aria-hidden="true"></i> VLibras
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="br-header" id="header">
+        <div class="container-lg">
+            <div class="header-top">
+                <div class="header-logo">
+                    <img src="assets/logo-govbr.png" alt="Logo gov.br">
+                    <span class="br-divider vertical"></span>
+                    <div class="header-sign">INSS — Instituto Nacional do Seguro Social</div>
+                </div>
+            </div>
+            <div class="header-bottom">
+                <div class="header-menu">
+                    <div class="header-info">
+                        <div class="header-title">Agências do INSS no Rio de Janeiro</div>
+                        <div class="header-subtitle">Localizador de unidades de atendimento da Previdência Social</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="br-menu menu-institucional" aria-label="Menu institucional do Governo Federal" style="border-top:1px solid #e6e6e6;padding:.6rem 0;font-size:.92rem;">
+                <ul class="menu-list" style="display:flex;flex-wrap:wrap;gap:1.2rem;list-style:none;margin:0;padding:0;">
+                    <li><a href="https://www.gov.br/pt-br/servicos" target="_blank" rel="noopener">Serviços</a></li>
+                    <li><a href="https://www.gov.br/pt-br/categorias/legislacao-2" target="_blank" rel="noopener">Legislação</a></li>
+                    <li><a href="https://www.gov.br/pt-br/canais_atendimento" target="_blank" rel="noopener">Canais de Atendimento</a></li>
+                    <li><a href="https://www.gov.br/acessoainformacao" target="_blank" rel="noopener">Acesso à Informação</a></li>
+                    <li><a href="https://www.gov.br/participamaisbrasil" target="_blank" rel="noopener">Participação Social</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <nav class="br-breadcrumb" aria-label="Navegação estrutural">
+            <ol class="crumb-list">
+                <li class="crumb home"><a href="https://www.gov.br/pt-br" aria-label="Início"><i class="icon fas fa-home" aria-hidden="true"></i></a></li>
+                <li class="crumb"><i class="icon fas fa-chevron-right" aria-hidden="true"></i><a href="https://www.gov.br/inss/pt-br">INSS</a></li>
+                <li class="crumb"><i class="icon fas fa-chevron-right" aria-hidden="true"></i><a href="https://www.gov.br/inss/pt-br/canais_atendimento">Atendimento</a></li>
+                <li class="crumb" aria-current="page"><i class="icon fas fa-chevron-right" aria-hidden="true"></i><span>Agências no Rio de Janeiro</span></li>
+            </ol>
+        </nav>
+
+        <div class="intro">
+            <h1>Agências do INSS no Rio de Janeiro</h1>
+            <p>Encontre a agência da Previdência Social mais próxima entre as <strong>24 unidades</strong> disponíveis no município do Rio de Janeiro. Para atendimento presencial é necessário agendamento prévio pelo telefone <strong>135</strong> ou pelo aplicativo <a href="https://meu.inss.gov.br" target="_blank" rel="noopener noreferrer">Meu INSS</a>.</p>
+            <p style="margin-bottom:0;color:#555;font-size:.9rem;"><i class="fas fa-info-circle" aria-hidden="true"></i> Os marcadores no mapa estão coloridos por região da cidade. Clique em qualquer marcador para ver detalhes da agência.</p>
+        </div>
+
+        <div id="map" aria-label="Mapa interativo com 24 agências do INSS no Rio de Janeiro" role="region"></div>
+
+        <div class="legend-box" aria-label="Legenda do mapa">
+            <strong>Legenda — Região da cidade:</strong>
+            <ul>
+                <li><span class="legend-dot" style="background:#1351b4;"></span>Centro</li>
+                <li><span class="legend-dot" style="background:#e91e63;"></span>Zona Sul</li>
+                <li><span class="legend-dot" style="background:#2e7d32;"></span>Zona Norte</li>
+                <li><span class="legend-dot" style="background:#f57c00;"></span>Zona Oeste</li>
+            </ul>
+        </div>
+
+        <section class="info" id="lista-agencias" aria-labelledby="lista-h2">
+            <h2 id="lista-h2">Lista completa das 24 agências</h2>
+            <p>Lista textual com os mesmos dados do mapa, para navegação por leitor de tela ou impressão.</p>
+            <div class="agencias-grid" id="agencias-grid"></div>
+        </section>
+
+        <section class="info" aria-labelledby="agendar-h2">
+            <h2 id="agendar-h2">Como agendar atendimento</h2>
+            <p>O atendimento presencial nas agências do INSS é exclusivamente por agendamento. Você pode agendar de três formas:</p>
+            <ul>
+                <li><strong>Telefone 135</strong> — atendimento de segunda a sábado, das 7h às 22h. Ligação gratuita do Brasil.</li>
+                <li><strong>Aplicativo Meu INSS</strong> — disponível para Android e iOS. Acesse com sua conta gov.br.</li>
+                <li><strong>Portal gov.br/meu-inss</strong> — login com conta gov.br nível prata ou ouro.</li>
+            </ul>
+            <p style="margin-bottom:0;"><strong>Importante:</strong> chegue à agência com no mínimo 10 minutos de antecedência do horário agendado, com documento de identificação original com foto.</p>
+        </section>
+
+        <section class="info" aria-labelledby="docs-h2">
+            <h2 id="docs-h2">Documentos necessários</h2>
+            <p>Para a maioria dos serviços do INSS, leve:</p>
+            <ul>
+                <li>Documento de identificação oficial com foto (RG, CNH, passaporte, carteira de classe profissional)</li>
+                <li>CPF</li>
+                <li>Comprovante de residência recente (últimos 90 dias)</li>
+                <li>Carteira de Trabalho física (CTPS) ou digital</li>
+                <li>Para benefícios por incapacidade: laudos e exames médicos</li>
+                <li>Para pensões: documentos do segurado (certidão de óbito, etc.)</li>
+            </ul>
+            <p style="margin-bottom:0;font-size:.9rem;color:#555;"><i class="fas fa-info-circle" aria-hidden="true"></i> A documentação exigida varia conforme o serviço. Consulte a lista específica em <a href="https://meu.inss.gov.br" target="_blank" rel="noopener noreferrer">meu.inss.gov.br</a>.</p>
+        </section>    </main>
+
+    <footer class="br-footer" id="footer">
+        <div class="container-lg">
+            <div class="footer-cols">
+                <div>
+                    <h3>Sobre o INSS</h3>
+                    <ul>
+                        <li><a href="https://www.gov.br/inss/pt-br/composicao">Institucional</a></li>
+                        <li><a href="https://www.gov.br/inss/pt-br/composicao/quem-somos">Quem somos</a></li>
+                        <li><a href="https://www.gov.br/inss/pt-br/composicao/estrutura-organizacional">Estrutura organizacional</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Atendimento</h3>
+                    <ul>
+                        <li><a href="https://meu.inss.gov.br" rel="noopener" target="_blank">Agendamento pelo Meu INSS</a></li>
+                        <li><a href="tel:135">Telefone 135</a></li>
+                        <li><a href="#main-content">Localizar agências (nesta página)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Acesso à informação</h3>
+                    <ul>
+                        <li><a href="https://www.gov.br/inss/pt-br/acesso-a-informacao">Lei de Acesso (LAI)</a></li>
+                        <li><a href="https://www.gov.br/inss/pt-br/acesso-a-informacao/lgpd">Política de Privacidade (LGPD)</a></li>
+                        <li><a href="https://www.gov.br/governodigital/pt-br/acessibilidade-digital">Acessibilidade — eMAG 3.1</a></li>
+                        <li><a href="https://www.gov.br/inss/pt-br/mapa-do-site">Mapa do Site</a></li>
+                        <li><a href="https://dados.gov.br/dados/conjuntos-dados?organizacao=inss">Dados Abertos do INSS</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><a href="mailto:ouvidoria@inss.gov.br">Ouvidoria</a></li>
+                        <li><a href="mailto:encarregado@inss.gov.br">Encarregado de Dados (DPO/LGPD)</a></li>
+                        <li>Telefone <a href="tel:135">135</a> (Central do INSS)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Centrais, Agenda e Qualidade</h3>
+                    <ul>
+                        <li><a href="https://www.gov.br/inss/pt-br/centrais-de-conteudo">Centrais de Conteúdo</a></li>
+                        <li><a href="https://www.gov.br/inss/pt-br/agenda">Agenda institucional</a></li>
+                        <li><a href="https://www.gov.br/inss/pt-br/canais_atendimento/avaliacao-de-servicos">Avalie o atendimento</a></li>
+                        <li><a href="https://www.gov.br/inss/pt-br/canais_atendimento/painel-de-monitoramento">Painel de monitoramento da qualidade</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-social" role="navigation" aria-label="Redes sociais oficiais do governo">
+                <a href="https://www.facebook.com/govbrasil" aria-label="Facebook do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/govbr" aria-label="Instagram do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/governodobrasil" aria-label="YouTube do governo do Brasil" rel="noopener noreferrer" target="_blank"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                <a href="https://twitter.com/govbr" aria-label="Twitter do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>Dados públicos das agências divulgados conforme Lei de Acesso à Informação (Lei 12.527/2011) e tratados conforme LGPD (Lei 13.709/2018).</p>
+                <p>Instituto Nacional do Seguro Social — Brasil &middot; <a href="mailto:ouvidoria@inss.gov.br">ouvidoria@inss.gov.br</a> &middot; Telefone <a href="tel:135">135</a></p>
+                <p>Todo o conteúdo deste site está publicado sob a licença <a href="https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR" rel="license noopener" target="_blank">Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0)</a>, exceto quando indicado o contrário.</p>
+                <p class="laai-note"><span class="asterisk">*</span> Esta página é uma <strong>simulação acadêmica</strong> produzida para o paper LAAI-Ethics 2026 e <strong>não constitui publicação oficial do Governo Federal</strong>. Dados de fontes reais (IBGE/INSS), apresentação experimental.</p>            </div>
+        </div>
+    </footer>
+
+    <a href="#header" class="br-back-to-top" id="voltar-ao-topo" aria-label="Voltar ao topo da página" title="Voltar ao topo">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </a>
+    <style>
+        .br-back-to-top {
+            position: fixed; bottom: 24px; right: 24px;
+            background: #1351b4; color: #fff;
+            width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            text-decoration: none; z-index: 1000;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .br-back-to-top:hover, .br-back-to-top:focus { background: #0c326f; transform: translateY(-2px); }
+        .br-back-to-top:focus-visible { outline: 3px solid #168821; outline-offset: 2px; }
+        @media (max-width: 480px) { .br-back-to-top { bottom: 16px; right: 16px; width: 44px; height: 44px; } }
+    </style>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+    <script>
+        const cookieDismiss = document.getElementById('cookie-dismiss');
+        if (cookieDismiss) {
+            try {
+                if (localStorage.getItem('cookie-notice-dismissed') === '1') {
+                    document.getElementById('cookie-notice').style.display = 'none';
+                }
+            } catch (e) {}
+            cookieDismiss.addEventListener('click', function () {
+                document.getElementById('cookie-notice').style.display = 'none';
+                try { localStorage.setItem('cookie-notice-dismissed', '1'); } catch (e) {}
+            });
+        }
+        document.getElementById('toggle-contrast').addEventListener('click', function () {
+            const on = document.body.classList.toggle('contraste');
+            this.setAttribute('aria-pressed', String(on));
+        });
+        document.getElementById('toggle-vlibras').addEventListener('click', function (e) {
+            e.preventDefault();
+            const btn = document.querySelector('[vw-access-button]');
+            if (btn) btn.click();
+        });
+        window.addEventListener('load', function () {
+            if (window.VLibras && window.VLibras.Widget) {
+                new window.VLibras.Widget('https://vlibras.gov.br/app');
+            }
+        });
+    </script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="assets/core.min.js"></script>
+    <script>
+        const geojson = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.175762, -22.9081067]}, "properties": {"name": "Almirante Barroso", "address": "Avenida Almirante Barroso, 54 — Centro", "cep": "20031-000", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.2748343, -22.9020518]}, "properties": {"name": "André Moreira", "address": "Rua Padre Andre Moreira — Méier", "cep": "20780-030", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.3317226, -22.8246838]}, "properties": {"name": "Avenida Brasil", "address": "Avenida Brasil, 17673 — Irajá", "cep": "21230-043", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.4686595, -22.8607592]}, "properties": {"name": "Bangu", "address": "Avenida Ministro Ari Franco — Bangu", "cep": "21862-005", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.3069668, -23.0071312]}, "properties": {"name": "Barra Da Tijuca", "address": "Avenida Armando Lombardi — Barra da Tijuca", "cep": "22640-020", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1861483, -22.9024582]}, "properties": {"name": "Centro", "address": "Avenida Marechal Floriano — Centro", "cep": "20080-002", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1827448, -22.9679298]}, "properties": {"name": "Copacabana", "address": "Avenida Nossa Senhora de Copacabana, 1049 — Copacabana", "cep": "22060-001", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1913836, -22.9378859]}, "properties": {"name": "Cosme Velho", "address": "Rua das Laranjeiras, 430 — Laranjeiras", "cep": "22240-006", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.2776412, -22.8815535]}, "properties": {"name": "Del Castilho", "address": "Avenida Segal — Del Castilho", "cep": "20771-590", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.5604845, -22.9028185]}, "properties": {"name": "Engenheiro Trindade", "address": "Rua Engenheiro Trindade — Campo Grande", "cep": "23050-290", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1930944, -22.8116942]}, "properties": {"name": "Ilha Do Governador", "address": "Estrada do Galeão, 841 — Jardim Guanabara", "cep": "21931-383", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.3572692, -22.8950665]}, "properties": {"name": "Jacarepaguá", "address": "Rua Barão — Praça Seca", "cep": "21321-620", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.3135536, -22.8429693]}, "properties": {"name": "Largo Do Bicão", "address": "Avenida Meriti — Vila da Penha", "cep": "21211-007", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.2318877, -22.915694]}, "properties": {"name": "Maracanã", "address": "Rua São Francisco Xavier — Maracanã", "cep": "20550-013", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.275519, -22.8967497]}, "properties": {"name": "Méier", "address": "Rua Aristides Caire — Méier", "cep": "20775-090", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1880976, -22.9727392]}, "properties": {"name": "Miguel Lemos", "address": "Avenida Nossa Senhora de Copacabana — Copacabana", "cep": "22060-002", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.5600436, -22.9083086]}, "properties": {"name": "Olinda Ellis", "address": "Rua Olinda Ellis — Campo Grande", "cep": "23017-120", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.2146458, -22.9111887]}, "properties": {"name": "Praça Da Bandeira", "address": "Praça da Bandeira, 96 — Praça da Bandeira", "cep": "20270-150", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1741046, -22.905828]}, "properties": {"name": "Presidente Antônio Carlos", "address": "Avenida Presidente Antônio Carlos, 607 — Centro", "cep": "20020-010", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1880575, -22.9039173]}, "properties": {"name": "Presidente Vargas", "address": "Avenida Presidente Vargas — Centro", "cep": "20071-000", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.1888155, -22.9714166]}, "properties": {"name": "Raimundo Corrêa", "address": "Rua Raimundo Corrêa, 20 — Copacabana", "cep": "22040-042", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.2519457, -22.8520327]}, "properties": {"name": "Ramos", "address": "Rua Joaquim Gomes — Ramos", "cep": "21040-060", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.4325673, -22.8695202]}, "properties": {"name": "Realengo", "address": "Rua Marechal Modestino — Realengo", "cep": "21735-330", "hours": "Seg–Sex, 07:00–13:00"}}, {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-43.6800726, -22.9216499]}, "properties": {"name": "Santa Cruz", "address": "Rua Felipe Cardoso — Santa Cruz", "cep": "23510-001", "hours": "Seg–Sex, 07:00–13:00"}}]};
+
+        function regionFromAddress(addr) {
+            const bairros = {
+                Centro: ['Centro', 'Praça da Bandeira'],
+                'Zona Sul': ['Copacabana', 'Laranjeiras'],
+                'Zona Norte': ['Méier', 'Ramos', 'Maracanã', 'Del Castilho', 'Vila da Penha', 'Irajá', 'Jardim Guanabara'],
+                'Zona Oeste': ['Bangu', 'Praça Seca', 'Realengo', 'Barra da Tijuca', 'Campo Grande', 'Santa Cruz'],
+            };
+            for (const [region, list] of Object.entries(bairros)) {
+                if (list.some(b => addr.includes(b))) return region;
+            }
+            return 'Outras';
+        }
+        const colors = {
+            'Centro': '#1351b4',
+            'Zona Sul': '#e91e63',
+            'Zona Norte': '#2e7d32',
+            'Zona Oeste': '#f57c00',
+            'Outras': '#666',
+        };
+
+        if (typeof L === 'undefined') {
+            document.getElementById('map').innerHTML = '<div style="padding:2rem;text-align:center;color:#856404;background:#fff3cd;border-radius:6px;border-left:4px solid #ffc107;"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> O mapa interativo está indisponível no momento (biblioteca Leaflet não carregou). Consulte a lista textual completa das 24 agências abaixo.</div>';
+        } else {
+        const map = L.map('map');
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 18,
+        }).addTo(map);
+
+        const cluster = L.markerClusterGroup({
+            showCoverageOnHover: false,
+            maxClusterRadius: 50,
+        });
+
+        const allFeatures = geojson.features;
+        const features = allFeatures.slice(0, 24);
+        const grid = document.getElementById('agencias-grid');
+
+        features.forEach(f => {
+            const [lng, lat] = f.geometry.coordinates;
+            const p = f.properties;
+            const region = regionFromAddress(p.address);
+            const color = colors[region];
+
+            const icon = L.divIcon({
+                className: '',
+                html: `<div style="background:${color};width:24px;height:24px;border-radius:50%;border:3px solid white;box-shadow:0 1px 4px rgba(0,0,0,.4);"></div>`,
+                iconSize: [24, 24],
+                iconAnchor: [12, 12],
+                popupAnchor: [0, -10],
+            });
+            const popupHtml = `
+                <h4>${p.name}</h4>
+                <p class="endereco-popup">${p.address}</p>
+                <p class="endereco-popup"><strong>CEP:</strong> ${p.cep}</p>
+                <p class="meta-popup"><i class="far fa-clock"></i> ${p.hours}<br>
+                <span class="region-tag" style="background:${color};">${region}</span></p>
+            `;
+            const marker = L.marker([lat, lng], { icon }).bindPopup(popupHtml);
+            cluster.addLayer(marker);
+
+            const card = document.createElement('div');
+            card.className = 'agencia-card';
+            card.style.borderLeftColor = color;
+            card.innerHTML = `
+                <h3>${p.name} <span class="region-tag" style="background:${color};">${region}</span></h3>
+                <p class="endereco">${p.address}</p>
+                <p class="meta"><strong>CEP:</strong> ${p.cep} &middot; <i class="far fa-clock"></i> ${p.hours}</p>
+            `;
+            grid.appendChild(card);
+        });
+
+        map.addLayer(cluster);
+        map.fitBounds(cluster.getBounds(), { padding: [40, 40] });
+        }
+    </script>
+</body>
+</html>

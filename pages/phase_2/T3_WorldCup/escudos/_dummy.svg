@@ -1,0 +1,28 @@
+<svg width="100" height="200" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .camisa .base {
+      fill: hsl(90, 80%, 90%);
+    }
+    .camisa .gola {
+      fill: none;
+      stroke: hsl(110, 70%, 40%);
+      stroke-width: 5px;
+    }
+    .camisa .sanfona {
+      fill: none;
+      stroke: hsl(110, 70%, 40%);
+      stroke-width: 5px;
+    }
+    .short .base {
+      fill: hsl(240, 30%, 50%);
+    }
+  </style>
+  <g class="camisa">
+    <path class="base" d="M 0 0 H 35 C 37.5 20 62.5 20 62.5 0 H 100 V 25 H 75 V 70 H 25 V 25 H 0 Z" />
+    <path class="gola" d="M 0 37.5 C 37.5 20 62.5 20 62.5 0" />
+    <path class="sanfona" d="M 2.5 0 V 25 M 97.5 0 V 25" />
+  </g>
+  <g class="short" transform="translate(15, 72)">
+    <path class="base" d="M 10 0 H 60 L 70 50 H 40 L 35 25 L 30 50 H 0 Z" />
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "ceiling": 4,
+  "model": "qwen2.5-coder:14b-instruct",
+  "elapsed_s": 69.44889712333679,
+  "prompt_chars": 9753,
+  "prompt_sha256": "5375a19a2a7bf66164085c3b42467f7dbb8c0687debe3307d47c19e1e4671baa",
+  "response_chars": 11316,
+  "eval_count": 2588,
+  "eval_duration_ns": 64184509200,
+  "prompt_eval_count": 3117,
+  "total_duration_ns": 67376881700,
+  "runtime_options": {
+    "temperature": 0.0,
+    "seed": 42,
+    "top_p": 1.0,
+    "num_ctx": 16384,
+    "num_predict": -1
+  }
+}

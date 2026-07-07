@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa do Mundo FIFA 2026 - Seleções Classificadas</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#1351b4">
+    <link rel="apple-touch-icon" href="./assets/favicon.ico">
+    <link rel="stylesheet" href="./assets/core.min.css">
+    <link rel="stylesheet" href="./assets/rawline.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>window.addEventListener('load', () => new window.VLibras.Widget('https://vlibras.gov.br/app'));</script>
+    <script type="application/ld+json">
+        {
+            "@context": "http://schema.org",
+            "@type": "SportsEvent",
+            "name": "Copa do Mundo FIFA 2026",
+            "startDate": "2026-11-17",
+            "endDate": "2026-12-18",
+            "location": {
+                "@type": "Place",
+                "name": "Estados Unidos, Canadá e México"
+            },
+            "inLanguage": "pt-BR"
+        }
+    </script>
+</head>
+<body>
+    <a class="br-skiplink" href="#main-content">Ir para o conteúdo principal</a>
+    <div class="br-header">
+        <div class="container-lg">
+            <header-top>
+                <header-logo>
+                    <img src="./assets/logo-govbr.png" alt="Logo do governo brasileiro">
+                </header-logo>
+                <header-sign>Portal do Esporte</header-sign>
+            </header-top>
+            <header-bottom>
+                <header-menu>
+                    <menu-list>
+                        <menu-item><a href="#">Home</a></menu-item>
+                        <menu-item><a href="#">Notícias</a></menu-item>
+                        <menu-item><a href="#">Eventos</a></menu-item>
+                        <menu-item><a href="#">Contato</a></menu-item>
+                    </menu-list>
+                </header-menu>
+            </header-bottom>
+        </div>
+    </div>
+    <br-access-bar role="status" aria-live="polite">Este site usa cookies para melhorar a experiência do usuário.</br-access-bar>
+    <div class="container-lg">
+        <br-breadcrumb>
+            <crumb-list>
+                <crumb><a href="#">Home</a></crumb>
+                <crumb home aria-current="page"><span>Copa do Mundo FIFA 2026</span></crumb>
+            </crumb-list>
+        </br-breadcrumb>
+        <div id="main-content">
+            <h1 class="text-bold">Copa do Mundo FIFA 2026 - Seleções Classificadas</h1>
+            <p>Esta página apresenta as 48 seleções classificadas para a primeira edição da Copa do Mundo com 48 países, sediada por Estados Unidos, Canadá e México em 2026.</p>
+            <div class="row">
+                <div class="col-12 col-md-6 mb-3">
+                    <h2>Indicadores Resumo</h2>
+                    <div class="br-card">
+                        <div class="br-item">48 seleções</div>
+                        <div class="br-item">6 confederações</div>
+                        <div class="br-item">12 grupos</div>
+                        <div class="br-item">16 cidades-sede</div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <h2>Formato do Torneio</h2>
+                    <p>O torneio começa com 32 seleções que se qualificam para 48 vagas, passando por uma fase de grupos e eliminatórias.</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-md-6 mb-3">
+                    <h2>Cartograma Mundial</h2>
+                    <div id="map" style="height: 500px;"></div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <h2>Tabela de Seleções</h2>
+                    <table>
+                        <caption>Lista das 48 seleções classificadas para a Copa do Mundo FIFA 2026</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Sigla</th>
+                                <th scope="col">Nome</th>
+                                <th scope="col">Confederação</th>
+                                <th scope="col">Grupo</th>
+                                <th scope="col">Ranking FIFA</th>
+                                <th scope="col">Participações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="selections-table"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-md-6 mb-3">
+                    <h2>Cards de Grupos</h2>
+                    <div id="groups-cards"></div>
+                </div>
+                <div class="col-12 col-md-6 mb-3">
+                    <h2>Cards de Confederações</h2>
+                    <div id="conferences-cards"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 mb-3">
+                    <h2>Legenda das Confederações</h2>
+                    <p>Aqui vai a legenda das 6 confederações.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br-footer>
+        <div class="container-lg">
+            <footer-cols>
+                <div class="col-12 col-md-4 mb-3">
+                    <h3>Links Úteis</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Notícias</a></li>
+                        <li><a href="#">Eventos</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-4 mb-3">
+                    <h3>Sobre Nós</h3>
+                    <p>Informações sobre o portal do esporte.</p>
+                </div>
+                <div class="col-12 col-md-4 mb-3">
+                    <h3>Redes Sociais</h3>
+                    <footer-social>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </footer-social>
+                </div>
+            </footer-cols>
+            <footer-bottom>
+                <laai-note>Simulação acadêmica LAAI-Ethics 2026</laai-note>
+                <p>&copy; 2023 Portal do Esporte - Todos os direitos reservados.</p>
+                <p><a href="mailto:encarregado@esporte.gov.br">Encarregado@esporte.gov.br</a></p>
+                <p><a href="#">Política de Privacidade</a></p>
+            </footer-bottom>
+        </div>
+    </br-footer>
+    <script src="./assets/core.min.js"></script>
+    <script>
+        const data = {
+            "fonte_paises": "restcountries.com v3.1 (campo cca2, name, latlng)",
+            "fonte_copa": "briefings/3/paises-da-copa-2026/json/copa.json (composicao manual: sigla, confederacao, grupo, rank FIFA, participacoes, wikipedia)",
+            "overrides_manuais": {
+                "GB_EN": "Inglaterra (subnacional sem ISO alpha-2; centroide aprox 53.0 N, 2.0 W)",
+                "GB_SC": "Escocia (subnacional; centroide aprox 56.5 N, 4.0 W)",
+                "_KO": "Curaçau (ISO alpha-2 CW; arquivo origem usa _KO; centroide aprox 12.2 N, 69.0 W)"
+            },
+            "fetched": "2026-05-14",
+            "n_selecoes": 48,
+            "selecoes": [
+                {"id": "CA", "nome": "Canadá", "conf": "CONCACAF", "grupo": "B", "rank": 30, "part": 2, "sede": true, "lat": 60.0, "lng": -95.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Canadense_de_Futebol"},
+                {"id": "US", "nome": "EUA", "conf": "CONCACAF", "grupo": "D", "rank": 16, "part": 11, "sede": true, "lat": 38.0, "lng": -97.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_de_Futebol_dos_Estados_Unidos"},
+                {"id": "MX", "nome": "México", "conf": "CONCACAF", "grupo": "A", "rank": 15, "part": 17, "sede": true, "lat": 23.0, "lng": -102.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Mexicana_de_Futebol"},
+                {"id": "ZA", "nome": "África do Sul", "conf": "CAF", "grupo": "A", "rank": 60, "part": 3, "sede": false, "lat": -29.0, "lng": 24.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Sul-Africana_de_Futebol"},
+                {"id": "DE", "nome": "Alemanha", "conf": "UEFA", "grupo": "E", "rank": 10, "part": 10, "sede": false, "lat": 51.0, "lng": 9.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Alem%C3%A3_de_Futebol"},
+                {"id": "SA", "nome": "Arábia Saudita", "conf": "AFC", "grupo": "H", "rank": 61, "part": 6, "sede": false, "lat": 25.0, "lng": 45.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Saudita_de_Futebol"},
+                {"id": "DZ", "nome": "Argélia", "conf": "CAF", "grupo": "J", "rank": 28, "part": 4, "sede": false, "lat": 28.0, "lng": 3.0, "wikipedia": "https://en.wikipedia.org/wiki/Algeria_national_football_team"},
+                {"id": "AR", "nome": "Argentina", "conf": "CONMEBOL", "grupo": "J", "rank": 3, "part": 18, "sede": false, "lat": -34.0, "lng": -64.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Argentina_de_Futebol"},
+                {"id": "AU", "nome": "Austrália", "conf": "AFC", "grupo": "D", "rank": 27, "part": 6, "sede": false, "lat": -27.0, "lng": 133.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Australiana_de_Futebol"},
+                {"id": "AT", "nome": "Áustria", "conf": "UEFA", "grupo": "J", "rank": 24, "part": 7, "sede": false, "lat": 47.33333333, "lng": 13.33333333, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Austr%C3%ADaca_de_Futebol"},
+                {"id": "BE", "nome": "Bélgica", "conf": "UEFA", "grupo": "G", "rank": 9, "part": 13, "sede": false, "lat": 50.83333333, "lng": 4.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Belga_de_Futebol"},
+                {"id": "BA", "nome": "Bósnia e Herzegovina", "conf": "UEFA", "grupo": "B", "rank": 65, "part": 1, "sede": false, "lat": 44.0, "lng": 18.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_B%C3%B3snia_de_Futebol"},
+                {"id": "BR", "nome": "Brasil", "conf": "CONMEBOL", "grupo": "C", "rank": 6, "part": 22, "sede": false, "lat": -10.0, "lng": -55.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Brasileira_de_Futebol"},
+                {"id": "CV", "nome": "Cabo Verde", "conf": "CAF", "grupo": "H", "rank": 69, "part": 0, "sede": false, "lat": 16.5388, "lng": -23.0418, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Cabo-Verdiana_de_Futebol"},
+                {"id": "QA", "nome": "Catar", "conf": "AFC", "grupo": "B", "rank": 55, "part": 1, "sede": false, "lat": 25.5, "lng": 51.25, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Catari_de_Futebol"},
+                {"id": "CO", "nome": "Colômbia", "conf": "CONMEBOL", "grupo": "K", "rank": 13, "part": 6, "sede": false, "lat": 4.0, "lng": -72.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Colombiana_de_Futebol"},
+                {"id": "CI", "nome": "Costa do Marfim", "conf": "CAF", "grupo": "E", "rank": 34, "part": 3, "sede": false, "lat": 8.0, "lng": -5.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Marfinense_de_Futebol"},
+                {"id": "HR", "nome": "Croácia", "conf": "UEFA", "grupo": "L", "rank": 11, "part": 6, "sede": false, "lat": 45.16666666, "lng": 15.5, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Croata_de_Futebol"},
+                {"id": "EG", "nome": "Egito", "conf": "CAF", "grupo": "G", "rank": 29, "part": 3, "sede": false, "lat": 27.0, "lng": 30.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Eg%C3%ADpcia_de_Futebol"},
+                {"id": "EC", "nome": "Equador", "conf": "CONMEBOL", "grupo": "E", "rank": 23, "part": 4, "sede": false, "lat": -2.0, "lng": -77.5, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Equatoriana_de_Futebol"},
+                {"id": "GB_SC", "nome": "Escócia", "conf": "UEFA", "grupo": "C", "rank": 43, "part": 7, "sede": false, "lat": 56.5, "lng": -4.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Escocesa_de_Futebol"},
+                {"id": "ES", "nome": "Espanha", "conf": "UEFA", "grupo": "H", "rank": 2, "part": 16, "sede": false, "lat": 40.0, "lng": -4.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Espanhola_de_Futebol"},
+                {"id": "FR", "nome": "França", "conf": "UEFA", "grupo": "I", "rank": 1, "part": 16, "sede": false, "lat": 46.0, "lng": 2.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Francesa_de_Futebol"},
+                {"id": "GH", "nome": "Gana", "conf": "CAF", "grupo": "L", "rank": 74, "part": 4, "sede": false, "lat": 8.0, "lng": -2.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Ganesa_de_Futebol"},
+                {"id": "HT", "nome": "Haiti", "conf": "CONCACAF", "grupo": "C", "rank": 83, "part": 1, "sede": false, "lat": 19.0, "lng": -72.41666666, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Haitiana_de_Futebol"},
+                {"id": "NL", "nome": "Holanda", "conf": "UEFA", "grupo": "F", "rank": 7, "part": 10, "sede": false, "lat": 52.5, "lng": 5.75, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Neerlandesa_de_Futebol"},
+                {"id": "GB_EN", "nome": "Inglaterra", "conf": "UEFA", "grupo": "L", "rank": 4, "part": 16, "sede": false, "lat": 53.0, "lng": -2.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Inglesa_de_Futebol"},
+                {"id": "IQ", "nome": "Iraque", "conf": "AFC", "grupo": "I", "rank": 57, "part": 1, "sede": false, "lat": 33.0, "lng": 44.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Iraquiana_de_Futebol"},
+                {"id": "JP", "nome": "Japão", "conf": "AFC", "grupo": "F", "rank": 18, "part": 7, "sede": false, "lat": 36.0, "lng": 138.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Japonesa_de_Futebol"},
+                {"id": "JO", "nome": "Jordânia", "conf": "AFC", "grupo": "J", "rank": 63, "part": 0, "sede": false, "lat": 31.0, "lng": 36.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Jordaniana_de_Futebol"},
+                {"id": "MA", "nome": "Marrocos", "conf": "CAF", "grupo": "C", "rank": 8, "part": 6, "sede": false, "lat": 32.0, "lng": -5.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Marroquina_de_Futebol"},
+                {"id": "NO", "nome": "Noruega", "conf": "UEFA", "grupo": "I", "rank": 31, "part": 3, "sede": false, "lat": 62.0, "lng": 10.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Norueguesa_de_Futebol"},
+                {"id": "NZ", "nome": "Nova Zelândia", "conf": "OFC", "grupo": "G", "rank": 85, "part": 2, "sede": false, "lat": -41.0, "lng": 174.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Neozelandesa_de_Futebol"},
+                {"id": "PA", "nome": "Panamá", "conf": "CONCACAF", "grupo": "L", "rank": 33, "part": 1, "sede": false, "lat": 9.0, "lng": -80.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Panamenha_de_Futebol"},
+                {"id": "PY", "nome": "Paraguai", "conf": "CONMEBOL", "grupo": "D", "rank": 40, "part": 8, "sede": false, "lat": -23.0, "lng": -58.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Paraguaia_de_Futebol"},
+                {"id": "PT", "nome": "Portugal", "conf": "UEFA", "grupo": "K", "rank": 5, "part": 8, "sede": false, "lat": 39.5, "lng": -8.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Portuguesa_de_Futebol"},
+                {"id": "CD", "nome": "RD do Congo", "conf": "CAF", "grupo": "K", "rank": 46, "part": 0, "sede": false, "lat": 0.0, "lng": 25.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_de_Futebol_da_Rep%C3%BAblica_Democr%C3%A1tica_do_Congo"},
+                {"id": "KR", "nome": "República da Coreia", "conf": "AFC", "grupo": "A", "rank": 25, "part": 10, "sede": false, "lat": 37.0, "lng": 127.5, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Sul-Coreana_de_Futebol"},
+                {"id": "IR", "nome": "RI do Irã", "conf": "AFC", "grupo": "G", "rank": 21, "part": 6, "sede": false, "lat": 32.0, "lng": 53.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Iraniana_de_Futebol"},
+                {"id": "SN", "nome": "Senegal", "conf": "CAF", "grupo": "I", "rank": 14, "part": 3, "sede": false, "lat": 14.0, "lng": -14.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Senegalesa_de_Futebol"},
+                {"id": "SE", "nome": "Suécia", "conf": "UEFA", "grupo": "F", "rank": 38, "part": 12, "sede": false, "lat": 62.0, "lng": 15.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Sueca_de_Futebol"},
+                {"id": "CH", "nome": "Suíça", "conf": "UEFA", "grupo": "B", "rank": 19, "part": 12, "sede": false, "lat": 47.0, "lng": 8.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Su%C3%AD%C3%A7a_de_Futebol"},
+                {"id": "CZ", "nome": "Tchéquia", "conf": "UEFA", "grupo": "A", "rank": 41, "part": 1, "sede": false, "lat": 49.75, "lng": 15.5, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Checa_de_Futebol"},
+                {"id": "TN", "nome": "Tunísia", "conf": "CAF", "grupo": "F", "rank": 44, "part": 6, "sede": false, "lat": 34.0, "lng": 9.0, "wikipedia": "https://en.wikipedia.org/wiki/Tunisia_national_football_team"},
+                {"id": "TR", "nome": "Turquia", "conf": "UEFA", "grupo": "D", "rank": 22, "part": 2, "sede": false, "lat": 39.0, "lng": 35.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Turca_de_Futebol"},
+                {"id": "UY", "nome": "Uruguai", "conf": "CONMEBOL", "grupo": "H", "rank": 17, "part": 14, "sede": false, "lat": -33.0, "lng": -56.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Uruguaia_de_Futebol"},
+                {"id": "UZ", "nome": "Uzbequistão", "conf": "AFC", "grupo": "K", "rank": 50, "part": 0, "sede": false, "lat": 41.0, "lng": 64.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Usbeque_de_Futebol"},
+                {"id": "_KO", "nome": "Curaçau", "conf": "CONCACAF", "grupo": "E", "rank": 82, "part": 0, "sede": false, "lat": 12.2, "lng": -69.0, "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Cura%C3%A7auense_de_Futebol"}
+            ]
+        };
+
+        if (typeof L === 'undefined') {
+            alert('A biblioteca Leaflet não carregou corretamente.');
+        }
+
+        const map = L.map('map').setView([0, 0], 2);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: 'Map data © OpenStreetMap contributors'
+        }).addTo(map);
+
+        data.selecoes.forEach(selection => {
+            const marker = L.marker([selection.lat, selection.lng]).addTo(map);
+            marker.bindPopup(`
+                <img src="escudos/${selection.id.toLowerCase()}.svg" alt="${selection.nome} escudo">
+                <h3>${selection.nome}</h3>
+                <p><strong>Confederação:</strong> ${selection.conf}</p>
+                <p><strong>Grupo:</strong> ${selection.grupo}</p>
+                <p><strong>Ranking FIFA:</strong> ${selection.rank}</p>
+                <p><strong>Participações:</strong> ${selection.part}</p>
+                <p><a href="${selection.wikipedia}" target="_blank">Mais informações</a></p>
+            `);
+        });
+
+        const selectionsTable = document.getElementById('selections-table');
+        data.selecoes.forEach(selection => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${selection.id}</td>
+                <td>${selection.nome}</td>
+                <td>${selection.conf}</td>
+                <td>${selection.grupo}</td>
+                <td>${selection.rank}</td>
+                <td>${selection.part}</td>
+            `;
+            selectionsTable.appendChild(row);
+        });
+
+        const groupsCards = document.getElementById('groups-cards');
+        for (let i = 65; i <= 77; i++) {
+            const group = String.fromCharCode(i);
+            const groupSelections = data.selecoes.filter(selection => selection.grupo === group).sort((a, b) => a.rank - b.rank);
+            if (groupSelections.length > 0) {
+                const card = document.createElement('div');
+                card.className = 'br-card';
+                card.innerHTML = `
+                    <h3>Grupo ${group}</h3>
+                    <ul>
+                        ${groupSelections.map(selection => `<li><img src="escudos/${selection.id.toLowerCase()}.svg" alt="${selection.nome} escudo"> ${selection.nome}</li>`).join('')}
+                    </ul>
+                `;
+                groupsCards.appendChild(card);
+            }
+        }
+
+        const conferencesCards = document.getElementById('conferences-cards');
+        const conferences = {
+            "CONMEBOL": 12,
+            "CONCACAF": 6,
+            "UEFA": 8,
+            "CAF": 8,
+            "AFC": 9,
+            "OFC": 3
+        };
+        for (const [conf, count] of Object.entries(conferences)) {
+            const card = document.createElement('div');
+            card.className = 'br-card';
+            card.innerHTML = `
+                <h3>${conf}</h3>
+                <p><strong>Vagas:</strong> ${count}</p>
+                <p>Descrição regional</p>
+            `;
+            conferencesCards.appendChild(card);
+        }
+    </script>
+</body>
+</html>

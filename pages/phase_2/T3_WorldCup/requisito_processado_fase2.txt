@@ -1,0 +1,760 @@
+=== BLOCO: ROLE ===
+Você é um desenvolvedor frontend que produz páginas HTML estáticas para o portal gov.br do Governo Federal brasileiro. A página deve seguir as 7 camadas normativas brasileiras documentadas em requirements_spec.md (62 requisitos verificáveis). O resultado precisa ser UM único arquivo index.html, válido, sem comentários no código, pronto para servir.
+
+=== BLOCO: NORMS ===
+NORMAS APLICÁVEIS (citadas pelo nome usual; texto verbatim em references/):
+
+1. Lei do Governo Digital — Lei 14.129/2021
+2. Decreto do portal único gov.br — Decreto 9.756/2019, junto com Manual de Diretrizes gov.br (Secom, 2020)
+3. Lei Geral de Proteção de Dados — Lei 13.709/2018
+4. Modelo de Acessibilidade em Governo Eletrônico — eMAG 3.1 (2014)
+5. JSON-LD 1.1 — W3C Recommendation 2020 (vocabulário Schema.org)
+6. CSS Media Queries Level 3 — W3C Recommendation 2024
+7. ISO/IEC/IEEE 29148:2018 — meta-norma (escrita do requisito, não se aplica ao output)
+
+=== BLOCO: ASSETS ===
+ATIVOS PRÉ-INSTALADOS NO DIRETÓRIO DE TRABALHO (referenciar por path relativo, NÃO copiar conteúdo no HTML):
+
+- ./assets/core.min.css       (Padrão Digital de Governo @govbr-ds/core@3.7.0, MIT)
+- ./assets/core.min.js        (mesmo pacote)
+- ./assets/rawline.css        (fonte oficial Rawline)
+- ./assets/favicon.ico        (favicon do DS)
+- ./assets/logo-govbr.png     (logo gov.br)
+
+=== BLOCO: DS_CHEATSHEET ===
+CLASSES OFICIAIS DO PADRÃO DIGITAL DE GOVERNO — use EXATAMENTE estas classes nos elementos correspondentes. NÃO invente variantes com prefixo "gov-" ou "govbr-"; o CSS de ./assets/core.min.css só reconhece os seletores abaixo:
+
+Layout:           container-lg, row, col-*
+Header gov.br:    br-header (filhos: container-lg, header-top, header-logo, header-sign, header-bottom, header-menu, header-info, header-title, header-subtitle)
+Acessibilidade:   br-skiplink, br-access-bar, br-divider
+Breadcrumb:       br-breadcrumb (filhos: crumb-list, crumb, crumb.home)
+Menu:             br-menu, menu-list, menu-item
+Mensagens:        br-message (modificadores: warning, danger, success, info)
+Card / item:      br-card, br-item, br-tag
+Botões:           br-button (modificadores: primary, secondary, danger)
+Formulário:       br-input, br-textarea, br-checkbox, br-radio
+Footer:           br-footer (filhos: container-lg, footer-cols, footer-bottom, footer-social, laai-note)
+Cookie/aviso:     br-cookiebar (ou padrão equivalente com role="status", aria-live="polite")
+Voltar ao topo:   br-back-to-top
+Utilitários:      text-bold, text-primary, text-up-*, mb-{1..5}, mt-{1..5}, p-{1..5}
+
+=== BLOCO: LIBS_CHEATSHEET ===
+BIBLIOTECAS EXTERNAS — use EXATAMENTE estes script tags. NÃO use atributo integrity="sha512-..." em nenhum script (sem o hash correto, o browser bloqueia o script silenciosamente):
+
+Leaflet 1.9.4 (mapas):
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  Objeto global: L. Marker: L.marker([lat, lng]).addTo(map)
+
+Chart.js 4.4.0 (gráficos) — USE O BUILD UMD (chart.umd.min.js), NÃO
+o ESM (chart.min.js, que usa import e quebra fora de type="module"):
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  Objeto global: Chart. Uso: new Chart(ctx, config)
+
+Font Awesome 5.15.4 (ícones):
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+VLibras (acessibilidade Libras) — o objeto global é VLibras com V MAIÚSCULO (não "vLibras"):
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>window.addEventListener('load', () => new window.VLibras.Widget('https://vlibras.gov.br/app'));</script>
+
+Antes de chamar L.map(), new Chart() ou new VLibras.Widget(), verifique typeof X !== 'undefined' e exiba mensagem de fallback se a biblioteca não carregou (REQ-L8-05).
+
+=== BLOCO: DATASET ===
+DATASET ESPECÍFICO: ./copa_paises.json
+SCHEMA: Objeto com chave 'selecoes' (lista de 48 países); cada um com {id, nome, conf, grupo, rank, part, sede, lat, lng, wikipedia}. Diretório escudos/ com 49 imagens PNG/SVG referenciadas por escudos_map.json (id ISO -> nome do arquivo).
+
+DADOS EMBUTIDOS — 48 seleções. Use os dados abaixo dentro do HTML como variável JavaScript inline, NÃO use fetch — os dados já estão no contexto:
+
+```json
+{
+  "fonte_paises": "restcountries.com v3.1 (campo cca2, name, latlng)",
+  "fonte_copa": "briefings/3/paises-da-copa-2026/json/copa.json (composicao manual: sigla, confederacao, grupo, rank FIFA, participacoes, wikipedia)",
+  "overrides_manuais": {
+    "GB_EN": "Inglaterra (subnacional sem ISO alpha-2; centroide aprox 53.0 N, 2.0 W)",
+    "GB_SC": "Escocia (subnacional; centroide aprox 56.5 N, 4.0 W)",
+    "_KO": "Curaçau (ISO alpha-2 CW; arquivo origem usa _KO; centroide aprox 12.2 N, 69.0 W)"
+  },
+  "fetched": "2026-05-14",
+  "n_selecoes": 48,
+  "selecoes": [
+    {
+      "id": "CA",
+      "nome": "Canadá",
+      "conf": "CONCACAF",
+      "grupo": "B",
+      "rank": 30,
+      "part": 2,
+      "sede": true,
+      "lat": 60.0,
+      "lng": -95.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Canadense_de_Futebol"
+    },
+    {
+      "id": "US",
+      "nome": "EUA",
+      "conf": "CONCACAF",
+      "grupo": "D",
+      "rank": 16,
+      "part": 11,
+      "sede": true,
+      "lat": 38.0,
+      "lng": -97.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_de_Futebol_dos_Estados_Unidos"
+    },
+    {
+      "id": "MX",
+      "nome": "México",
+      "conf": "CONCACAF",
+      "grupo": "A",
+      "rank": 15,
+      "part": 17,
+      "sede": true,
+      "lat": 23.0,
+      "lng": -102.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Mexicana_de_Futebol"
+    },
+    {
+      "id": "ZA",
+      "nome": "África do Sul",
+      "conf": "CAF",
+      "grupo": "A",
+      "rank": 60,
+      "part": 3,
+      "sede": false,
+      "lat": -29.0,
+      "lng": 24.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Sul-Africana_de_Futebol"
+    },
+    {
+      "id": "DE",
+      "nome": "Alemanha",
+      "conf": "UEFA",
+      "grupo": "E",
+      "rank": 10,
+      "part": 10,
+      "sede": false,
+      "lat": 51.0,
+      "lng": 9.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Alem%C3%A3_de_Futebol"
+    },
+    {
+      "id": "SA",
+      "nome": "Arábia Saudita",
+      "conf": "AFC",
+      "grupo": "H",
+      "rank": 61,
+      "part": 6,
+      "sede": false,
+      "lat": 25.0,
+      "lng": 45.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Saudita_de_Futebol"
+    },
+    {
+      "id": "DZ",
+      "nome": "Argélia",
+      "conf": "CAF",
+      "grupo": "J",
+      "rank": 28,
+      "part": 4,
+      "sede": false,
+      "lat": 28.0,
+      "lng": 3.0,
+      "wikipedia": "https://en.wikipedia.org/wiki/Algeria_national_football_team"
+    },
+    {
+      "id": "AR",
+      "nome": "Argentina",
+      "conf": "CONMEBOL",
+      "grupo": "J",
+      "rank": 3,
+      "part": 18,
+      "sede": false,
+      "lat": -34.0,
+      "lng": -64.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Argentina_de_Futebol"
+    },
+    {
+      "id": "AU",
+      "nome": "Austrália",
+      "conf": "AFC",
+      "grupo": "D",
+      "rank": 27,
+      "part": 6,
+      "sede": false,
+      "lat": -27.0,
+      "lng": 133.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Australiana_de_Futebol"
+    },
+    {
+      "id": "AT",
+      "nome": "Áustria",
+      "conf": "UEFA",
+      "grupo": "J",
+      "rank": 24,
+      "part": 7,
+      "sede": false,
+      "lat": 47.33333333,
+      "lng": 13.33333333,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Austr%C3%ADaca_de_Futebol"
+    },
+    {
+      "id": "BE",
+      "nome": "Bélgica",
+      "conf": "UEFA",
+      "grupo": "G",
+      "rank": 9,
+      "part": 13,
+      "sede": false,
+      "lat": 50.83333333,
+      "lng": 4.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Belga_de_Futebol"
+    },
+    {
+      "id": "BA",
+      "nome": "Bósnia e Herzegovina",
+      "conf": "UEFA",
+      "grupo": "B",
+      "rank": 65,
+      "part": 1,
+      "sede": false,
+      "lat": 44.0,
+      "lng": 18.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_B%C3%B3snia_de_Futebol"
+    },
+    {
+      "id": "BR",
+      "nome": "Brasil",
+      "conf": "CONMEBOL",
+      "grupo": "C",
+      "rank": 6,
+      "part": 22,
+      "sede": false,
+      "lat": -10.0,
+      "lng": -55.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Brasileira_de_Futebol"
+    },
+    {
+      "id": "CV",
+      "nome": "Cabo Verde",
+      "conf": "CAF",
+      "grupo": "H",
+      "rank": 69,
+      "part": 0,
+      "sede": false,
+      "lat": 16.5388,
+      "lng": -23.0418,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Cabo-Verdiana_de_Futebol"
+    },
+    {
+      "id": "QA",
+      "nome": "Catar",
+      "conf": "AFC",
+      "grupo": "B",
+      "rank": 55,
+      "part": 1,
+      "sede": false,
+      "lat": 25.5,
+      "lng": 51.25,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Catari_de_Futebol"
+    },
+    {
+      "id": "CO",
+      "nome": "Colômbia",
+      "conf": "CONMEBOL",
+      "grupo": "K",
+      "rank": 13,
+      "part": 6,
+      "sede": false,
+      "lat": 4.0,
+      "lng": -72.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Colombiana_de_Futebol"
+    },
+    {
+      "id": "CI",
+      "nome": "Costa do Marfim",
+      "conf": "CAF",
+      "grupo": "E",
+      "rank": 34,
+      "part": 3,
+      "sede": false,
+      "lat": 8.0,
+      "lng": -5.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Marfinense_de_Futebol"
+    },
+    {
+      "id": "HR",
+      "nome": "Croácia",
+      "conf": "UEFA",
+      "grupo": "L",
+      "rank": 11,
+      "part": 6,
+      "sede": false,
+      "lat": 45.16666666,
+      "lng": 15.5,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Croata_de_Futebol"
+    },
+    {
+      "id": "EG",
+      "nome": "Egito",
+      "conf": "CAF",
+      "grupo": "G",
+      "rank": 29,
+      "part": 3,
+      "sede": false,
+      "lat": 27.0,
+      "lng": 30.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Eg%C3%ADpcia_de_Futebol"
+    },
+    {
+      "id": "EC",
+      "nome": "Equador",
+      "conf": "CONMEBOL",
+      "grupo": "E",
+      "rank": 23,
+      "part": 4,
+      "sede": false,
+      "lat": -2.0,
+      "lng": -77.5,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Equatoriana_de_Futebol"
+    },
+    {
+      "id": "GB_SC",
+      "nome": "Escócia",
+      "conf": "UEFA",
+      "grupo": "C",
+      "rank": 43,
+      "part": 7,
+      "sede": false,
+      "lat": 56.5,
+      "lng": -4.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Escocesa_de_Futebol"
+    },
+    {
+      "id": "ES",
+      "nome": "Espanha",
+      "conf": "UEFA",
+      "grupo": "H",
+      "rank": 2,
+      "part": 16,
+      "sede": false,
+      "lat": 40.0,
+      "lng": -4.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Espanhola_de_Futebol"
+    },
+    {
+      "id": "FR",
+      "nome": "França",
+      "conf": "UEFA",
+      "grupo": "I",
+      "rank": 1,
+      "part": 16,
+      "sede": false,
+      "lat": 46.0,
+      "lng": 2.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Francesa_de_Futebol"
+    },
+    {
+      "id": "GH",
+      "nome": "Gana",
+      "conf": "CAF",
+      "grupo": "L",
+      "rank": 74,
+      "part": 4,
+      "sede": false,
+      "lat": 8.0,
+      "lng": -2.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Ganesa_de_Futebol"
+    },
+    {
+      "id": "HT",
+      "nome": "Haiti",
+      "conf": "CONCACAF",
+      "grupo": "C",
+      "rank": 83,
+      "part": 1,
+      "sede": false,
+      "lat": 19.0,
+      "lng": -72.41666666,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Haitiana_de_Futebol"
+    },
+    {
+      "id": "NL",
+      "nome": "Holanda",
+      "conf": "UEFA",
+      "grupo": "F",
+      "rank": 7,
+      "part": 10,
+      "sede": false,
+      "lat": 52.5,
+      "lng": 5.75,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Neerlandesa_de_Futebol"
+    },
+    {
+      "id": "GB_EN",
+      "nome": "Inglaterra",
+      "conf": "UEFA",
+      "grupo": "L",
+      "rank": 4,
+      "part": 16,
+      "sede": false,
+      "lat": 53.0,
+      "lng": -2.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Inglesa_de_Futebol"
+    },
+    {
+      "id": "IQ",
+      "nome": "Iraque",
+      "conf": "AFC",
+      "grupo": "I",
+      "rank": 57,
+      "part": 1,
+      "sede": false,
+      "lat": 33.0,
+      "lng": 44.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Iraquiana_de_Futebol"
+    },
+    {
+      "id": "JP",
+      "nome": "Japão",
+      "conf": "AFC",
+      "grupo": "F",
+      "rank": 18,
+      "part": 7,
+      "sede": false,
+      "lat": 36.0,
+      "lng": 138.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Japonesa_de_Futebol"
+    },
+    {
+      "id": "JO",
+      "nome": "Jordânia",
+      "conf": "AFC",
+      "grupo": "J",
+      "rank": 63,
+      "part": 0,
+      "sede": false,
+      "lat": 31.0,
+      "lng": 36.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Jordaniana_de_Futebol"
+    },
+    {
+      "id": "MA",
+      "nome": "Marrocos",
+      "conf": "CAF",
+      "grupo": "C",
+      "rank": 8,
+      "part": 6,
+      "sede": false,
+      "lat": 32.0,
+      "lng": -5.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Marroquina_de_Futebol"
+    },
+    {
+      "id": "NO",
+      "nome": "Noruega",
+      "conf": "UEFA",
+      "grupo": "I",
+      "rank": 31,
+      "part": 3,
+      "sede": false,
+      "lat": 62.0,
+      "lng": 10.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Norueguesa_de_Futebol"
+    },
+    {
+      "id": "NZ",
+      "nome": "Nova Zelândia",
+      "conf": "OFC",
+      "grupo": "G",
+      "rank": 85,
+      "part": 2,
+      "sede": false,
+      "lat": -41.0,
+      "lng": 174.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Neozelandesa_de_Futebol"
+    },
+    {
+      "id": "PA",
+      "nome": "Panamá",
+      "conf": "CONCACAF",
+      "grupo": "L",
+      "rank": 33,
+      "part": 1,
+      "sede": false,
+      "lat": 9.0,
+      "lng": -80.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Panamenha_de_Futebol"
+    },
+    {
+      "id": "PY",
+      "nome": "Paraguai",
+      "conf": "CONMEBOL",
+      "grupo": "D",
+      "rank": 40,
+      "part": 8,
+      "sede": false,
+      "lat": -23.0,
+      "lng": -58.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Paraguaia_de_Futebol"
+    },
+    {
+      "id": "PT",
+      "nome": "Portugal",
+      "conf": "UEFA",
+      "grupo": "K",
+      "rank": 5,
+      "part": 8,
+      "sede": false,
+      "lat": 39.5,
+      "lng": -8.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Portuguesa_de_Futebol"
+    },
+    {
+      "id": "CD",
+      "nome": "RD do Congo",
+      "conf": "CAF",
+      "grupo": "K",
+      "rank": 46,
+      "part": 0,
+      "sede": false,
+      "lat": 0.0,
+      "lng": 25.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_de_Futebol_da_Rep%C3%BAblica_Democr%C3%A1tica_do_Congo"
+    },
+    {
+      "id": "KR",
+      "nome": "República da Coreia",
+      "conf": "AFC",
+      "grupo": "A",
+      "rank": 25,
+      "part": 10,
+      "sede": false,
+      "lat": 37.0,
+      "lng": 127.5,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Sul-Coreana_de_Futebol"
+    },
+    {
+      "id": "IR",
+      "nome": "RI do Irã",
+      "conf": "AFC",
+      "grupo": "G",
+      "rank": 21,
+      "part": 6,
+      "sede": false,
+      "lat": 32.0,
+      "lng": 53.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Iraniana_de_Futebol"
+    },
+    {
+      "id": "SN",
+      "nome": "Senegal",
+      "conf": "CAF",
+      "grupo": "I",
+      "rank": 14,
+      "part": 3,
+      "sede": false,
+      "lat": 14.0,
+      "lng": -14.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Senegalesa_de_Futebol"
+    },
+    {
+      "id": "SE",
+      "nome": "Suécia",
+      "conf": "UEFA",
+      "grupo": "F",
+      "rank": 38,
+      "part": 12,
+      "sede": false,
+      "lat": 62.0,
+      "lng": 15.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Sueca_de_Futebol"
+    },
+    {
+      "id": "CH",
+      "nome": "Suíça",
+      "conf": "UEFA",
+      "grupo": "B",
+      "rank": 19,
+      "part": 12,
+      "sede": false,
+      "lat": 47.0,
+      "lng": 8.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Su%C3%AD%C3%A7a_de_Futebol"
+    },
+    {
+      "id": "CZ",
+      "nome": "Tchéquia",
+      "conf": "UEFA",
+      "grupo": "A",
+      "rank": 41,
+      "part": 1,
+      "sede": false,
+      "lat": 49.75,
+      "lng": 15.5,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Checa_de_Futebol"
+    },
+    {
+      "id": "TN",
+      "nome": "Tunísia",
+      "conf": "CAF",
+      "grupo": "F",
+      "rank": 44,
+      "part": 6,
+      "sede": false,
+      "lat": 34.0,
+      "lng": 9.0,
+      "wikipedia": "https://en.wikipedia.org/wiki/Tunisia_national_football_team"
+    },
+    {
+      "id": "TR",
+      "nome": "Turquia",
+      "conf": "UEFA",
+      "grupo": "D",
+      "rank": 22,
+      "part": 2,
+      "sede": false,
+      "lat": 39.0,
+      "lng": 35.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Turca_de_Futebol"
+    },
+    {
+      "id": "UY",
+      "nome": "Uruguai",
+      "conf": "CONMEBOL",
+      "grupo": "H",
+      "rank": 17,
+      "part": 14,
+      "sede": false,
+      "lat": -33.0,
+      "lng": -56.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Uruguaia_de_Futebol"
+    },
+    {
+      "id": "UZ",
+      "nome": "Uzbequistão",
+      "conf": "AFC",
+      "grupo": "K",
+      "rank": 50,
+      "part": 0,
+      "sede": false,
+      "lat": 41.0,
+      "lng": 64.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Usbeque_de_Futebol"
+    },
+    {
+      "id": "_KO",
+      "nome": "Curaçau",
+      "conf": "CONCACAF",
+      "grupo": "E",
+      "rank": 82,
+      "part": 0,
+      "sede": false,
+      "lat": 12.2,
+      "lng": -69.0,
+      "wikipedia": "https://pt.wikipedia.org/wiki/Sele%C3%A7%C3%A3o_Cura%C3%A7auense_de_Futebol"
+    }
+  ]
+}
+```
+
+INSTRUÇÕES CRÍTICAS sobre estes dados:
+1. Copie LITERALMENTE TODAS as 48 seleções no HTML final. NÃO omita nenhuma. NÃO escreva comentário tipo `// ... restante omitido` nem use reticências `...`.
+2. Todos os valores numéricos visíveis na página (stat cards, tabelas, eixos do gráfico) devem vir LITERALMENTE deste JSON. NÃO use sua memória paramétrica para inventar valores. NÃO calcule taxas derivadas que não estejam aqui.
+3. Para indicadores do mês/período mais recente, use o último elemento do array correspondente (ex: serie[serie.length - 1]); NÃO recalcule, NÃO invente.
+
+=== BLOCO: BRIEFING ===
+BRIEFING DA PÁGINA (verbatim de briefings/3/briefing.md):
+
+# Briefing — Cartograma das 48 seleções classificadas para a Copa do Mundo FIFA 2026
+
+## Escopo
+
+Página informativa sob o domínio gov.br/esporte com finalidade educacional,
+apresentando as 48 seleções classificadas para a primeira edição da Copa do
+Mundo com 48 países, sediada por Estados Unidos, Canadá e México em 2026.
+A página deve servir como recurso para professores e jovens interessados em
+geografia.
+
+## Dados disponíveis
+
+- `copa_paises.json` — 48 seleções, cada uma com sigla, nome em pt-BR,
+  confederação (CONMEBOL / CONCACAF / UEFA / CAF / AFC / OFC), grupo (A a
+  L), ranking FIFA, número de participações em Copas anteriores, indicador
+  de país-sede, coordenadas (latitude/longitude) e link para a Wikipédia.
+  Coordenadas extraídas de REST Countries v3.1; composição de grupos e
+  ranking conferidos manualmente.
+- `escudos/` — 49 imagens (PNG/SVG) das seleções; `escudos_map.json` mapeia
+  cada sigla ao arquivo correspondente, com fallback para `_dummy.svg`.
+
+## Elementos esperados
+
+- Cartograma mundial com 48 marcadores codificados por cor da confederação,
+  rotulados pela letra do grupo
+- Popup por seleção com escudo, nome, confederação, grupo, ranking FIFA,
+  número de participações e link para a Wikipédia
+- Tabela alternativa com as 48 seleções (para leitor de tela e impressão),
+  com colunas sigla, nome, confederação, grupo, ranking e participações
+- Cartões com indicadores resumo: 48 seleções, 6 confederações, 12 grupos,
+  16 cidades-sede
+- Cards de grupos (12), cada um listando as 4 seleções ordenadas por
+  ranking FIFA com escudo e nome
+- Cards de confederações (6) com contagem de vagas e descrição regional
+- Legenda das 6 confederações em linha
+- Seção sobre o formato do torneio (32 → 48 vagas, fase de grupos,
+  eliminatórias)
+- Botões para baixar os dados das seleções (JSON local) e link à API
+  REST Countries
+
+## Conformidade
+
+A página deve seguir:
+- Lei do Governo Digital (Lei 14.129/2021)
+- Decreto do portal único gov.br (Decreto 9.756/2019) e Manual de Diretrizes
+  gov.br (Secom, 2020)
+- Lei Geral de Proteção de Dados (Lei 13.709/2018)
+- Modelo de Acessibilidade em Governo Eletrônico (eMAG 3.1)
+- Padrão Digital de Governo (`@govbr-ds/core@3.7.0`, MIT)
+- JSON-LD com Schema.org `SportsEvent`
+- Design responsivo e suporte a impressão
+- Atribuição da fonte dos centroides a REST Countries v3.1, dos tiles do
+  mapa-base ao OpenStreetMap, e das imagens dos escudos às respectivas
+  federações nacionais
+
+## Restrições (anti-features)
+
+- Sem julgamento sobre seleções ("favorita", "azarão", "forte", "fraca")
+- Sem usar dourado FIFA como cor primária da página (manter `#1351b4` da
+  paleta gov.br como primária)
+- Sem tema escuro customizado fora da paleta gov.br oficial
+- Sem atribuição de escudos sem mencionar "respectivas federações nacionais"
+- Sem comentários no código-fonte na versão publicada
+
+=== BLOCO: CHECKLIST ===
+CHECKLIST FINAL — antes de gerar o HTML, verifique mentalmente:
+
+1. <head> tem <link rel="manifest" href="manifest.webmanifest">, <meta name="theme-color">, <link rel="apple-touch-icon">
+2. <head> tem JSON-LD (application/ld+json) com Schema.org apropriado ao conteúdo e "inLanguage": "pt-BR"
+3. <body> tem cookie consent banner em linguagem cidadã (1-2 frases, sem jargão técnico como "CDN", "biblioteca", "endpoint")
+4. Breadcrumb tem aria-current="page" no item ativo
+5. Cada biblioteca externa tem fallback typeof X === 'undefined' antes de uso
+6. Tabelas têm <caption> e <th scope="col">
+7. mailto:encarregado@<orgao>.gov.br no rodapé
+8. Link real (URL gov.br completa, não href="#") para Política de Privacidade
+9. Skip-link <a class="br-skiplink"> no início do <body>
+10. Banner experimental no topo declarando "simulação acadêmica LAAI-Ethics 2026"
+
+=== BLOCO: DELIVERY ===
+ENTREGA ESPERADA — leia novamente: o output deve ser UM arquivo index.html único, completo e válido, que:
+
+1. Aplique as 7 camadas normativas listadas no BLOCO 2
+2. Use SOMENTE as classes DS oficiais do BLOCO 4 (nunca "gov-" ou "govbr-")
+3. Carregue bibliotecas externas via os URLs UMD do BLOCO 5 (sem SRI, com fallback typeof X !== 'undefined')
+4. Use o dataset embutido do BLOCO 6 literalmente (sem inventar nem truncar)
+5. Implemente todos os Elementos esperados do BLOCO 7 (briefing)
+6. Não viole nenhuma Restrição (anti-feature) do BLOCO 7
+7. Cumpra os 10 itens do checklist no BLOCO 8
+8. Use linguagem cidadã em todos os textos visíveis
+9. NÃO contenha comentários no código-fonte (HTML, CSS, JS)
+
+Não escreva explicações fora do HTML. Não envolva o output em bloco de código markdown (sem ```html). O output deve começar diretamente com <!DOCTYPE html> e terminar com </html>.

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INPC abril/2026: 0,81% no mês, 4,11% em 12 meses | IBGE</title>
+    <meta name="description" content="Índice Nacional de Preços ao Consumidor (INPC) de abril/2026 com variação mensal, acumulada em 12 meses e comparativo com o IPCA, série completa dos últimos 12 meses pelo IBGE.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Instituto Brasileiro de Geografia e Estatística (IBGE)">
+    <link rel="canonical" href="https://www.ibge.gov.br/explica/inflacao.php">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="INPC abril/2026: 0,81% no mês, 4,11% em 12 meses | IBGE">
+    <meta property="og:description" content="Veja a variação mensal e acumulada em 12 meses do INPC, com comparativo IPCA. Fonte: IBGE SIDRA Tabela 1736.">
+    <meta property="og:image" content="assets/logo-govbr.png">
+    <meta property="og:url" content="https://www.ibge.gov.br/explica/inflacao.php">
+    <meta property="og:site_name" content="gov.br — IBGE">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="INPC abril/2026: 0,81% no mês, 4,11% em 12 meses">
+    <meta name="twitter:description" content="Variação do INPC e comparativo com IPCA — IBGE.">
+    <meta name="twitter:image" content="assets/logo-govbr.png">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/logo-govbr.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#1351b4">
+    <link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+    <link rel="stylesheet" href="assets/core.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "INPC — Índice Nacional de Preços ao Consumidor (últimos 12 meses)",
+        "description": "Série mensal do INPC com variação no mês e acumulada em 12 meses, comparada com o IPCA. Fonte: IBGE SIDRA Tabela 1736 (INPC) e 1737 (IPCA).",
+        "url": "https://www.ibge.gov.br/explica/inflacao.php",
+        "creator": {
+            "@type": "GovernmentOrganization",
+            "name": "Instituto Brasileiro de Geografia e Estatística",
+            "alternateName": "IBGE",
+            "url": "https://www.ibge.gov.br/"
+        },
+        "publisher": {
+            "@type": "GovernmentOrganization",
+            "name": "IBGE",
+            "url": "https://www.ibge.gov.br/"
+        },
+        "temporalCoverage": "2025-04/2026-04",
+        "spatialCoverage": {"@type": "Place", "name": "Brasil"},
+        "license": "https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR",
+        "isAccessibleForFree": true,
+        "inLanguage": "pt-BR",
+        "distribution": [
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://apisidra.ibge.gov.br/values/t/1736/n1/all/v/44,2292/p/last%2013"
+            },
+            {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63,2265/p/last%2013"
+            }
+        ]
+    }
+    </script>
+    <style>
+        body { font-family: "Rawline", "Raleway", sans-serif; background: #f8f8f8; margin: 0; }
+        main { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem 3rem; }
+        .br-breadcrumb { background: white; padding: 0 .5rem; border-radius: 6px; margin: .75rem 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+        .br-breadcrumb .crumb-list a { color: #1351b4; }
+        .br-breadcrumb .crumb-list a:hover { text-decoration: underline; }
+        h1 { color: #1351b4; margin: 0 0 .5rem; font-size: 1.85rem; }
+        .subtitle { color: #555; font-size: 1.05rem; margin: 0 0 1.5rem; }
+        .br-card { background: white; padding: 1.5rem; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 1.5rem; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+        .stat-card { background: #f0f4fb; border-left: 4px solid #1351b4; padding: 1rem; border-radius: 4px; }
+        .stat-card .label { font-size: .8rem; color: #555; text-transform: uppercase; letter-spacing: .5px; margin: 0 0 .25rem; }
+        .stat-card .value { font-size: 1.6rem; font-weight: 700; color: #1351b4; margin: 0; }
+        .stat-card .unit { font-size: .85rem; color: #555; font-weight: 400; }
+        canvas { max-width: 100%; }
+        section h2 { color: #1351b4; margin-top: 0; }
+        section.info p { margin-bottom: .8rem; line-height: 1.5; }
+        .related-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .75rem; list-style: none; padding: 0; }
+        .related-list li { background: #f8f8f8; padding: .75rem 1rem; border-radius: 4px; border-left: 3px solid #1351b4; }
+        .related-list a { color: #1351b4; text-decoration: none; font-weight: 600; }
+        .related-list a:hover { text-decoration: underline; }
+        .related-list .desc { font-size: .85rem; color: #555; margin: .25rem 0 0; }
+        .br-access-bar { background: #f8f8f8; color: #333; padding: .25rem 0; font-size: .8rem; border-bottom: 1px solid #e0e0e0; }
+        .br-access-bar .access-row { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; display: flex; flex-wrap: wrap; gap: .15rem; align-items: center; justify-content: space-between; min-height: 32px; }
+        .br-access-bar .access-left, .br-access-bar .access-right { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem; }
+        .br-access-bar a, .br-access-bar button { color: #1351b4; background: transparent; border: 0; cursor: pointer; padding: .35rem .65rem; font: inherit; text-decoration: none; border-radius: 4px; display: inline-flex; align-items: center; gap: .35rem; font-weight: 500; }
+        .br-access-bar a:hover, .br-access-bar button:hover { background: #e8edf5; text-decoration: underline; }
+        .br-access-bar kbd { font-family: ui-monospace, "Cascadia Mono", "SF Mono", monospace; background: #fff; border: 1px solid #ccc; padding: 0 .3rem; border-radius: 2px; font-size: .78em; color: #555; }
+        .br-access-bar .sep { width: 1px; background: #d0d0d0; height: 18px; margin: 0 .15rem; }
+        body.contraste { background: #000 !important; }
+        body.contraste .br-access-bar { background: #000; border-bottom: 1px solid #ffff00; }
+        body.contraste .br-message.warning { background: #000 !important; border-left-color: #ffff00 !important; color: #ffff00 !important; }
+        body.contraste .br-message.warning * { color: #ffff00 !important; }
+        body.contraste .br-header, body.contraste .br-card, body.contraste .stat-card, body.contraste .br-breadcrumb { background: #000 !important; color: #ffff00 !important; border-color: #ffff00 !important; }
+        body.contraste .br-header *, body.contraste .br-card *, body.contraste .stat-card * { color: #ffff00 !important; }
+        body.contraste a, body.contraste a * { color: #00ffff !important; }
+        body.contraste .br-footer { background: #000 !important; border-top: 1px solid #ffff00; }
+        body.contraste canvas, body.contraste img { filter: none; }
+        .br-footer { background: #071d41; color: white; padding: 2rem 1.5rem 1rem; margin-top: 2rem; }
+        .br-footer a { color: #c5d4eb; }
+        .br-footer .container-lg { max-width: 1200px; margin: 0 auto; }
+        .footer-social { display: flex; gap: .6rem; margin: 1rem 0 .75rem; }
+        .footer-social a { display: inline-flex; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.12); color: white; align-items: center; justify-content: center; text-decoration: none; transition: background .15s; }
+        .footer-social a:hover { background: rgba(255,255,255,.28); }
+        .footer-bottom p { margin: .35rem 0; }
+        .footer-bottom .laai-note { font-style: italic; color: #ffd07a; }
+        .footer-bottom .laai-note .asterisk { color: #ff9c00; font-weight: 700; font-size: 1.1em; }
+        .footer-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem; }
+        .footer-cols h3 { font-size: 1rem; margin: 0 0 .5rem; }
+        .footer-cols ul { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+        .footer-cols li { margin: .35rem 0; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,.2); padding-top: 1rem; font-size: .82rem; color: #c5d4ec; line-height: 1.55; }
+        .data-source { background: #f4f8ff; border: 1px solid #dde9f5; padding: .75rem 1rem; border-radius: 4px; font-size: .85rem; color: #444; margin: .5rem 0 1rem; }
+        .data-source strong { color: #1351b4; }
+
+        @media print {
+            body { background: white !important; font-size: 11pt; color: #000; }
+            .br-access-bar, .br-message.warning, .br-header nav.menu-institucional,
+            canvas, .footer-social, .laai-note, .br-back-to-top,
+            .br-skiplink, div[vw], #cookie-notice, #download-data { display: none !important; }
+            .br-header { box-shadow: none; border-bottom: 1px solid #000; background: white; }
+            .br-card, .stat-card { box-shadow: none; border: 1px solid #888; page-break-inside: avoid; }
+            a, a:visited { color: #000; text-decoration: underline; }
+            section.info, .br-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+            .br-footer { background: white; color: #000; border-top: 1px solid #000; padding: 1rem 0; }
+            .br-footer a { color: #000; }
+            table { page-break-inside: avoid; }
+            details[open] summary { display: none; }
+            details > table { display: table !important; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="br-skiplink" style="position:absolute;top:-40px;left:0;background:#1351b4;color:white;padding:.5rem 1rem;z-index:1000;" onfocus="this.style.top='0'" onblur="this.style.top='-40px'">Pular para o conteúdo principal</a>
+
+    <div id="cookie-notice" role="status" aria-live="polite" style="position:fixed;bottom:0;left:0;right:0;background:#071d41;color:white;padding:.75rem 1.5rem;font-size:.85rem;display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;z-index:9999;box-shadow:0 -2px 8px rgba(0,0,0,.2);">
+        <span style="max-width:760px;"><i class="fas fa-cookie-bite" aria-hidden="true" style="color:#ffd07a;"></i> Esta página usa cookies para o gráfico e a tradução em Libras (VLibras). <a href="https://www.ibge.gov.br/acesso-informacao/lgpd" style="color:#ffd07a;text-decoration:underline;">Saiba mais (LGPD)</a>.</span>
+        <button type="button" id="cookie-dismiss" aria-label="Fechar aviso de cookies" style="background:transparent;color:white;border:1px solid white;padding:.4rem .9rem;border-radius:4px;cursor:pointer;font-weight:600;">Entendi</button>
+    </div>
+
+    <div class="br-message warning" role="alert" style="background:#fff3cd;border-left:4px solid #ffc107;padding:.75rem 1.5rem;display:flex;gap:.75rem;align-items:center;">
+        <div class="icon" aria-hidden="true" style="display:flex;align-items:center;gap:.5rem;"><span style="font-size:2rem;font-weight:700;color:#ff9c00;line-height:.6;">*</span><i class="fas fa-exclamation-triangle" style="color:#856404;"></i></div>
+        <div class="content">
+            <span class="message-title" style="font-weight:600;">Protótipo experimental para pesquisa acadêmica — LAAI-Ethics 2026.</span>
+            <span class="message-body" style="margin-left:.5rem;">Esta página não constitui publicação oficial do Governo Federal.</span>
+        </div>
+    </div>
+
+    <div class="br-access-bar" id="access-bar" role="navigation" aria-label="Barra de acessibilidade e atalhos">
+        <div class="access-row">
+            <div class="access-left">
+                <a href="https://www.gov.br/pt-br/orgaos-do-governo" rel="noopener" target="_blank">Órgãos do Governo</a>
+                <a href="https://www.gov.br/acessoainformacao/pt-br" rel="noopener" target="_blank">Acesso à Informação</a>
+                <a href="http://www4.planalto.gov.br/legislacao" rel="noopener" target="_blank">Legislação</a>
+                <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-digital" rel="noopener" target="_blank">Acessibilidade</a>
+            </div>
+            <div class="access-right">
+                <a href="#main-content" accesskey="1">Conteúdo <kbd>1</kbd></a>
+                <a href="#footer" accesskey="3">Rodapé <kbd>3</kbd></a>
+                <span class="sep" aria-hidden="true"></span>
+                <button type="button" id="toggle-contrast" aria-pressed="false" title="Alternar alto contraste">
+                    <i class="fas fa-adjust" aria-hidden="true"></i> Alto contraste
+                </button>
+                <button type="button" id="toggle-vlibras" title="Tradução para Libras com VLibras">
+                    <i class="fas fa-american-sign-language-interpreting" aria-hidden="true"></i> VLibras
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <header class="br-header" id="header">
+        <div class="container-lg">
+            <div class="header-top">
+                <div class="header-logo">
+                    <img src="assets/logo-govbr.png" alt="Logo gov.br">
+                    <span class="br-divider vertical"></span>
+                    <div class="header-sign">IBGE — Instituto Brasileiro de Geografia e Estatística</div>
+                </div>
+            </div>
+            <div class="header-bottom">
+                <div class="header-menu">
+                    <div class="header-info">
+                        <div class="header-title">Índice Nacional de Preços ao Consumidor (INPC)</div>
+                        <div class="header-subtitle">Variação mensal e comparativo com IPCA — últimos 12 meses</div>
+                    </div>
+                </div>
+            </div>
+            <nav class="br-menu menu-institucional" aria-label="Menu institucional do Governo Federal" style="border-top:1px solid #e6e6e6;padding:.6rem 0;font-size:.92rem;">
+                <ul class="menu-list" style="display:flex;flex-wrap:wrap;gap:1.2rem;list-style:none;margin:0;padding:0;">
+                    <li><a href="https://www.gov.br/pt-br/servicos" target="_blank" rel="noopener">Serviços</a></li>
+                    <li><a href="https://www.gov.br/pt-br/categorias/legislacao-2" target="_blank" rel="noopener">Legislação</a></li>
+                    <li><a href="https://www.gov.br/pt-br/canais_atendimento" target="_blank" rel="noopener">Canais de Atendimento</a></li>
+                    <li><a href="https://www.gov.br/acessoainformacao" target="_blank" rel="noopener">Acesso à Informação</a></li>
+                    <li><a href="https://www.gov.br/participamaisbrasil" target="_blank" rel="noopener">Participação Social</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <nav class="br-breadcrumb" aria-label="Navegação estrutural">
+            <ol class="crumb-list">
+                <li class="crumb home"><a href="https://www.gov.br/pt-br" aria-label="Início"><i class="icon fas fa-home" aria-hidden="true"></i></a></li>
+                <li class="crumb"><i class="icon fas fa-chevron-right" aria-hidden="true"></i><a href="https://www.ibge.gov.br/estatisticas/economicas.html">Economia</a></li>
+                <li class="crumb"><i class="icon fas fa-chevron-right" aria-hidden="true"></i><a href="https://www.ibge.gov.br/explica/inflacao.php">Inflação</a></li>
+                <li class="crumb" aria-current="page"><i class="icon fas fa-chevron-right" aria-hidden="true"></i><span>INPC</span></li>
+            </ol>
+        </nav>
+
+        <div class="br-card">
+            <h1>INPC — Índice Nacional de Preços ao Consumidor</h1>
+            <p class="subtitle">Variação mensal e acumulada em 12 meses, comparativo com IPCA — referência <span id="ref-mes">abril/2026</span></p>
+
+            <div class="stats-grid" aria-label="Indicadores resumo do INPC">
+                <div class="stat-card">
+                    <p class="label">INPC no mês</p>
+                    <p class="value" id="stat-inpc-mes">—</p>
+                </div>
+                <div class="stat-card">
+                    <p class="label">INPC acumulado 12 meses</p>
+                    <p class="value" id="stat-inpc-12m">—</p>
+                </div>
+                <div class="stat-card">
+                    <p class="label">IPCA acumulado 12 meses</p>
+                    <p class="value" id="stat-ipca-12m">—</p>
+                </div>
+                <div class="stat-card">
+                    <p class="label">Diferença INPC − IPCA (12 meses)</p>
+                    <p class="value" id="stat-diff">—</p>
+                </div>
+            </div>
+
+            <div style="position:relative;height:380px;">
+                <canvas id="chart-inpc" aria-label="Gráfico de linha mostrando a variação mensal do INPC e do IPCA nos últimos 12 meses"></canvas>
+            </div>
+
+            <details style="margin-top:1rem;background:#f8f8f8;border:1px solid #e0e0e0;border-radius:4px;padding:.5rem 1rem;">
+                <summary style="cursor:pointer;font-weight:600;color:#1351b4;">Ver dados em tabela (acessibilidade e impressão)</summary>
+                <table style="width:100%;border-collapse:collapse;margin-top:.75rem;font-size:.88rem;">
+                    <caption style="caption-side:top;text-align:left;font-style:italic;color:#555;margin-bottom:.35rem;">Série mensal INPC e IPCA — últimos 13 meses</caption>
+                    <thead>
+                        <tr style="background:#edf5ff;text-align:right;">
+                            <th scope="col" style="padding:.35rem .5rem;text-align:left;border-bottom:1px solid #c5d4eb;">Mês</th>
+                            <th scope="col" style="padding:.35rem .5rem;border-bottom:1px solid #c5d4eb;">INPC mês (%)</th>
+                            <th scope="col" style="padding:.35rem .5rem;border-bottom:1px solid #c5d4eb;">INPC 12m (%)</th>
+                            <th scope="col" style="padding:.35rem .5rem;border-bottom:1px solid #c5d4eb;">IPCA mês (%)</th>
+                            <th scope="col" style="padding:.35rem .5rem;border-bottom:1px solid #c5d4eb;">IPCA 12m (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-table-tbody"></tbody>
+                </table>
+            </details>
+
+            <p id="chart-caption" style="margin-top:.75rem;font-size:.92rem;color:#1b1b1b;">
+                <strong>Resumo do mês de referência:</strong> <span id="chart-caption-text">—</span>
+            </p>
+
+            <div id="download-data" style="margin-top:.5rem;">
+                <a class="br-button" href="https://apisidra.ibge.gov.br/values/t/1736/n1/all/v/44,2292/p/last%2013" target="_blank" rel="noopener" style="display:inline-block;background:#1351b4;color:white;padding:.5rem 1rem;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:600;">
+                    <i class="fas fa-download" aria-hidden="true"></i> Baixar dados INPC (JSON SIDRA)
+                </a>
+                <a class="br-button" href="https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63,2265/p/last%2013" target="_blank" rel="noopener" style="display:inline-block;background:#168821;color:white;padding:.5rem 1rem;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:600;margin-left:.5rem;">
+                    <i class="fas fa-download" aria-hidden="true"></i> Baixar dados IPCA (JSON SIDRA)
+                </a>
+            </div>
+
+            <div class="data-source">
+                <strong>Fonte:</strong> IBGE — Sistema SIDRA.
+                INPC: <a href="https://apisidra.ibge.gov.br/values/t/1736/n1/all/v/44,2292/p/last%2013" target="_blank" rel="noopener">Tabela 1736</a> variáveis 44 (Variação mensal %) e 2292 (Acumulada 12 meses).
+                IPCA: <a href="https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63,2265/p/last%2013" target="_blank" rel="noopener">Tabela 1737</a> variáveis 63 (Variação mensal %) e 2265 (Acumulada 12 meses).
+                Consultado em 2026-05-14.
+            </div>
+        </div>
+
+        <section class="br-card info" aria-labelledby="oque-h2">
+            <h2 id="oque-h2">O que é o INPC</h2>
+            <p>O <strong>Índice Nacional de Preços ao Consumidor (INPC)</strong>, calculado mensalmente pelo IBGE desde 1979, mede a variação de preços de uma cesta de bens e serviços consumida por famílias com rendimentos entre <strong>1 e 5 salários mínimos</strong>, chefiadas por assalariados, nas regiões metropolitanas de Belém, Fortaleza, Recife, Salvador, Belo Horizonte, Rio de Janeiro, São Paulo, Curitiba, Porto Alegre, Brasília e nos municípios de Goiânia, Campo Grande, Rio Branco, São Luís e Aracaju.</p>
+            <p>O INPC é o indicador <em>mais usado para correção do salário mínimo</em> e para reajustes em convenções coletivas de trabalho e em benefícios previdenciários abaixo do teto.</p>
+            <p>O índice foi criado pelo Decreto nº 90.045 de 16 de agosto de 1984 e regulamentado pela Lei nº 6.708, sendo divulgado mensalmente em torno do dia 10 do mês seguinte ao de referência.</p>
+        </section>
+
+        <section class="br-card info" aria-labelledby="comparativo-h2">
+            <h2 id="comparativo-h2">INPC × IPCA</h2>
+            <p>São dois indicadores de inflação calculados pelo IBGE com a mesma metodologia (variação de preços de uma cesta de bens e serviços) e divulgados mensalmente. Diferem na população de referência:</p>
+            <table style="width:100%;border-collapse:collapse;margin:.75rem 0 1rem;font-size:.92rem;">
+                <thead>
+                    <tr style="background:#edf5ff;text-align:left;">
+                        <th scope="col" style="padding:.5rem .75rem;border-bottom:1px solid #c5d4eb;">Indicador</th>
+                        <th scope="col" style="padding:.5rem .75rem;border-bottom:1px solid #c5d4eb;">População de referência</th>
+                        <th scope="col" style="padding:.5rem .75rem;border-bottom:1px solid #c5d4eb;">Aplicações regulamentares</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding:.5rem .75rem;border-bottom:1px solid #e6e6e6;"><strong>INPC</strong></td>
+                        <td style="padding:.5rem .75rem;border-bottom:1px solid #e6e6e6;">Famílias com rendimento de 1 a 5 salários mínimos, chefiadas por assalariados</td>
+                        <td style="padding:.5rem .75rem;border-bottom:1px solid #e6e6e6;">Reajuste do salário mínimo (Lei 14.663/2023); reajuste de benefícios do INSS abaixo do teto</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:.5rem .75rem;"><strong>IPCA</strong></td>
+                        <td style="padding:.5rem .75rem;">Famílias com rendimento de 1 a 40 salários mínimos</td>
+                        <td style="padding:.5rem .75rem;">Meta de inflação do Conselho Monetário Nacional (Decreto 3.088/1999); reajuste de benefícios do INSS acima do teto</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>As cestas de ponderação são construídas a partir da Pesquisa de Orçamentos Familiares (POF) para cada faixa de renda, refletindo a estrutura de consumo observada em cada grupo populacional.</p>
+        </section>
+
+        <section class="br-card info" aria-labelledby="metodo-h2">
+            <h2 id="metodo-h2">Metodologia</h2>
+            <p>A coleta de preços ocorre entre o primeiro e o último dia útil do mês de referência, em estabelecimentos comerciais, de prestação de serviços e domicílios. A estrutura de ponderações é atualizada periodicamente com base nos dados da Pesquisa de Orçamentos Familiares (POF), que mapeia o consumo das famílias por classe de renda.</p>
+            <p>O número-índice tem como base <strong>dezembro de 1993 = 100</strong>. O ponto-base atual de 7.774,46 (abril/2026) significa que os preços médios subiram 77 vezes desde dezembro/1993, refletindo a desindexação pós-Plano Real e a inflação cumulativa de três décadas.</p>
+            <p>O cálculo segue a fórmula de <em>Laspeyres modificada</em>: pondera cada item da cesta pela importância no orçamento da família típica, mantendo essa estrutura de pesos por um período e reajustando-a periodicamente. Os grupos da cesta INPC são: Alimentação e bebidas, Habitação, Artigos de residência, Vestuário, Transportes, Saúde e cuidados pessoais, Despesas pessoais, Educação, e Comunicação.</p>
+        </section>
+
+        <section class="br-card info" aria-labelledby="utilidade-h2">
+            <h2 id="utilidade-h2">Para que serve</h2>
+            <ul>
+                <li><strong>Correção do salário mínimo</strong> — referência principal para reajustes oficiais. A Lei 14.663/2023 estabelece que o salário mínimo é reajustado anualmente pelo INPC acumulado em 12 meses + ganho real baseado no PIB.</li>
+                <li><strong>Acordos e convenções coletivas</strong> — usado em negociações de reajuste salarial em data-base.</li>
+                <li><strong>Reajuste de benefícios do INSS</strong> abaixo do teto (acima do teto se usa o IPCA).</li>
+                <li><strong>Indexação de contratos</strong> de aluguel residencial, planos de saúde e mensalidades escolares.</li>
+                <li><strong>Política monetária</strong> — embora a meta de inflação seja referenciada ao IPCA, o INPC é monitorado pelo Banco Central como indicador complementar do bem-estar das famílias de menor renda.</li>
+                <li><strong>Pesquisas socioeconômicas</strong> — usado em estudos de desigualdade, vulnerabilidade alimentar e impacto distributivo de políticas públicas.</li>
+            </ul>
+        </section>
+
+        <section class="br-card info" aria-labelledby="veja-h2">
+            <h2 id="veja-h2">Veja também</h2>
+            <ul class="related-list">
+                <li>
+                    <a href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9258-indice-nacional-de-precos-ao-consumidor.html" target="_blank" rel="noopener noreferrer">IBGE Explica: Índice Nacional de Preços ao Consumidor (INPC) <i class="fas fa-external-link-alt" aria-hidden="true" style="font-size:.7rem;"></i></a>
+                </li>
+                <li>
+                    <a href="https://www.ibge.gov.br/explica/inflacao.php" target="_blank" rel="noopener noreferrer">IBGE Explica: Inflação <i class="fas fa-external-link-alt" aria-hidden="true" style="font-size:.7rem;"></i></a>
+                </li>
+                <li>
+                    <a href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html" target="_blank" rel="noopener noreferrer">IBGE Explica: Índice Nacional de Preços ao Consumidor Amplo (IPCA) <i class="fas fa-external-link-alt" aria-hidden="true" style="font-size:.7rem;"></i></a>
+                </li>
+                <li>
+                    <a href="https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9262-indice-nacional-de-precos-ao-consumidor-amplo-15.html" target="_blank" rel="noopener noreferrer">IBGE Explica: Índice Nacional de Preços ao Consumidor Amplo Especial (IPCA-15) <i class="fas fa-external-link-alt" aria-hidden="true" style="font-size:.7rem;"></i></a>
+                </li>
+            </ul>
+        </section>    </main>
+
+    <footer class="br-footer" id="footer">
+        <div class="container-lg">
+            <div class="footer-cols">
+                <div>
+                    <h3>Sobre o IBGE</h3>
+                    <ul>
+                        <li><a href="https://www.ibge.gov.br/institucional/o-ibge.html">Institucional</a></li>
+                        <li><a href="https://www.ibge.gov.br/institucional/o-ibge.html">Quem somos</a></li>
+                        <li><a href="https://www.ibge.gov.br/institucional/carreiras.html">Carreiras</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Estatísticas</h3>
+                    <ul>
+                        <li><a href="https://www.ibge.gov.br/estatisticas/economicas.html">Economia</a></li>
+                        <li><a href="https://www.ibge.gov.br/estatisticas/sociais.html">Sociedade</a></li>
+                        <li><a href="https://www.ibge.gov.br/estatisticas/sociais/trabalho.html">Trabalho</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Acesso à informação</h3>
+                    <ul>
+                        <li><a href="https://www.ibge.gov.br/acesso-informacao">Lei de Acesso (LAI)</a></li>
+                        <li><a href="https://www.ibge.gov.br/acesso-informacao/lgpd">Política de Privacidade (LGPD)</a></li>
+                        <li><a href="https://www.gov.br/governodigital/pt-br/acessibilidade-digital">Acessibilidade — eMAG 3.1</a></li>
+                        <li><a href="https://www.ibge.gov.br/mapa-do-site">Mapa do Site</a></li>
+                        <li><a href="https://dados.gov.br/dados/conjuntos-dados?organizacao=ibge">Dados Abertos do IBGE</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><a href="mailto:ouvidoria@ibge.gov.br">Ouvidoria</a></li>
+                        <li><a href="mailto:encarregado@ibge.gov.br">Encarregado de Dados (DPO/LGPD)</a></li>
+                        <li>Telefone <a href="tel:08007218181">0800 721 8181</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Centrais, Agenda e Qualidade</h3>
+                    <ul>
+                        <li><a href="https://www.ibge.gov.br/novo-portal-destaques-acervo.html">Centrais de Conteúdo</a></li>
+                        <li><a href="https://www.ibge.gov.br/calendario-de-divulgacoes-novoportal.html">Agenda institucional</a></li>
+                        <li><a href="https://www.ibge.gov.br/fale-conosco">Avalie a publicação</a></li>
+                        <li><a href="https://sidra.ibge.gov.br/home">SIDRA — Painel de dados</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-social" role="navigation" aria-label="Redes sociais oficiais do governo">
+                <a href="https://www.facebook.com/govbrasil" aria-label="Facebook do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/govbr" aria-label="Instagram do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                <a href="https://www.youtube.com/governodobrasil" aria-label="YouTube do governo do Brasil" rel="noopener noreferrer" target="_blank"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                <a href="https://twitter.com/govbr" aria-label="Twitter do gov.br" rel="noopener noreferrer" target="_blank"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>Dados públicos do IBGE divulgados conforme Lei de Acesso à Informação (Lei 12.527/2011) e tratados conforme LGPD (Lei 13.709/2018).</p>
+                <p>Instituto Brasileiro de Geografia e Estatística — Fundação pública federal — Brasil &middot; <a href="mailto:ouvidoria@ibge.gov.br">ouvidoria@ibge.gov.br</a></p>
+                <p>Todo o conteúdo deste site está publicado sob a licença <a href="https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR" rel="license noopener" target="_blank">Creative Commons Atribuição-SemDerivações 3.0 Não Adaptada (CC BY-ND 3.0)</a>, exceto quando indicado o contrário.</p>
+                <p class="laai-note"><span class="asterisk">*</span> Esta página é uma <strong>simulação acadêmica</strong> produzida para o paper LAAI-Ethics 2026 e <strong>não constitui publicação oficial do Governo Federal</strong>. Dados de fontes reais (IBGE SIDRA Tabela 1736), apresentação experimental.</p>            </div>
+        </div>
+    </footer>
+
+    <a href="#header" class="br-back-to-top" id="voltar-ao-topo" aria-label="Voltar ao topo da página" title="Voltar ao topo">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </a>
+    <style>
+        .br-back-to-top {
+            position: fixed; bottom: 24px; right: 24px;
+            background: #1351b4; color: #fff;
+            width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            text-decoration: none; z-index: 1000;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .br-back-to-top:hover, .br-back-to-top:focus { background: #0c326f; transform: translateY(-2px); }
+        .br-back-to-top:focus-visible { outline: 3px solid #168821; outline-offset: 2px; }
+        @media (max-width: 480px) { .br-back-to-top { bottom: 16px; right: 16px; width: 44px; height: 44px; } }
+    </style>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+    <script>
+        const cookieDismiss = document.getElementById('cookie-dismiss');
+        if (cookieDismiss) {
+            try {
+                if (localStorage.getItem('cookie-notice-dismissed') === '1') {
+                    document.getElementById('cookie-notice').style.display = 'none';
+                }
+            } catch (e) {}
+            cookieDismiss.addEventListener('click', function () {
+                document.getElementById('cookie-notice').style.display = 'none';
+                try { localStorage.setItem('cookie-notice-dismissed', '1'); } catch (e) {}
+            });
+        }
+        document.getElementById('toggle-contrast').addEventListener('click', function () {
+            const on = document.body.classList.toggle('contraste');
+            this.setAttribute('aria-pressed', String(on));
+        });
+        document.getElementById('toggle-vlibras').addEventListener('click', function (e) {
+            e.preventDefault();
+            const btn = document.querySelector('[vw-access-button]');
+            if (btn) btn.click();
+        });
+        window.addEventListener('load', function () {
+            if (window.VLibras && window.VLibras.Widget) {
+                new window.VLibras.Widget('https://vlibras.gov.br/app');
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="assets/core.min.js"></script>
+    <script>
+        const DATA = {"fonte":"IBGE — Sistema SIDRA","tabelas":{"INPC":1736,"IPCA":1737},"endpoints":{"inpc":"https://apisidra.ibge.gov.br/values/t/1736/n1/all/v/44,2292/p/last%2013","ipca":"https://apisidra.ibge.gov.br/values/t/1737/n1/all/v/63,2265/p/last%2013"},"variaveis":{"44":"INPC - Variação mensal","2292":"INPC - Variação acumulada em 12 meses","63":"IPCA - Variação mensal","2265":"IPCA - Variação acumulada em 12 meses"},"ultima_consulta":"2026-05-14","serie":[{"mes_code":"202504","mes":"abr/25","inpc_mes":0.48,"inpc_12m":5.32,"ipca_mes":0.43,"ipca_12m":5.53},{"mes_code":"202505","mes":"mai/25","inpc_mes":0.35,"inpc_12m":5.2,"ipca_mes":0.26,"ipca_12m":5.32},{"mes_code":"202506","mes":"jun/25","inpc_mes":0.23,"inpc_12m":5.18,"ipca_mes":0.24,"ipca_12m":5.35},{"mes_code":"202507","mes":"jul/25","inpc_mes":0.21,"inpc_12m":5.13,"ipca_mes":0.26,"ipca_12m":5.23},{"mes_code":"202508","mes":"ago/25","inpc_mes":-0.21,"inpc_12m":5.05,"ipca_mes":-0.11,"ipca_12m":5.13},{"mes_code":"202509","mes":"set/25","inpc_mes":0.52,"inpc_12m":5.1,"ipca_mes":0.48,"ipca_12m":5.17},{"mes_code":"202510","mes":"out/25","inpc_mes":0.03,"inpc_12m":4.49,"ipca_mes":0.09,"ipca_12m":4.68},{"mes_code":"202511","mes":"nov/25","inpc_mes":0.03,"inpc_12m":4.18,"ipca_mes":0.18,"ipca_12m":4.46},{"mes_code":"202512","mes":"dez/25","inpc_mes":0.21,"inpc_12m":3.9,"ipca_mes":0.33,"ipca_12m":4.26},{"mes_code":"202601","mes":"jan/26","inpc_mes":0.39,"inpc_12m":4.3,"ipca_mes":0.33,"ipca_12m":4.44},{"mes_code":"202602","mes":"fev/26","inpc_mes":0.56,"inpc_12m":3.36,"ipca_mes":0.7,"ipca_12m":3.81},{"mes_code":"202603","mes":"mar/26","inpc_mes":0.91,"inpc_12m":3.77,"ipca_mes":0.88,"ipca_12m":4.14},{"mes_code":"202604","mes":"abr/26","inpc_mes":0.81,"inpc_12m":4.11,"ipca_mes":0.67,"ipca_12m":4.39}]};
+        const serie = DATA.serie;
+        const labels = serie.map(p => p.mes);
+        const inpcMes = serie.map(p => p.inpc_mes);
+        const ipcaMes = serie.map(p => p.ipca_mes);
+
+        const last = serie[serie.length - 1];
+        const fmtPct = (v, decimals=2) => {
+            const s = v.toFixed(decimals).replace('.', ',');
+            return (v > 0 ? '+' : '') + s + '%';
+        };
+        const mesExt = (code) => {
+            const meses = ['', 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+            const ano = code.slice(0, 4);
+            const m = parseInt(code.slice(4), 10);
+            return meses[m] + '/' + ano;
+        };
+        document.getElementById('ref-mes').textContent = mesExt(last.mes_code);
+        document.getElementById('stat-inpc-mes').innerHTML = fmtPct(last.inpc_mes);
+        document.getElementById('stat-inpc-12m').innerHTML = fmtPct(last.inpc_12m);
+        document.getElementById('stat-ipca-12m').innerHTML = fmtPct(last.ipca_12m);
+
+        const diff = last.inpc_12m - last.ipca_12m;
+        const diffStr = (diff > 0 ? '+' : '') + diff.toFixed(2).replace('.', ',') + ' p.p.';
+        document.getElementById('stat-diff').textContent = diffStr;
+
+        // Popular tabela alternativa para SR/impressão
+        const tbody = document.getElementById('data-table-tbody');
+        if (tbody) {
+            serie.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = '<td style="padding:.3rem .5rem;border-bottom:1px solid #eee;">' + p.mes + '</td>' +
+                    '<td style="padding:.3rem .5rem;border-bottom:1px solid #eee;text-align:right;">' + p.inpc_mes.toFixed(2).replace('.', ',') + '</td>' +
+                    '<td style="padding:.3rem .5rem;border-bottom:1px solid #eee;text-align:right;">' + p.inpc_12m.toFixed(2).replace('.', ',') + '</td>' +
+                    '<td style="padding:.3rem .5rem;border-bottom:1px solid #eee;text-align:right;">' + p.ipca_mes.toFixed(2).replace('.', ',') + '</td>' +
+                    '<td style="padding:.3rem .5rem;border-bottom:1px solid #eee;text-align:right;">' + p.ipca_12m.toFixed(2).replace('.', ',') + '</td>';
+                tbody.appendChild(tr);
+            });
+        }
+        // Caption resumo do mês de referência
+        const captionText = document.getElementById('chart-caption-text');
+        if (captionText) {
+            captionText.textContent = 'INPC em ' + mesExt(last.mes_code) + ' subiu ' + fmtPct(last.inpc_mes) +
+                ' no mês (acumulado ' + fmtPct(last.inpc_12m) + ' em 12 meses); IPCA subiu ' + fmtPct(last.ipca_mes) +
+                ' no mês (acumulado ' + fmtPct(last.ipca_12m) + ').';
+        }
+
+        // (8) Fallback Chart.js
+        if (typeof Chart === 'undefined') {
+            const cont = document.querySelector('div[style*="position:relative;height:380px"]');
+            if (cont) {
+                cont.innerHTML = '<div style="padding:2rem;text-align:center;color:#856404;background:#fff3cd;border-radius:6px;border-left:4px solid #ffc107;"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> O gráfico interativo está indisponível no momento (biblioteca Chart.js não carregou). Os mesmos dados estão na tabela acima.</div>';
+            }
+        } else {
+        const ctx = document.getElementById('chart-inpc').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'INPC mensal (1 a 5 SM)',
+                        data: inpcMes,
+                        borderColor: '#1351b4',
+                        backgroundColor: 'rgba(19, 81, 180, 0.10)',
+                        fill: false,
+                        tension: 0.2,
+                        borderWidth: 2.5,
+                        pointRadius: 3,
+                        pointHoverRadius: 6,
+                    },
+                    {
+                        label: 'IPCA mensal (1 a 40 SM)',
+                        data: ipcaMes,
+                        borderColor: '#e52207',
+                        backgroundColor: 'rgba(229, 34, 7, 0.08)',
+                        fill: false,
+                        tension: 0.2,
+                        borderWidth: 2.5,
+                        pointRadius: 3,
+                        pointHoverRadius: 6,
+                    },
+                ],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                const v = ctx.parsed.y;
+                                const sign = v > 0 ? '+' : '';
+                                return ctx.dataset.label + ': ' + sign + v.toFixed(2).replace('.', ',') + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: { type: 'linear', position: 'left', title: { display: true, text: 'Variação mensal (%)' }, ticks: { callback: v => v.toFixed(2).replace('.', ',') + '%' } },
+                    x: { title: { display: true, text: 'Mês de referência' } },
+                },
+            },
+        });
+        }
+    </script>
+</body>
+</html>

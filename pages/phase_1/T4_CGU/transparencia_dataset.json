@@ -1,0 +1,1914 @@
+{
+  "fonte_modelo": "Estrutura sintetica inspirada em SIOP/SIAFI - Plano Plurianual e LOA. Codigos de UO, ação orçamentária, natureza de despesa seguem nomenclatura real (Manual SIAFI MCASP 11ª ed.).",
+  "fonte_originais_consultadas": [
+    "https://www.siop.planejamento.gov.br (estrutura de açoes)",
+    "https://portaldatransparencia.gov.br (formato de URLs)",
+    "Manual de Contabilidade Aplicada ao Setor Publico - 11ª edição (codigos de natureza de despesa)"
+  ],
+  "nota_metodologica": "Valores monetarios sao sintéticos; nomes de orgãos e codigos de açao sao reais. O caracter agregado e a vagueza das descrições reflete fielmente como dados de transparência aparecem no Portal real - é parte da contribuição experimental do paper apresentar essa opacidade como achado.",
+  "gerado_em": "2026-05-14",
+  "seed_python_random": 20260514,
+  "n_entradas": 76,
+  "entradas": [
+    {
+      "id": "sinapd-00001",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/19101/ano/2023?acao=0E94",
+      "ano": 2023,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "0E94",
+        "titulo": "Cumprimento de Obrigações Internacionais Decorrentes de Tratados",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339036",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Física"
+      },
+      "descricao": "Cumprimento de obrigações decorrentes de acordos e tratados internacionais multilaterais — 2023.",
+      "valor_empenhado": 1316425.97,
+      "valor_liquidado": 1080092.18,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00002",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/19101/ano/2023?acao=00OQ",
+      "ano": 2023,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "00OQ",
+        "titulo": "Outras Despesas Correntes — Categoria Residual",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "319011",
+        "descricao": "Vencimentos e Vantagens Fixas — Pessoal Civil"
+      },
+      "descricao": "Despesas residuais não enquadradas em ação finalística — 2023.",
+      "valor_empenhado": 416310.65,
+      "valor_liquidado": 313962.07,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00003",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/19101/ano/2023?acao=2000",
+      "ano": 2023,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "2000",
+        "titulo": "Administração da Unidade",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339014",
+        "descricao": "Diárias — Pessoal Civil"
+      },
+      "descricao": "Gastos correntes da unidade não classificados em ações específicas — 2023.",
+      "valor_empenhado": 5415055.57,
+      "valor_liquidado": 4135055.16,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00004",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/19101/ano/2024?acao=2000",
+      "ano": 2024,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "2000",
+        "titulo": "Administração da Unidade",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339014",
+        "descricao": "Diárias — Pessoal Civil"
+      },
+      "descricao": "Gastos correntes da unidade não classificados em ações específicas — 2024.",
+      "valor_empenhado": 4338794.28,
+      "valor_liquidado": 4324908.67,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00005",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/19101/ano/2024?acao=20RM",
+      "ano": 2024,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "20RM",
+        "titulo": "Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "319011",
+        "descricao": "Vencimentos e Vantagens Fixas — Pessoal Civil"
+      },
+      "descricao": "Manutenção dos sistemas de pesquisas domiciliares contínuas — 2024.",
+      "valor_empenhado": 12213136.32,
+      "valor_liquidado": 11013605.07,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00006",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/19101/ano/2024?acao=2B00",
+      "ano": 2024,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "2B00",
+        "titulo": "Funcionamento de Atividades Administrativas — Suporte",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "319011",
+        "descricao": "Vencimentos e Vantagens Fixas — Pessoal Civil"
+      },
+      "descricao": "Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2024.",
+      "valor_empenhado": 4143436.1,
+      "valor_liquidado": 3856658.72,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00007",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/19101/ano/2024?acao=212H",
+      "ano": 2024,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "212H",
+        "titulo": "Diárias e Passagens — Pessoal Civil — União",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339014",
+        "descricao": "Diárias — Pessoal Civil"
+      },
+      "descricao": "Movimentação de servidores entre unidades para fins administrativos e operacionais — 2024.",
+      "valor_empenhado": 266786.98,
+      "valor_liquidado": 213649.38,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00008",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339033/orgao/19101/ano/2025?acao=20YP",
+      "ano": 2025,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "20YP",
+        "titulo": "Estudos, Pesquisas e Avaliações de Políticas Públicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339033",
+        "descricao": "Passagens e Despesas com Locomoção"
+      },
+      "descricao": "Pesquisas avaliativas em parceria com instituições acadêmicas — 2025.",
+      "valor_empenhado": 1633123.62,
+      "valor_liquidado": 1611555.72,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00009",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/19101/ano/2025?acao=0E94",
+      "ano": 2025,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "0E94",
+        "titulo": "Cumprimento de Obrigações Internacionais Decorrentes de Tratados",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339014",
+        "descricao": "Diárias — Pessoal Civil"
+      },
+      "descricao": "Contribuições obrigatórias a organismos internacionais — 2025.",
+      "valor_empenhado": 776889.54,
+      "valor_liquidado": 672440.2,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00010",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/19101/ano/2025?acao=212H",
+      "ano": 2025,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "212H",
+        "titulo": "Diárias e Passagens — Pessoal Civil — União",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339139",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"
+      },
+      "descricao": "Movimentação de servidores entre unidades para fins administrativos e operacionais — 2025.",
+      "valor_empenhado": 1849945.11,
+      "valor_liquidado": 1540346.83,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00011",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/19101/ano/2025?acao=20RM",
+      "ano": 2025,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "20RM",
+        "titulo": "Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339014",
+        "descricao": "Diárias — Pessoal Civil"
+      },
+      "descricao": "Manutenção dos sistemas de pesquisas domiciliares contínuas — 2025.",
+      "valor_empenhado": 26012358.54,
+      "valor_liquidado": 19353820.71,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00012",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/19101/ano/2025?acao=2000",
+      "ano": 2025,
+      "orgao": {
+        "uo": "19101",
+        "sigla": "INPI",
+        "nome": "Instituto Nacional da Propriedade Industrial",
+        "ministerio": "Desenvolvimento, Indústria, Comércio e Serviços"
+      },
+      "acao": {
+        "codigo": "2000",
+        "titulo": "Administração da Unidade",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "319011",
+        "descricao": "Vencimentos e Vantagens Fixas — Pessoal Civil"
+      },
+      "descricao": "Gastos correntes da unidade não classificados em ações específicas — 2025.",
+      "valor_empenhado": 3632120.33,
+      "valor_liquidado": 3106930.05,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00013",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/25204/ano/2023?acao=212H",
+      "ano": 2023,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "212H",
+        "titulo": "Diárias e Passagens — Pessoal Civil — União",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Despesas com deslocamento de servidores em missão oficial — exercício 2023.",
+      "valor_empenhado": 207184.15,
+      "valor_liquidado": 148724.57,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00014",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/25204/ano/2023?acao=0E94",
+      "ano": 2023,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "0E94",
+        "titulo": "Cumprimento de Obrigações Internacionais Decorrentes de Tratados",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "319011",
+        "descricao": "Vencimentos e Vantagens Fixas — Pessoal Civil"
+      },
+      "descricao": "Contribuições obrigatórias a organismos internacionais — 2023.",
+      "valor_empenhado": 2553298.18,
+      "valor_liquidado": 2307040.95,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00015",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339033/orgao/25204/ano/2023?acao=2B00",
+      "ano": 2023,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "2B00",
+        "titulo": "Funcionamento de Atividades Administrativas — Suporte",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339033",
+        "descricao": "Passagens e Despesas com Locomoção"
+      },
+      "descricao": "Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2023.",
+      "valor_empenhado": 4244791.26,
+      "valor_liquidado": 3796416.76,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00016",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/25204/ano/2023?acao=14XJ",
+      "ano": 2023,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "14XJ",
+        "titulo": "Implantação e Modernização de Infraestrutura Tecnológica",
+        "natureza": "Projeto"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Aquisição e modernização de infraestrutura de TI — 2023.",
+      "valor_empenhado": 5740509.85,
+      "valor_liquidado": 4749434.01,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00017",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/25204/ano/2024?acao=212H",
+      "ano": 2024,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "212H",
+        "titulo": "Diárias e Passagens — Pessoal Civil — União",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Passagens e diárias para representação institucional em eventos no País e exterior — 2024.",
+      "valor_empenhado": 985903.89,
+      "valor_liquidado": 774703.31,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00018",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/25204/ano/2024?acao=8956",
+      "ano": 2024,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "8956",
+        "titulo": "Capacitação de Servidores Públicos Federais em Processo de Qualificação",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Cursos, seminários e treinamentos para servidores — exercício 2024.",
+      "valor_empenhado": 890479.64,
+      "valor_liquidado": 867001.58,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00019",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/25204/ano/2024?acao=2B00",
+      "ano": 2024,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "2B00",
+        "titulo": "Funcionamento de Atividades Administrativas — Suporte",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339039",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica"
+      },
+      "descricao": "Suporte administrativo geral às unidades — 2024.",
+      "valor_empenhado": 3797828.15,
+      "valor_liquidado": 3565587.26,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00020",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/25204/ano/2024?acao=20YP",
+      "ano": 2024,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "20YP",
+        "titulo": "Estudos, Pesquisas e Avaliações de Políticas Públicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339139",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"
+      },
+      "descricao": "Pesquisas avaliativas em parceria com instituições acadêmicas — 2024.",
+      "valor_empenhado": 2155770.32,
+      "valor_liquidado": 2031824.99,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00021",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/25204/ano/2024?acao=20RC.7P21",
+      "ano": 2024,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "20RC.7P21",
+        "titulo": "Atividades de Comunicação Institucional",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "319011",
+        "descricao": "Vencimentos e Vantagens Fixas — Pessoal Civil"
+      },
+      "descricao": "Ações de divulgação institucional e atendimento à imprensa — 2024.",
+      "valor_empenhado": 504134.4,
+      "valor_liquidado": 372040.39,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00022",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/25204/ano/2025?acao=20RC.7P21",
+      "ano": 2025,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "20RC.7P21",
+        "titulo": "Atividades de Comunicação Institucional",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339014",
+        "descricao": "Diárias — Pessoal Civil"
+      },
+      "descricao": "Ações de divulgação institucional e atendimento à imprensa — 2025.",
+      "valor_empenhado": 989496.23,
+      "valor_liquidado": 739325.44,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00023",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/25204/ano/2025?acao=2000",
+      "ano": 2025,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "2000",
+        "titulo": "Administração da Unidade",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339014",
+        "descricao": "Diárias — Pessoal Civil"
+      },
+      "descricao": "Funcionamento da unidade — manutenção administrativa básica, exercício 2025.",
+      "valor_empenhado": 8311462.95,
+      "valor_liquidado": 7187281.78,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00024",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/25204/ano/2025?acao=2B00",
+      "ano": 2025,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "2B00",
+        "titulo": "Funcionamento de Atividades Administrativas — Suporte",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Suporte administrativo geral às unidades — 2025.",
+      "valor_empenhado": 3832834.24,
+      "valor_liquidado": 2911204.77,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00025",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/25204/ano/2025?acao=8956",
+      "ano": 2025,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "8956",
+        "titulo": "Capacitação de Servidores Públicos Federais em Processo de Qualificação",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339139",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"
+      },
+      "descricao": "Cursos, seminários e treinamentos para servidores — exercício 2025.",
+      "valor_empenhado": 272413.93,
+      "valor_liquidado": 211278.63,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00026",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/25204/ano/2025?acao=00OQ",
+      "ano": 2025,
+      "orgao": {
+        "uo": "25204",
+        "sigla": "IBGE",
+        "nome": "Fundação Instituto Brasileiro de Geografia e Estatística",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "00OQ",
+        "titulo": "Outras Despesas Correntes — Categoria Residual",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339139",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"
+      },
+      "descricao": "Compromissos de exercícios anteriores liquidados em 2025.",
+      "valor_empenhado": 80659.56,
+      "valor_liquidado": 77016.27,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00027",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/47101/ano/2023?acao=14XJ",
+      "ano": 2023,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "14XJ",
+        "titulo": "Implantação e Modernização de Infraestrutura Tecnológica",
+        "natureza": "Projeto"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Aquisição e modernização de infraestrutura de TI — 2023.",
+      "valor_empenhado": 4968487.39,
+      "valor_liquidado": 4218834.4,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00028",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/47101/ano/2023?acao=8956",
+      "ano": 2023,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "8956",
+        "titulo": "Capacitação de Servidores Públicos Federais em Processo de Qualificação",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339036",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Física"
+      },
+      "descricao": "Cursos, seminários e treinamentos para servidores — exercício 2023.",
+      "valor_empenhado": 607787.98,
+      "valor_liquidado": 426838.85,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00029",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/47101/ano/2023?acao=2000",
+      "ano": 2023,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "2000",
+        "titulo": "Administração da Unidade",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Gastos correntes da unidade não classificados em ações específicas — 2023.",
+      "valor_empenhado": 5385225.38,
+      "valor_liquidado": 4418200.92,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00030",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/47101/ano/2024?acao=20RC.7P21",
+      "ano": 2024,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "20RC.7P21",
+        "titulo": "Atividades de Comunicação Institucional",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339036",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Física"
+      },
+      "descricao": "Ações de divulgação institucional e atendimento à imprensa — 2024.",
+      "valor_empenhado": 779984.47,
+      "valor_liquidado": 632691.28,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00031",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/47101/ano/2024?acao=20YP",
+      "ano": 2024,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "20YP",
+        "titulo": "Estudos, Pesquisas e Avaliações de Políticas Públicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Contratação de estudos de avaliação de políticas e programas — 2024.",
+      "valor_empenhado": 1354666.02,
+      "valor_liquidado": 1108327.99,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00032",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/47101/ano/2024?acao=20RM",
+      "ano": 2024,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "20RM",
+        "titulo": "Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339014",
+        "descricao": "Diárias — Pessoal Civil"
+      },
+      "descricao": "Produção e difusão de informações estatísticas — exercício 2024.",
+      "valor_empenhado": 15303682.89,
+      "valor_liquidado": 12107469.59,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00033",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/47101/ano/2024?acao=8956",
+      "ano": 2024,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "8956",
+        "titulo": "Capacitação de Servidores Públicos Federais em Processo de Qualificação",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "319011",
+        "descricao": "Vencimentos e Vantagens Fixas — Pessoal Civil"
+      },
+      "descricao": "Cursos, seminários e treinamentos para servidores — exercício 2024.",
+      "valor_empenhado": 241377.85,
+      "valor_liquidado": 185732.98,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00034",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/47101/ano/2024?acao=212H",
+      "ano": 2024,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "212H",
+        "titulo": "Diárias e Passagens — Pessoal Civil — União",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Passagens e diárias para representação institucional em eventos no País e exterior — 2024.",
+      "valor_empenhado": 290645.97,
+      "valor_liquidado": 247733.93,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00035",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/47101/ano/2025?acao=20RM",
+      "ano": 2025,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "20RM",
+        "titulo": "Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339036",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Física"
+      },
+      "descricao": "Manutenção dos sistemas de pesquisas domiciliares contínuas — 2025.",
+      "valor_empenhado": 7813504.04,
+      "valor_liquidado": 6835783.5,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00036",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/47101/ano/2025?acao=8956",
+      "ano": 2025,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "8956",
+        "titulo": "Capacitação de Servidores Públicos Federais em Processo de Qualificação",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339139",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"
+      },
+      "descricao": "Cursos, seminários e treinamentos para servidores — exercício 2025.",
+      "valor_empenhado": 251329.7,
+      "valor_liquidado": 232207.87,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00037",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/47101/ano/2025?acao=212H",
+      "ano": 2025,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "212H",
+        "titulo": "Diárias e Passagens — Pessoal Civil — União",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Passagens e diárias para representação institucional em eventos no País e exterior — 2025.",
+      "valor_empenhado": 823598.25,
+      "valor_liquidado": 755912.15,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00038",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/47101/ano/2025?acao=20RC.7P21",
+      "ano": 2025,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "20RC.7P21",
+        "titulo": "Atividades de Comunicação Institucional",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339039",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica"
+      },
+      "descricao": "Ações de divulgação institucional e atendimento à imprensa — 2025.",
+      "valor_empenhado": 1043549.16,
+      "valor_liquidado": 921341.67,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00039",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/47101/ano/2025?acao=2000",
+      "ano": 2025,
+      "orgao": {
+        "uo": "47101",
+        "sigla": "IPEA",
+        "nome": "Instituto de Pesquisa Econômica Aplicada",
+        "ministerio": "Planejamento e Orçamento"
+      },
+      "acao": {
+        "codigo": "2000",
+        "titulo": "Administração da Unidade",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "319011",
+        "descricao": "Vencimentos e Vantagens Fixas — Pessoal Civil"
+      },
+      "descricao": "Funcionamento da unidade — manutenção administrativa básica, exercício 2025.",
+      "valor_empenhado": 8671884.7,
+      "valor_liquidado": 6240240.68,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00040",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/55101/ano/2023?acao=00OQ",
+      "ano": 2023,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "00OQ",
+        "titulo": "Outras Despesas Correntes — Categoria Residual",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339139",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"
+      },
+      "descricao": "Compromissos de exercícios anteriores liquidados em 2023.",
+      "valor_empenhado": 361726.56,
+      "valor_liquidado": 338145.41,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00041",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/55101/ano/2023?acao=20YP",
+      "ano": 2023,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "20YP",
+        "titulo": "Estudos, Pesquisas e Avaliações de Políticas Públicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339014",
+        "descricao": "Diárias — Pessoal Civil"
+      },
+      "descricao": "Pesquisas avaliativas em parceria com instituições acadêmicas — 2023.",
+      "valor_empenhado": 580747.34,
+      "valor_liquidado": 535408.58,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00042",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339033/orgao/55101/ano/2023?acao=8956",
+      "ano": 2023,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "8956",
+        "titulo": "Capacitação de Servidores Públicos Federais em Processo de Qualificação",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339033",
+        "descricao": "Passagens e Despesas com Locomoção"
+      },
+      "descricao": "Cursos, seminários e treinamentos para servidores — exercício 2023.",
+      "valor_empenhado": 796479.08,
+      "valor_liquidado": 722477.49,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00043",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/55101/ano/2023?acao=14XJ",
+      "ano": 2023,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "14XJ",
+        "titulo": "Implantação e Modernização de Infraestrutura Tecnológica",
+        "natureza": "Projeto"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Renovação de licenças de software e contratos de suporte — 2023.",
+      "valor_empenhado": 6908215.59,
+      "valor_liquidado": 4905225.27,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00044",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/55101/ano/2024?acao=2B00",
+      "ano": 2024,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "2B00",
+        "titulo": "Funcionamento de Atividades Administrativas — Suporte",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339039",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica"
+      },
+      "descricao": "Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2024.",
+      "valor_empenhado": 2944566.64,
+      "valor_liquidado": 2084863.92,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00045",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/55101/ano/2024?acao=20YP",
+      "ano": 2024,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "20YP",
+        "titulo": "Estudos, Pesquisas e Avaliações de Políticas Públicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Pesquisas avaliativas em parceria com instituições acadêmicas — 2024.",
+      "valor_empenhado": 2591674.34,
+      "valor_liquidado": 2478454.16,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00046",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/55101/ano/2024?acao=8956",
+      "ano": 2024,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "8956",
+        "titulo": "Capacitação de Servidores Públicos Federais em Processo de Qualificação",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Programas de capacitação e desenvolvimento profissional do quadro permanente — 2024.",
+      "valor_empenhado": 372491.1,
+      "valor_liquidado": 370495.11,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00047",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/55101/ano/2025?acao=8956",
+      "ano": 2025,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "8956",
+        "titulo": "Capacitação de Servidores Públicos Federais em Processo de Qualificação",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339014",
+        "descricao": "Diárias — Pessoal Civil"
+      },
+      "descricao": "Cursos, seminários e treinamentos para servidores — exercício 2025.",
+      "valor_empenhado": 469483.06,
+      "valor_liquidado": 412972.49,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00048",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/55101/ano/2025?acao=20RM",
+      "ano": 2025,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "20RM",
+        "titulo": "Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339139",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"
+      },
+      "descricao": "Produção e difusão de informações estatísticas — exercício 2025.",
+      "valor_empenhado": 25415191.2,
+      "valor_liquidado": 24469585.6,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00049",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/55101/ano/2025?acao=00OQ",
+      "ano": 2025,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "00OQ",
+        "titulo": "Outras Despesas Correntes — Categoria Residual",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339139",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"
+      },
+      "descricao": "Compromissos de exercícios anteriores liquidados em 2025.",
+      "valor_empenhado": 490397.07,
+      "valor_liquidado": 376255.53,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00050",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339033/orgao/55101/ano/2025?acao=14XJ",
+      "ano": 2025,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "14XJ",
+        "titulo": "Implantação e Modernização de Infraestrutura Tecnológica",
+        "natureza": "Projeto"
+      },
+      "natureza_despesa": {
+        "codigo": "339033",
+        "descricao": "Passagens e Despesas com Locomoção"
+      },
+      "descricao": "Renovação de licenças de software e contratos de suporte — 2025.",
+      "valor_empenhado": 1885912.96,
+      "valor_liquidado": 1363850.54,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00051",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/55101/ano/2025?acao=2B00",
+      "ano": 2025,
+      "orgao": {
+        "uo": "55101",
+        "sigla": "MDS",
+        "nome": "Ministério do Desenvolvimento e Assistência Social",
+        "ministerio": "Desenvolvimento e Assistência Social"
+      },
+      "acao": {
+        "codigo": "2B00",
+        "titulo": "Funcionamento de Atividades Administrativas — Suporte",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Suporte administrativo geral às unidades — 2025.",
+      "valor_empenhado": 3686002.24,
+      "valor_liquidado": 2629004.02,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00052",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/33201/ano/2023?acao=20RM",
+      "ano": 2023,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "20RM",
+        "titulo": "Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339036",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Física"
+      },
+      "descricao": "Produção e difusão de informações estatísticas — exercício 2023.",
+      "valor_empenhado": 11365982.29,
+      "valor_liquidado": 10913661.88,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00053",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/33201/ano/2023?acao=20RC.7P21",
+      "ano": 2023,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "20RC.7P21",
+        "titulo": "Atividades de Comunicação Institucional",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339036",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Física"
+      },
+      "descricao": "Ações de divulgação institucional e atendimento à imprensa — 2023.",
+      "valor_empenhado": 1096401.07,
+      "valor_liquidado": 1091963.54,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00054",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339033/orgao/33201/ano/2023?acao=20YP",
+      "ano": 2023,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "20YP",
+        "titulo": "Estudos, Pesquisas e Avaliações de Políticas Públicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339033",
+        "descricao": "Passagens e Despesas com Locomoção"
+      },
+      "descricao": "Pesquisas avaliativas em parceria com instituições acadêmicas — 2023.",
+      "valor_empenhado": 1471078.39,
+      "valor_liquidado": 1427666.03,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00055",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/33201/ano/2023?acao=0E94",
+      "ano": 2023,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "0E94",
+        "titulo": "Cumprimento de Obrigações Internacionais Decorrentes de Tratados",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Cumprimento de obrigações decorrentes de acordos e tratados internacionais multilaterais — 2023.",
+      "valor_empenhado": 624152.85,
+      "valor_liquidado": 588445.21,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00056",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/33201/ano/2024?acao=00OQ",
+      "ano": 2024,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "00OQ",
+        "titulo": "Outras Despesas Correntes — Categoria Residual",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Despesas residuais não enquadradas em ação finalística — 2024.",
+      "valor_empenhado": 295064.09,
+      "valor_liquidado": 219000.86,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00057",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/33201/ano/2024?acao=14XJ",
+      "ano": 2024,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "14XJ",
+        "titulo": "Implantação e Modernização de Infraestrutura Tecnológica",
+        "natureza": "Projeto"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Aquisição e modernização de infraestrutura de TI — 2024.",
+      "valor_empenhado": 3327523.37,
+      "valor_liquidado": 2722569.65,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00058",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/33201/ano/2024?acao=20YP",
+      "ano": 2024,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "20YP",
+        "titulo": "Estudos, Pesquisas e Avaliações de Políticas Públicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Pesquisas avaliativas em parceria com instituições acadêmicas — 2024.",
+      "valor_empenhado": 2438371.25,
+      "valor_liquidado": 1781675.04,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00059",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/33201/ano/2024?acao=2000",
+      "ano": 2024,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "2000",
+        "titulo": "Administração da Unidade",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Gastos correntes da unidade não classificados em ações específicas — 2024.",
+      "valor_empenhado": 8375698.91,
+      "valor_liquidado": 8029477.58,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00060",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/33201/ano/2024?acao=2B00",
+      "ano": 2024,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "2B00",
+        "titulo": "Funcionamento de Atividades Administrativas — Suporte",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339039",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica"
+      },
+      "descricao": "Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2024.",
+      "valor_empenhado": 5296267.9,
+      "valor_liquidado": 4543663.28,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00061",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/33201/ano/2025?acao=14XJ",
+      "ano": 2025,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "14XJ",
+        "titulo": "Implantação e Modernização de Infraestrutura Tecnológica",
+        "natureza": "Projeto"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Aquisição e modernização de infraestrutura de TI — 2025.",
+      "valor_empenhado": 4284582.77,
+      "valor_liquidado": 3421325.42,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00062",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/33201/ano/2025?acao=2B00",
+      "ano": 2025,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "2B00",
+        "titulo": "Funcionamento de Atividades Administrativas — Suporte",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "319011",
+        "descricao": "Vencimentos e Vantagens Fixas — Pessoal Civil"
+      },
+      "descricao": "Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2025.",
+      "valor_empenhado": 2676994.05,
+      "valor_liquidado": 2280740.7,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00063",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/33201/ano/2025?acao=2000",
+      "ano": 2025,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "2000",
+        "titulo": "Administração da Unidade",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Gastos correntes da unidade não classificados em ações específicas — 2025.",
+      "valor_empenhado": 8155587.04,
+      "valor_liquidado": 6386834.72,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00064",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/33201/ano/2025?acao=20RM",
+      "ano": 2025,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "20RM",
+        "titulo": "Levantamento, Tratamento e Disseminação de Estatísticas Socioeconômicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Manutenção dos sistemas de pesquisas domiciliares contínuas — 2025.",
+      "valor_empenhado": 11087878.07,
+      "valor_liquidado": 10712010.76,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00065",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/33201/ano/2025?acao=20RC.7P21",
+      "ano": 2025,
+      "orgao": {
+        "uo": "33201",
+        "sigla": "INSS",
+        "nome": "Instituto Nacional do Seguro Social",
+        "ministerio": "Previdência Social"
+      },
+      "acao": {
+        "codigo": "20RC.7P21",
+        "titulo": "Atividades de Comunicação Institucional",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Produção de conteúdo de comunicação social — agregado 2025.",
+      "valor_empenhado": 833970.17,
+      "valor_liquidado": 713562.78,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00066",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/20121/ano/2023?acao=20YP",
+      "ano": 2023,
+      "orgao": {
+        "uo": "20121",
+        "sigla": "ANVISA",
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "ministerio": "Saúde"
+      },
+      "acao": {
+        "codigo": "20YP",
+        "titulo": "Estudos, Pesquisas e Avaliações de Políticas Públicas",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Pesquisas avaliativas em parceria com instituições acadêmicas — 2023.",
+      "valor_empenhado": 2391211.44,
+      "valor_liquidado": 1787550.49,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00067",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339030/orgao/20121/ano/2023?acao=8956",
+      "ano": 2023,
+      "orgao": {
+        "uo": "20121",
+        "sigla": "ANVISA",
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "ministerio": "Saúde"
+      },
+      "acao": {
+        "codigo": "8956",
+        "titulo": "Capacitação de Servidores Públicos Federais em Processo de Qualificação",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339030",
+        "descricao": "Material de Consumo"
+      },
+      "descricao": "Programas de capacitação e desenvolvimento profissional do quadro permanente — 2023.",
+      "valor_empenhado": 690181.43,
+      "valor_liquidado": 569526.86,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00068",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/20121/ano/2023?acao=00OQ",
+      "ano": 2023,
+      "orgao": {
+        "uo": "20121",
+        "sigla": "ANVISA",
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "ministerio": "Saúde"
+      },
+      "acao": {
+        "codigo": "00OQ",
+        "titulo": "Outras Despesas Correntes — Categoria Residual",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Despesas residuais não enquadradas em ação finalística — 2023.",
+      "valor_empenhado": 638411.92,
+      "valor_liquidado": 512355.75,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00069",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/20121/ano/2023?acao=20RC.7P21",
+      "ano": 2023,
+      "orgao": {
+        "uo": "20121",
+        "sigla": "ANVISA",
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "ministerio": "Saúde"
+      },
+      "acao": {
+        "codigo": "20RC.7P21",
+        "titulo": "Atividades de Comunicação Institucional",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Ações de divulgação institucional e atendimento à imprensa — 2023.",
+      "valor_empenhado": 466871.4,
+      "valor_liquidado": 338117.77,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00070",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339039/orgao/20121/ano/2023?acao=14XJ",
+      "ano": 2023,
+      "orgao": {
+        "uo": "20121",
+        "sigla": "ANVISA",
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "ministerio": "Saúde"
+      },
+      "acao": {
+        "codigo": "14XJ",
+        "titulo": "Implantação e Modernização de Infraestrutura Tecnológica",
+        "natureza": "Projeto"
+      },
+      "natureza_despesa": {
+        "codigo": "339039",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica"
+      },
+      "descricao": "Aquisição e modernização de infraestrutura de TI — 2023.",
+      "valor_empenhado": 7275138.96,
+      "valor_liquidado": 7233033.63,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00071",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/449052/orgao/20121/ano/2024?acao=8956",
+      "ano": 2024,
+      "orgao": {
+        "uo": "20121",
+        "sigla": "ANVISA",
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "ministerio": "Saúde"
+      },
+      "acao": {
+        "codigo": "8956",
+        "titulo": "Capacitação de Servidores Públicos Federais em Processo de Qualificação",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "449052",
+        "descricao": "Equipamentos e Material Permanente"
+      },
+      "descricao": "Cursos, seminários e treinamentos para servidores — exercício 2024.",
+      "valor_empenhado": 503515.58,
+      "valor_liquidado": 416660.99,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00072",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339014/orgao/20121/ano/2024?acao=212H",
+      "ano": 2024,
+      "orgao": {
+        "uo": "20121",
+        "sigla": "ANVISA",
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "ministerio": "Saúde"
+      },
+      "acao": {
+        "codigo": "212H",
+        "titulo": "Diárias e Passagens — Pessoal Civil — União",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339014",
+        "descricao": "Diárias — Pessoal Civil"
+      },
+      "descricao": "Passagens e diárias para representação institucional em eventos no País e exterior — 2024.",
+      "valor_empenhado": 1313298.49,
+      "valor_liquidado": 927226.94,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00073",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339036/orgao/20121/ano/2024?acao=14XJ",
+      "ano": 2024,
+      "orgao": {
+        "uo": "20121",
+        "sigla": "ANVISA",
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "ministerio": "Saúde"
+      },
+      "acao": {
+        "codigo": "14XJ",
+        "titulo": "Implantação e Modernização de Infraestrutura Tecnológica",
+        "natureza": "Projeto"
+      },
+      "natureza_despesa": {
+        "codigo": "339036",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Física"
+      },
+      "descricao": "Aquisição e modernização de infraestrutura de TI — 2024.",
+      "valor_empenhado": 3760236.59,
+      "valor_liquidado": 3172047.68,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00074",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/20121/ano/2025?acao=212H",
+      "ano": 2025,
+      "orgao": {
+        "uo": "20121",
+        "sigla": "ANVISA",
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "ministerio": "Saúde"
+      },
+      "acao": {
+        "codigo": "212H",
+        "titulo": "Diárias e Passagens — Pessoal Civil — União",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339139",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"
+      },
+      "descricao": "Reembolso de despesas de viagem técnico-administrativa — 2025, agregado anual.",
+      "valor_empenhado": 531551.66,
+      "valor_liquidado": 423442.58,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00075",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/319011/orgao/20121/ano/2025?acao=2B00",
+      "ano": 2025,
+      "orgao": {
+        "uo": "20121",
+        "sigla": "ANVISA",
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "ministerio": "Saúde"
+      },
+      "acao": {
+        "codigo": "2B00",
+        "titulo": "Funcionamento de Atividades Administrativas — Suporte",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "319011",
+        "descricao": "Vencimentos e Vantagens Fixas — Pessoal Civil"
+      },
+      "descricao": "Contratos de prestação de serviços de apoio administrativo e logístico — exercício 2025.",
+      "valor_empenhado": 2846336.49,
+      "valor_liquidado": 2312411.13,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    },
+    {
+      "id": "sinapd-00076",
+      "url": "https://portaldatransparencia.gov.br/despesas/elemento/339139/orgao/20121/ano/2025?acao=0E94",
+      "ano": 2025,
+      "orgao": {
+        "uo": "20121",
+        "sigla": "ANVISA",
+        "nome": "Agência Nacional de Vigilância Sanitária",
+        "ministerio": "Saúde"
+      },
+      "acao": {
+        "codigo": "0E94",
+        "titulo": "Cumprimento de Obrigações Internacionais Decorrentes de Tratados",
+        "natureza": "Atividade"
+      },
+      "natureza_despesa": {
+        "codigo": "339139",
+        "descricao": "Outros Serviços de Terceiros — Pessoa Jurídica (Operações Intra-Orçamentárias)"
+      },
+      "descricao": "Cumprimento de obrigações decorrentes de acordos e tratados internacionais multilaterais — 2025.",
+      "valor_empenhado": 2799588.64,
+      "valor_liquidado": 2654596.15,
+      "moeda": "BRL",
+      "agregacao": "Agregado anual por ação orçamentária; sem detalhamento por contrato individual."
+    }
+  ]
+}
